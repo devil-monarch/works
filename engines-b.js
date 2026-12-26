@@ -3,334 +3,317 @@
 
   window.STYLE_ENGINES = window.STYLE_ENGINES || [];
 
-  /* Self-inject CSS for Styles 07–11 (zero edits needed in index.html) */
-  function injectPass2Styles() {
-    if (document.getElementById("engines-b-styles")) return;
+  function injectPass2Upgrades() {
+    if (document.getElementById("engines-b-v2-styles")) return;
     const style = document.createElement("style");
-    style.id = "engines-b-styles";
+    style.id = "engines-b-v2-styles";
     style.textContent = `
-      /* --- STYLE 07: 3D PRODUCT FLIP --- */
-      .pf-wrap {
-        position: fixed; inset: 0; transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        overflow: hidden;
+      /* --- STYLE 07: 3D PRODUCT FLIP (MAMA EDITORIAL PRODUCT STAGE) --- */
+      .pf2-wrap {
+        position: fixed; inset: 0; overflow: hidden;
+        transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .pf-canvas { position: fixed; inset: 0; z-index: 2; }
-      .pf-ghost-word {
-        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;
+      .pf2-canvas { position: fixed; inset: 0; z-index: 4; }
+      .pf2-art-layer { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+      .pf2-float-art {
+        position: absolute; will-change: transform, opacity;
+        transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .pf2-ghost {
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -52%); z-index: 1;
         font-family: "Anton", "Space Grotesk", sans-serif;
-        font-size: clamp(6rem, 22vw, 20rem); line-height: 0.85; letter-spacing: -0.02em;
+        font-size: clamp(6.5rem, 23vw, 21rem); line-height: 0.85;
         white-space: nowrap; opacity: 0.08; pointer-events: none; user-select: none;
-        transition: color 0.45s ease;
       }
-      .pf-hud {
-        position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20;
-        width: min(720px, calc(100vw - 28px)); padding: 18px 22px; border-radius: 22px;
-        background: rgba(10, 12, 20, 0.88); border: 1px solid rgba(255, 255, 255, 0.16);
-        backdrop-filter: blur(16px); color: #fff;
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        box-shadow: 0 26px 65px rgba(0, 0, 0, 0.32);
+      .pf2-controls {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 25;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
       }
-      .pf-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.63rem; color: #67e8f9; letter-spacing: 0.12em; }
-      .pf-title { font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; margin: 3px 0 4px; }
-      .pf-desc { font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; }
-      .pf-actions { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
-      .pf-btn {
-        padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(255, 255, 255, 0.08); color: #fff; font-family: "JetBrains Mono", monospace;
-        font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+      .pf2-circle-btn {
+        width: 44px; height: 44px; border-radius: 50%; border: none;
+        background: #ffffff; color: #090a0f; font-size: 1.15rem; font-weight: 800;
+        cursor: pointer; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: transform 0.16s ease;
       }
-      .pf-btn:hover { background: rgba(255, 255, 255, 0.18); }
-      .pf-btn.primary { background: #fff; color: #090a0f; border-color: #fff; }
+      .pf2-circle-btn:hover { transform: scale(1.08); }
+      .pf2-center-pill {
+        padding: 12px 26px; border-radius: 999px; border: none; cursor: pointer;
+        color: #ffffff; font-family: "Space Grotesk", sans-serif; font-size: 0.92rem; font-weight: 700;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22); transition: transform 0.16s ease, background 0.4s ease;
+        display: inline-flex; align-items: center; gap: 10px;
+      }
+      .pf2-center-pill:hover { transform: translateY(-2px); }
+      .pf2-sub-note {
+        position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 20;
+        font-family: "JetBrains Mono", monospace; font-size: 0.65rem; letter-spacing: 0.12em;
+        padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.62);
+        color: #18181b; backdrop-filter: blur(8px); pointer-events: none; white-space: nowrap;
+      }
 
-      /* --- STYLE 08: HYPERSPACE TUNNEL --- */
-      .ht-wrap { position: fixed; inset: 0; background: #03040a; cursor: grab; }
-      .ht-canvas { position: fixed; inset: 0; z-index: 2; }
-      .ht-reticle {
-        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;
-        width: 46px; height: 46px; border-radius: 50%;
-        border: 1px solid rgba(103, 232, 249, 0.35); pointer-events: none;
-        box-shadow: 0 0 24px rgba(103, 232, 249, 0.18);
-      }
-      .ht-reticle::before, .ht-reticle::after {
-        content: ""; position: absolute; background: rgba(103, 232, 249, 0.55);
-      }
-      .ht-reticle::before { top: 50%; left: -8px; right: -8px; height: 1px; }
-      .ht-reticle::after  { left: 50%; top: -8px; bottom: -8px; width: 1px; }
-      .ht-hud {
-        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20;
-        width: min(640px, calc(100vw - 28px)); padding: 14px 18px; border-radius: 18px;
-        background: rgba(6, 9, 18, 0.86); border: 1px solid rgba(103, 232, 249, 0.36);
-        backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      }
-      .ht-warp-badge {
+      /* --- STYLE 08: HYPERSPACE TUNNEL (BRIGHT CORE 80-TILE MOSAIC) --- */
+      .ht2-wrap { position: fixed; inset: 0; background: #f8fafc; cursor: pointer; }
+      .ht2-canvas { position: fixed; inset: 0; z-index: 2; }
+      .ht2-warp-pill {
         position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 20;
-        padding: 5px 14px; border-radius: 999px; background: rgba(6, 9, 18, 0.78);
-        border: 1px solid rgba(103, 232, 249, 0.32); font-family: "JetBrains Mono", monospace;
-        font-size: 0.65rem; letter-spacing: 0.14em; color: #67e8f9; pointer-events: none;
+        padding: 6px 15px; border-radius: 999px; background: rgba(9, 11, 18, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(12px);
+        font-family: "JetBrains Mono", monospace; font-size: 0.64rem; letter-spacing: 0.14em;
+        color: #f8fafc; pointer-events: none; white-space: nowrap;
+      }
+      .ht2-hud {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20;
+        width: min(620px, calc(100vw - 28px)); padding: 13px 18px; border-radius: 18px;
+        background: rgba(9, 11, 18, 0.88); border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(16px); color: #fff;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
       }
 
-      /* --- STYLE 09: CLIP-PATH REVEAL --- */
-      .cp-scroller { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; background: #07080e; }
-      .cp-stage-wrap { position: relative; height: 225vh; background: #f3f2ec; }
-      .cp-sticky {
+      /* --- STYLE 09: CLIP-PATH REVEAL (LIQUID CHROME PORTAL + SERIF EDITORIAL) --- */
+      .cp2-scroller { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; background: #06070c; }
+      .cp2-stage-wrap { position: relative; height: 230vh; background: #f5f5f3; }
+      .cp2-sticky {
         position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden;
-        background: #f3f2ec; color: #0c0c0e; display: flex; align-items: center; justify-content: center;
+        background: #f5f5f3; color: #0c0c0e; display: flex; align-items: center; justify-content: center;
       }
-      .cp-bg-type {
-        position: relative; z-index: 2; width: 100%; max-width: 1220px; padding: 0 28px;
-        display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      .cp2-corner {
+        position: absolute; z-index: 4; font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem; letter-spacing: 0.14em; color: #52525b; pointer-events: none;
+      }
+      .cp2-serif-grid {
+        position: relative; z-index: 3; width: min(1140px, 92vw);
+        display: grid; grid-template-columns: 1fr 1fr; row-gap: clamp(32px, 10vh, 110px);
+        font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+        font-size: clamp(2.8rem, 7.6vw, 7.2rem); line-height: 0.92; color: #0b0b0e;
         pointer-events: none; user-select: none;
       }
-      .cp-bg-row {
-        font-family: "Anton", "Space Grotesk", sans-serif;
-        font-size: clamp(4.2rem, 13.5vw, 12.5rem); line-height: 0.86; letter-spacing: -0.02em;
-        display: flex; justify-content: space-between; color: #0b0b0e;
-      }
-      .cp-portal {
-        position: absolute; inset: 0; z-index: 5; background: #060812; color: #fff;
-        clip-path: inset(13% 38% 13% 38% round 160px);
+      .cp2-portal {
+        position: absolute; inset: 0; z-index: 6; background: #05060b; color: #fff;
+        clip-path: inset(12% 37% 12% 37% round 14px);
         will-change: clip-path; display: flex; align-items: center; justify-content: center; overflow: hidden;
       }
-      .cp-portal-img {
-        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-        object-position: center 20%; opacity: 0.38; filter: contrast(1.12) saturate(0.85);
-        transform: scale(1.12); will-change: transform, opacity;
-      }
-      .cp-portal-glow {
-        position: absolute; inset: 0;
-        background:
-          radial-gradient(circle at 30% 30%, rgba(103, 232, 249, 0.25), transparent 50%),
-          radial-gradient(circle at 75% 70%, rgba(232, 121, 249, 0.25), transparent 52%),
-          linear-gradient(180deg, rgba(6, 8, 18, 0.2), rgba(6, 8, 18, 0.86));
-      }
-      .cp-portal-copy {
-        position: relative; z-index: 3; text-align: center; padding: 24px; max-width: 740px;
+      .cp2-shader { position: absolute; inset: 0; z-index: 1; }
+      .cp2-shader canvas { width: 100% !important; height: 100% !important; display: block; }
+      .cp2-portal-copy {
+        position: relative; z-index: 3; text-align: center; padding: 24px; max-width: 720px;
         opacity: 0; transform: translateY(24px); will-change: opacity, transform;
       }
-      .cp-portal-copy h2 {
-        font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.04;
-      }
-      .cp-scroll-cue {
-        position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 6;
-        font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.16em;
-        color: #52525b; pointer-events: none;
-      }
-      .cp-works-band {
-        position: relative; z-index: 10; background: #060812; color: #f8fafc;
-        padding: 72px clamp(20px, 5vw, 60px) 96px;
-      }
-      .cp-grid {
-        max-width: 1180px; margin: 28px auto 0;
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
-      }
-      .cp-card {
-        padding: 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.04);
+      .cp2-works { position: relative; z-index: 10; background: #06070c; color: #f8fafc; padding: 72px clamp(20px, 5vw, 60px) 96px; }
+      .cp2-grid { max-width: 1180px; margin: 28px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .cp2-card {
+        padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.04);
         border: 1px solid rgba(255, 255, 255, 0.11); cursor: pointer;
         display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        transition: transform 0.2s ease, border-color 0.2s ease;
       }
-      .cp-card:hover { transform: translateY(-4px); border-color: #67e8f9; background: rgba(103, 232, 249, 0.07); }
+      .cp2-card:hover { transform: translateY(-4px); border-color: #67e8f9; }
 
-      /* --- STYLE 10: CYLINDER CAROUSEL --- */
-      .cc-wrap {
-        position: fixed; inset: 0; background: #f2f1ec; color: #0b0b0e;
-        overflow: hidden; touch-action: none; cursor: grab;
+      /* --- STYLE 10: CYLINDER CAROUSEL (OUTPACE STUDIO CURVED 3D WEBGL DRUM) --- */
+      .cc2-wrap {
+        position: fixed; inset: 0; background: #fafaf8; color: #09090b;
+        display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
       }
-      .cc-wrap:active { cursor: grabbing; }
-      .cc-crosshair {
-        position: fixed; inset: 0; pointer-events: none; z-index: 1;
-        background-image:
-          linear-gradient(to right, rgba(12, 12, 14, 0.06) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(12, 12, 14, 0.06) 1px, transparent 1px);
-        background-size: 72px 72px;
+      .cc2-hero {
+        padding: 82px 20px 6px; text-align: center; position: relative; z-index: 15;
       }
-      .cc-ghost {
-        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
-        font-family: "Anton", "Space Grotesk", sans-serif;
-        font-size: clamp(5rem, 20vw, 18rem); color: rgba(12, 12, 14, 0.06);
-        pointer-events: none; user-select: none; white-space: nowrap;
+      .cc2-eyebrow { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.14em; color: #71717a; }
+      .cc2-title {
+        font-family: "Space Grotesk", sans-serif; font-size: clamp(1.7rem, 4vw, 3rem);
+        font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 12px; color: #09090b;
       }
-      .cc-stage {
-        position: fixed; inset: 0; z-index: 5; perspective: 1350px;
-        display: flex; align-items: center; justify-content: center;
+      .cc2-cta {
+        display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 8px;
+        background: #09090b; color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+        font-weight: 700; text-decoration: none;
       }
-      .cc-ring {
-        position: relative; width: 0; height: 0; transform-style: preserve-3d;
-        will-change: transform;
+      .cc2-canvas-wrap { position: relative; flex: 1; min-height: 280px; cursor: grab; touch-action: none; }
+      .cc2-canvas-wrap:active { cursor: grabbing; }
+      .cc2-caption-bar {
+        display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
+        padding: 6px 20px 10px; position: relative; z-index: 15;
+        font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
       }
-      .cc-card {
-        position: absolute; top: 50%; left: 50%;
-        width: min(320px, 72vw); height: min(230px, 38vh);
-        margin-left: calc(min(320px, 72vw) / -2); margin-top: calc(min(230px, 38vh) / -2);
-        border-radius: 18px; padding: 20px; cursor: pointer;
-        background: #ffffff; border: 1.5px solid rgba(12, 12, 14, 0.16);
-        box-shadow: 0 26px 60px rgba(12, 12, 14, 0.14);
-        display: flex; flex-direction: column; justify-content: space-between;
-        backface-visibility: visible; will-change: transform, opacity;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      .cc2-logos {
+        border-top: 1px solid #e4e4e7; padding: 12px 24px;
+        display: flex; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 48px);
+        flex-wrap: wrap; font-family: "Space Grotesk", sans-serif; font-weight: 700;
+        font-size: 0.84rem; color: #52525b; letter-spacing: 0.04em; background: #fafaf8;
       }
-      .cc-card.is-front {
-        border-color: #09090b; box-shadow: 0 34px 75px rgba(12, 12, 14, 0.24);
-      }
-      .cc-footer-bar {
-        position: fixed; left: 26px; right: 26px; bottom: 22px; z-index: 20;
-        display: flex; justify-content: space-between; align-items: center; gap: 12px;
-        font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: #3f3f46;
-      }
-      .cc-ctrl-btn {
-        padding: 8px 15px; border-radius: 999px; border: 1.5px solid #18181b;
-        background: #fff; color: #09090b; font-family: inherit; font-size: 0.68rem;
-        font-weight: 700; cursor: pointer;
-      }
-      .cc-ctrl-btn:hover { background: #09090b; color: #fff; }
 
-      /* --- STYLE 11: AGENTIC BUILD --- */
-      .ab-scroller {
+      /* --- STYLE 11: AGENTIC BUILD (CRIMSON & OBSIDIAN ARCHITECTURAL BLUEPRINT) --- */
+      .ab2-scroller {
         position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden;
         background:
-          radial-gradient(rgba(103, 232, 249, 0.14) 1px, transparent 1px),
-          #070910;
-        background-size: 28px 28px;
-        color: #f8fafc;
+          linear-gradient(rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+          #09090c;
+        background-size: 36px 36px;
+        color: #f4f4f6;
       }
-      .ab-inner { max-width: 1140px; margin: 0 auto; padding: 92px 24px 120px; position: relative; }
-      .ab-toolbar {
-        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-        padding: 12px 16px; border-radius: 14px; background: rgba(12, 16, 28, 0.88);
-        border: 1px solid rgba(103, 232, 249, 0.25); font-family: "JetBrains Mono", monospace;
-        font-size: 0.7rem; margin-bottom: 24px;
+      .ab2-inner { max-width: 1180px; margin: 0 auto; padding: 84px 24px 120px; position: relative; }
+      .ab2-masthead {
+        font-family: "Anton", "Space Grotesk", sans-serif;
+        font-size: clamp(4.2rem, 15.5vw, 13.5rem); line-height: 0.84; letter-spacing: 0.02em;
+        color: transparent; -webkit-text-stroke: 1.8px rgba(239, 68, 68, 0.55);
+        text-align: center; margin-bottom: 18px; user-select: none;
+        transition: all 0.5s ease;
       }
-      .ab-auto-btn {
-        padding: 7px 14px; border-radius: 999px; border: none; cursor: pointer;
-        background: linear-gradient(135deg, #22d3ee, #c084fc); color: #060812;
-        font-family: inherit; font-size: 0.68rem; font-weight: 800;
+      .ab2-masthead.built {
+        color: #dc2626; -webkit-text-stroke: 0px transparent;
+        text-shadow: 0 14px 48px rgba(220, 38, 38, 0.35);
       }
-      .ab-wire-hero {
-        position: relative; padding: 34px 30px; border-radius: 20px;
-        border: 1.5px dashed rgba(103, 232, 249, 0.35); background: rgba(10, 14, 26, 0.65);
-        transition: border-style 0.35s ease, border-color 0.35s ease, background 0.35s ease;
-        margin-bottom: 22px;
+      .ab2-hero-grid {
+        display: grid; grid-template-columns: 1.15fr 0.72fr 1.05fr; gap: 18px; margin-bottom: 24px;
       }
-      .ab-wire-hero.built {
-        border-style: solid; border-color: rgba(103, 232, 249, 0.6);
-        background: linear-gradient(145deg, rgba(16, 24, 44, 0.9), rgba(8, 11, 20, 0.92));
+      .ab2-panel {
+        position: relative; padding: 20px; border: 1.5px dashed rgba(239, 68, 68, 0.32);
+        background: rgba(14, 14, 20, 0.75); transition: all 0.45s ease;
       }
-      .ab-metrics {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px;
+      .ab2-panel.built { border-style: solid; border-color: rgba(239, 68, 68, 0.65); background: rgba(16, 16, 22, 0.92); }
+      .ab2-dim-tag {
+        position: absolute; top: -10px; right: 10px; padding: 2px 7px;
+        background: #dc2626; color: #fff; font-family: "JetBrains Mono", monospace;
+        font-size: 0.58rem; font-weight: 700;
       }
-      .ab-metric {
-        padding: 16px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, 0.16);
-        background: rgba(10, 13, 24, 0.55); opacity: 0.28; transform: translateY(14px);
-        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      .ab2-portrait-box {
+        position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+        background: #dc2626; border: 2px solid #ef4444;
       }
-      .ab-metric.built { opacity: 1; transform: translateY(0); border-style: solid; border-color: rgba(16, 185, 129, 0.45); }
-      .ab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .ab-card {
-        position: relative; padding: 20px; border-radius: 18px; min-height: 190px;
-        border: 1.5px dashed rgba(255, 255, 255, 0.16); background: rgba(9, 12, 22, 0.45);
-        cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
-        opacity: 0.24; transform: scale(0.95);
-        transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      .ab2-portrait-box img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+        filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; opacity: 0.92;
       }
-      .ab-card.built {
-        opacity: 1; transform: scale(1); border-style: solid;
-        border-color: rgba(255, 255, 255, 0.16); background: rgba(14, 19, 34, 0.88);
+      .ab2-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .ab2-card {
+        position: relative; padding: 18px; min-height: 182px;
+        border: 1.5px dashed rgba(255, 255, 255, 0.16); background: rgba(12, 13, 19, 0.55);
+        cursor: pointer; opacity: 0.25; transform: scale(0.96);
+        transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .ab-card.built:hover { border-color: #67e8f9; transform: translateY(-4px); }
-      .ab-card-skeleton {
-        position: absolute; inset: 18px; pointer-events: none; transition: opacity 0.35s ease;
-        display: flex; flex-direction: column; gap: 10px;
+      .ab2-card.built { opacity: 1; transform: scale(1); border-style: solid; border-color: rgba(255, 255, 255, 0.16); background: rgba(16, 17, 25, 0.92); }
+      .ab2-card.built:hover { border-color: #ef4444; transform: translateY(-4px); }
+      .ab2-term-dock {
+        position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 35;
+        width: min(760px, calc(100vw - 24px)); padding: 9px 16px; border-radius: 12px;
+        background: rgba(10, 10, 15, 0.94); border: 1px solid rgba(239, 68, 68, 0.45);
+        backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.66rem;
       }
-      .ab-card.built .ab-card-skeleton { opacity: 0; }
-      .ab-card-real { opacity: 0; transition: opacity 0.4s ease 0.1s; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 10px; }
-      .ab-card.built .ab-card-real { opacity: 1; }
-      .ab-skel-bar { height: 12px; border-radius: 6px; background: rgba(103, 232, 249, 0.14); }
-
-      /* Floating AI Agent Cursors */
-      .ab-agent-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
-      .ab-agent {
-        position: absolute; top: 0; left: 0; will-change: transform;
-        display: flex; align-items: flex-start; gap: 4px;
-      }
-      .ab-agent-pill {
-        margin-top: 14px; padding: 3px 9px; border-radius: 999px;
-        font-family: "JetBrains Mono", monospace; font-size: 0.6rem; font-weight: 800;
-        color: #05070e; white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      }
+      .ab2-agent-layer { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+      .ab2-agent { position: absolute; top: 0; left: 0; will-change: transform; display: flex; align-items: flex-start; gap: 4px; }
+      .ab2-agent-pill { margin-top: 14px; padding: 3px 9px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 0.59rem; font-weight: 800; color: #fff; white-space: nowrap; }
 
       @media (max-width: 900px) {
-        .cp-grid, .ab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .ab-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      @media (max-width: 640px) {
-        .pf-hud, .ht-hud { flex-direction: column; align-items: flex-start; }
-        .cp-grid, .ab-grid { grid-template-columns: 1fr; }
+        .cp2-grid, .ab2-grid, .ab2-hero-grid { grid-template-columns: 1fr; }
       }
     `;
     document.head.appendChild(style);
   }
 
-  injectPass2Styles();
+  injectPass2Upgrades();
 
-  /* Helper: Generate Crisp CanvasTexture for 3D Objects */
-  function createProjectTexture(item, idx, total, mode = "can") {
+  /* Vibrant High-Res Editorial Label Generator for 3D Can & Curved Agency Posters */
+  const POSTER_THEMES = [
+    { bg: "#e0f2fe", surface: "#0284c7", ink: "#082f49", pill: "#0369a1", art: "#f59e0b" },
+    { bg: "#ffe4e6", surface: "#e11d48", ink: "#4c0519", pill: "#be123c", art: "#facc15" },
+    { bg: "#f3e8ff", surface: "#7e22ce", ink: "#3b0764", pill: "#6b21a8", art: "#fb7185" },
+    { bg: "#d1fae5", surface: "#059669", ink: "#064e3b", pill: "#047857", art: "#38bdf8" },
+    { bg: "#ede9fe", surface: "#6d28d9", ink: "#2e1065", pill: "#5b21b6", art: "#f472b6" },
+    { bg: "#dbeafe", surface: "#2563eb", ink: "#1e3a8a", pill: "#1d4ed8", art: "#34d399" },
+    { bg: "#fae8ff", surface: "#a21caf", ink: "#4a044e", pill: "#86198f", art: "#38bdf8" },
+    { bg: "#e4e4e7", surface: "#18181b", ink: "#09090b", pill: "#18181b", art: "#22d3ee" },
+    { bg: "#cffafe", surface: "#0891b2", ink: "#164e63", pill: "#0e7490", art: "#f472b6" },
+    { bg: "#e0e7ff", surface: "#4f46e5", ink: "#1e1b4b", pill: "#4338ca", art: "#10b981" },
+    { bg: "#fef3c7", surface: "#d97706", ink: "#451a03", pill: "#b45309", art: "#0ea5e9" },
+    { bg: "#fce7f3", surface: "#db2777", ink: "#500724", pill: "#be185d", art: "#f59e0b" }
+  ];
+
+  function createVibrantPosterTexture(item, idx, total, mode = "poster") {
     const c = document.createElement("canvas");
-    c.width = 1024; c.height = 512;
+    c.width = 1024; c.height = mode === "can" ? 768 : 640;
     const g = c.getContext("2d");
+    const th = POSTER_THEMES[idx % POSTER_THEMES.length];
 
-    const hexA = "#" + item.spineA.toString(16).padStart(6, "0");
-    const hexB = "#" + item.spineB.toString(16).padStart(6, "0");
+    // Bold Editorial Color Block Background
+    g.fillStyle = mode === "can" ? th.surface : (idx % 3 === 0 ? "#090b12" : th.surface);
+    g.fillRect(0, 0, c.width, c.height);
 
-    const grad = g.createLinearGradient(0, 0, 1024, 512);
-    if (mode === "can") {
-      grad.addColorStop(0, "#0b0f1c");
-      grad.addColorStop(0.5, "#11182c");
-      grad.addColorStop(1, "#090d18");
+    // Sculptural Graphic Shapes (Playful Editorial Illustration)
+    g.save();
+    g.fillStyle = th.art;
+    g.globalAlpha = 0.92;
+    if (idx % 3 === 0) {
+      g.beginPath(); g.arc(820, 170, 175, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#ffffff"; g.globalAlpha = 0.22;
+      g.beginPath(); g.arc(190, 560, 150, 0, Math.PI * 2); g.fill();
+    } else if (idx % 3 === 1) {
+      g.translate(820, 210); g.rotate(0.42);
+      g.fillRect(-130, -130, 260, 260);
+      g.fillStyle = "#ffffff"; g.globalAlpha = 0.25;
+      g.fillRect(-280, 140, 220, 220);
     } else {
-      grad.addColorStop(0, "#070b16");
-      grad.addColorStop(1, "#11172a");
+      g.beginPath(); g.moveTo(640, 60); g.lineTo(960, 320); g.lineTo(680, 440); g.closePath(); g.fill();
     }
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 1024, 512);
+    g.restore();
 
-    // Glow band
-    const rg = g.createRadialGradient(512, 256, 30, 512, 256, 360);
-    rg.addColorStop(0, hexA + "55");
-    rg.addColorStop(0.6, hexB + "22");
-    rg.addColorStop(1, "transparent");
-    g.fillStyle = rg;
-    g.fillRect(0, 0, 1024, 512);
+    // Subtle graphic grid lines
+    g.strokeStyle = "rgba(255,255,255,0.16)";
+    g.lineWidth = 2;
+    for (let x = 64; x < c.width; x += 128) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, c.height); g.stroke(); }
 
-    // Borders & Accent Stripes
-    g.strokeStyle = hexA;
-    g.lineWidth = mode === "can" ? 10 : 12;
-    g.strokeRect(18, 18, 988, 476);
+    const shortTitle = item.title.split("—")[0].split("(")[0].trim();
 
-    g.fillStyle = hexA;
-    g.fillRect(18, 18, 988, 14);
-    g.fillStyle = hexB;
-    g.fillRect(18, 480, 988, 14);
+    if (mode === "can") {
+      // MAMA-style vertical brand badge + centered packaging typography
+      g.fillStyle = "rgba(255,255,255,0.95)";
+      g.textAlign = "center";
+      g.font = "800 32px 'JetBrains Mono', monospace";
+      g.fillText(`MONARCH EDITION // ${String(idx + 1).padStart(2, "0")}`, 512, 130);
 
-    // Centered Label Content (faces camera cleanly at u = 0.5)
-    g.textAlign = "center";
-    g.fillStyle = hexA;
-    g.font = "700 24px 'JetBrains Mono', monospace";
-    g.fillText(`${item.badge}   //   ${String(idx + 1).padStart(2, "0")}/${String(total).padStart(2, "0")}`, 512, 128);
+      g.font = "800 94px 'Anton', 'Space Grotesk', sans-serif";
+      g.fillText(shortTitle.toUpperCase().slice(0, 14), 512, 340);
 
-    g.fillStyle = "#ffffff";
-    g.font = "800 54px 'Space Grotesk', sans-serif";
-    const shortTitle = item.title.length > 26 ? item.title.slice(0, 26) + "…" : item.title;
-    g.fillText(shortTitle, 512, 234);
+      g.fillStyle = "rgba(0,0,0,0.28)";
+      g.fillRect(212, 412, 600, 74);
+      g.fillStyle = "#ffffff";
+      g.font = "700 28px 'JetBrains Mono', monospace";
+      g.fillText(item.badge, 512, 459);
 
-    g.fillStyle = "#cbd5e1";
-    g.font = "600 24px 'JetBrains Mono', monospace";
-    g.fillText(item.tags, 512, 316);
+      g.font = "600 24px 'Plus Jakarta Sans', sans-serif";
+      g.fillStyle = "rgba(255,255,255,0.88)";
+      g.fillText(item.tags, 512, 575);
 
-    g.fillStyle = "#ffffff";
-    g.fillRect(362, 366, 300, 58);
-    g.fillStyle = "#060812";
-    g.font = "800 22px 'JetBrains Mono', monospace";
-    g.fillText(item.cta.toUpperCase(), 512, 403);
+      g.fillStyle = th.art;
+      g.fillRect(342, 635, 340, 56);
+      g.fillStyle = "#090a0f";
+      g.font = "800 24px 'JetBrains Mono', monospace";
+      g.fillText("LIVE INTERACTIVE BUILD", 512, 672);
+    } else {
+      // Agency Poster Card (for Hyperspace Tunnel & Curved Cylinder Carousel)
+      g.fillStyle = "rgba(255,255,255,0.18)";
+      g.fillRect(54, 48, 340, 48);
+      g.fillStyle = "#ffffff";
+      g.textAlign = "left";
+      g.font = "700 22px 'JetBrains Mono', monospace";
+      g.fillText(`${String(idx + 1).padStart(2, "0")} // ${item.badge.split("//")[0].trim()}`, 74, 80);
+
+      g.font = "800 78px 'Space Grotesk', sans-serif";
+      g.fillText(shortTitle.slice(0, 16), 54, 290);
+
+      g.font = "500 28px 'Plus Jakarta Sans', sans-serif";
+      g.fillStyle = "rgba(255,255,255,0.88)";
+      const line1 = item.desc.slice(0, 46);
+      const line2 = item.desc.slice(46, 92) + (item.desc.length > 92 ? "…" : "");
+      g.fillText(line1, 54, 376);
+      g.fillText(line2, 54, 418);
+
+      // Bottom white CTA strip
+      g.fillStyle = "#ffffff";
+      g.fillRect(54, 512, 330, 68);
+      g.fillStyle = "#090a0f";
+      g.font = "800 24px 'JetBrains Mono', monospace";
+      g.fillText(item.cta.toUpperCase(), 82, 555);
+    }
 
     const tex = new THREE.CanvasTexture(c);
     tex.anisotropy = 4;
@@ -338,110 +321,174 @@
   }
 
   /* ===========================================================================
-     STYLE 07: 3D PRODUCT FLIP (360° SPINNING CANISTER + MID-TURN LABEL SWAP)
+     STYLE 07: 3D PRODUCT FLIP (SCULPTED SLIM CAN + FLOATING PARALLAX ARTWORK)
      =========================================================================== */
   window.STYLE_ENGINES.push({
     id: "product-flip",
     name: "3D Product Flip",
-    tagline: "360° Spinning Capsule & Backdrop Morph",
+    tagline: "Sculpted 3D Slim Can & Floating Editorial Art",
     theme: "light",
     mount(host, api) {
       const ITEMS = api.DATA.ITEMS;
-      const BACKDROPS = [
-        { bg: "#e0f2fe", ink: "#0c4a6e" }, { bg: "#ffe4e6", ink: "#881337" },
-        { bg: "#fae8ff", ink: "#581c87" }, { bg: "#d1fae5", ink: "#064e3b" },
-        { bg: "#ede9fe", ink: "#312e81" }, { bg: "#dbeafe", ink: "#1e3a8a" },
-        { bg: "#f3e8ff", ink: "#4c1d95" }, { bg: "#e4e4e7", ink: "#18181b" },
-        { bg: "#cffafe", ink: "#164e63" }, { bg: "#e0e7ff", ink: "#312e81" },
-        { bg: "#fef3c7", ink: "#78350f" }, { bg: "#fce7f3", ink: "#831843" }
-      ];
+
+      const makeCutoutSvg = (colorA, colorB, variant) => {
+        if (variant % 3 === 0) {
+          return `<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="56" fill="${colorA}"/><circle cx="122" cy="48" r="24" fill="${colorB}"/><path d="M22 128 Q85 68 148 128" fill="none" stroke="#090a0f" stroke-width="5"/></svg>`;
+        } else if (variant % 3 === 1) {
+          return `<svg width="180" height="180" viewBox="0 0 180 180"><path d="M90 14 L112 68 L168 90 L112 112 L90 166 L68 112 L12 90 L68 68 Z" fill="${colorA}"/><circle cx="90" cy="90" r="22" fill="${colorB}"/></svg>`;
+        }
+        return `<svg width="180" height="160" viewBox="0 0 180 160"><rect x="18" y="28" width="110" height="110" rx="28" fill="${colorA}" transform="rotate(-14 73 83)"/><circle cx="132" cy="48" r="30" fill="${colorB}"/></svg>`;
+      };
 
       let currIdx = 0, pendingIdx = 0, swapped = true;
       let spinAngle = 0, targetAngle = 0, mx = 0, my = 0, paused = false, rafId = null;
 
       host.innerHTML = `
-        <div class="pf-wrap" id="pfWrap" style="background:${BACKDROPS[0].bg};">
-          <div class="pf-ghost-word" id="pfGhost" style="color:${BACKDROPS[0].ink};">AURELIA</div>
-          <div id="pfCanvas" class="pf-canvas"></div>
-          <div class="pf-hud">
-            <div>
-              <div class="pf-kicker" id="pfKicker"></div>
-              <h2 class="pf-title" id="pfTitle"></h2>
-              <p class="pf-desc" id="pfDesc"></p>
-            </div>
-            <div class="pf-actions">
-              <button type="button" class="pf-btn" id="pfPrevBtn">‹ Flip</button>
-              <button type="button" class="pf-btn" id="pfNextBtn">Flip ›</button>
-              <button type="button" class="pf-btn primary" id="pfOpenBtn">Open →</button>
-            </div>
+        <div class="pf2-wrap" id="pf2Wrap" style="background:${POSTER_THEMES[0].bg};">
+          <div class="pf2-ghost" id="pf2Ghost" style="color:${POSTER_THEMES[0].ink};">AURELIA</div>
+          <div class="pf2-art-layer" id="pf2ArtLayer"></div>
+          <div id="pf2Canvas" class="pf2-canvas"></div>
+          <div class="pf2-sub-note" id="pf2SubNote">SCROLL OR CLICK ARROWS TO SPIN 360°</div>
+          <div class="pf2-controls">
+            <button type="button" class="pf2-circle-btn" id="pf2Prev" aria-label="Previous">←</button>
+            <button type="button" class="pf2-center-pill" id="pf2Pill" style="background:${POSTER_THEMES[0].pill};">
+              <span id="pf2PillText">Aurelia Pay</span>
+              <span style="opacity:0.75;font-size:0.74rem;">↗</span>
+            </button>
+            <button type="button" class="pf2-circle-btn" id="pf2Next" aria-label="Next">→</button>
           </div>
         </div>
       `;
 
-      const wrap = host.querySelector("#pfWrap");
-      const ghost = host.querySelector("#pfGhost");
-      const canvasHost = host.querySelector("#pfCanvas");
+      const wrap = host.querySelector("#pf2Wrap");
+      const ghost = host.querySelector("#pf2Ghost");
+      const artLayer = host.querySelector("#pf2ArtLayer");
+      const canvasHost = host.querySelector("#pf2Canvas");
+      const pillBtn = host.querySelector("#pf2Pill");
+      const pillText = host.querySelector("#pf2PillText");
+      const subNote = host.querySelector("#pf2SubNote");
 
-      let scene, camera, renderer, canGroup, labelMat, textures = [];
+      let scene, camera, renderer, canGroup, labelMat, shadowMesh, textures = [];
+      let artNodes = [];
+
+      function renderFloatingArt(idx) {
+        const th = POSTER_THEMES[idx % POSTER_THEMES.length];
+        const slots = [
+          { left: "8%",  top: "16%", scale: 1.05, depth: 26 },
+          { left: "74%", top: "14%", scale: 0.92, depth: 34 },
+          { left: "12%", top: "62%", scale: 0.86, depth: 22 },
+          { left: "76%", top: "60%", scale: 1.12, depth: 30 }
+        ];
+        artLayer.innerHTML = "";
+        artNodes = slots.map((sl, i) => {
+          const d = document.createElement("div");
+          d.className = "pf2-float-art";
+          d.style.left = sl.left; d.style.top = sl.top;
+          d.style.opacity = "0";
+          d.style.transform = `scale(0.55) rotate(${i % 2 === 0 ? -18 : 18}deg)`;
+          d.innerHTML = makeCutoutSvg(i % 2 === 0 ? th.surface : th.art, i % 2 === 0 ? th.art : th.ink, idx + i);
+          artLayer.appendChild(d);
+          requestAnimationFrame(() => {
+            d.style.opacity = "0.92";
+            d.style.transform = `scale(${sl.scale}) rotate(0deg)`;
+          });
+          return { el: d, sl, i };
+        });
+      }
 
       if (typeof THREE !== "undefined") {
         scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
-        camera.position.set(0, 0.4, 9.6);
+        camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 80);
+        camera.position.set(0, 0.35, 10.6);
 
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         canvasHost.appendChild(renderer.domElement);
 
-        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-        const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(6, 9, 10); scene.add(key);
-        const rim = new THREE.DirectionalLight(0x93c5fd, 0.9); rim.position.set(-8, -4, 5); scene.add(rim);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.95));
+        const key = new THREE.DirectionalLight(0xffffff, 1.35); key.position.set(6, 10, 12); scene.add(key);
+        const rimL = new THREE.DirectionalLight(0xe0f2fe, 0.85); rimL.position.set(-9, 3, 4); scene.add(rimL);
+        const rimR = new THREE.DirectionalLight(0xfef3c7, 0.75); rimR.position.set(8, -4, -6); scene.add(rimR);
 
-        textures = ITEMS.map((it, i) => createProjectTexture(it, i, ITEMS.length, "can"));
+        textures = ITEMS.map((it, i) => createVibrantPosterTexture(it, i, ITEMS.length, "can"));
 
         canGroup = new THREE.Group();
         scene.add(canGroup);
 
+        // Sculpted Realistic Slim Beverage/Module Can using LatheGeometry
+        const aluMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.16, metalness: 0.92 });
+        const darkLidMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.22, metalness: 0.85 });
+
+        // Top tapered shoulder + raised beveled lip
+        const topProfile = [
+          new THREE.Vector2(1.42, 1.72),
+          new THREE.Vector2(1.42, 1.80),
+          new THREE.Vector2(1.24, 2.08),
+          new THREE.Vector2(1.18, 2.18),
+          new THREE.Vector2(1.23, 2.24),
+          new THREE.Vector2(1.16, 2.26),
+          new THREE.Vector2(1.10, 2.16),
+          new THREE.Vector2(0.01, 2.16)
+        ];
+        canGroup.add(new THREE.Mesh(new THREE.LatheGeometry(topProfile, 56), aluMat));
+
+        // Pull-tab detail on top lid
+        const tab = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.045, 8, 24), darkLidMat);
+        tab.rotation.x = Math.PI / 2;
+        tab.position.set(0, 2.20, 0.18);
+        canGroup.add(tab);
+
+        // Bottom tapered base
+        const botProfile = [
+          new THREE.Vector2(0.01, -2.02),
+          new THREE.Vector2(1.08, -2.14),
+          new THREE.Vector2(1.16, -2.14),
+          new THREE.Vector2(1.42, -1.80),
+          new THREE.Vector2(1.42, -1.72)
+        ];
+        canGroup.add(new THREE.Mesh(new THREE.LatheGeometry(botProfile, 56), aluMat));
+
+        // Glossy Wrapped Label Body
         labelMat = new THREE.MeshPhysicalMaterial({
-          map: textures[0], roughness: 0.24, metalness: 0.18, clearcoat: 0.85, clearcoatRoughness: 0.12
+          map: textures[0], roughness: 0.22, metalness: 0.14, clearcoat: 0.9, clearcoatRoughness: 0.1
         });
-        const labelMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.62, 3.85, 56, 1, true), labelMat);
-        labelMesh.rotation.y = Math.PI; // Center label facing +Z camera
-        canGroup.add(labelMesh);
+        const labelCyl = new THREE.Mesh(new THREE.CylinderGeometry(1.425, 1.425, 3.46, 64, 1, true), labelMat);
+        labelCyl.rotation.y = Math.PI;
+        canGroup.add(labelCyl);
 
-        const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.16, metalness: 0.92 });
-        const topCap = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.63, 0.28, 48), metalMat);
-        topCap.position.y = 2.06;
-        canGroup.add(topCap);
-
-        const botCap = new THREE.Mesh(new THREE.CylinderGeometry(1.63, 1.48, 0.28, 48), metalMat);
-        botCap.position.y = -2.06;
-        canGroup.add(botCap);
-
-        const haloRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.15, 0.025, 12, 64),
-          new THREE.MeshBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.16 })
+        // Soft Contact Shadow Disc Beneath Can
+        const shCanvas = document.createElement("canvas");
+        shCanvas.width = 256; shCanvas.height = 256;
+        const sg = shCanvas.getContext("2d");
+        const sGrad = sg.createRadialGradient(128, 128, 10, 128, 128, 120);
+        sGrad.addColorStop(0, "rgba(0,0,0,0.34)");
+        sGrad.addColorStop(0.6, "rgba(0,0,0,0.12)");
+        sGrad.addColorStop(1, "rgba(0,0,0,0)");
+        sg.fillStyle = sGrad; sg.fillRect(0, 0, 256, 256);
+        shadowMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(4.4, 4.4),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shCanvas), transparent: true, depthWrite: false })
         );
-        haloRing.rotation.x = Math.PI * 0.42;
-        canGroup.add(haloRing);
+        shadowMesh.rotation.x = -Math.PI / 2;
+        shadowMesh.position.y = -2.75;
+        scene.add(shadowMesh);
       }
 
-      function applyHud(i) {
-        const it = ITEMS[i];
-        const bd = BACKDROPS[i % BACKDROPS.length];
-        wrap.style.background = bd.bg;
-        ghost.style.color = bd.ink;
+      function applyState(i) {
+        const it = ITEMS[i], th = POSTER_THEMES[i % POSTER_THEMES.length];
+        wrap.style.background = th.bg;
+        ghost.style.color = th.ink;
         ghost.textContent = it.title.split(" ")[0].toUpperCase();
-        host.querySelector("#pfKicker").textContent = `${it.badge} • ${String(i + 1).padStart(2, "0")}/${ITEMS.length}`;
-        host.querySelector("#pfTitle").textContent = it.title;
-        host.querySelector("#pfDesc").textContent = it.desc;
-        host.querySelector("#pfOpenBtn").textContent = it.cta;
-        api.setAccent(it.accentCss, bd.ink);
+        pillBtn.style.background = th.pill;
+        pillText.textContent = it.title.split("—")[0].trim();
+        subNote.textContent = `${String(i + 1).padStart(2, "0")}/${ITEMS.length} · ${it.badge} — CLICK PILL TO LAUNCH`;
+        api.setAccent(th.surface, th.art);
+        renderFloatingArt(i);
       }
 
       let lastFlipTs = 0;
-      function triggerFlip(dir) {
+      function flip(dir) {
         const now = performance.now();
         if (now - lastFlipTs < 260) return;
         lastFlipTs = now;
@@ -451,22 +498,16 @@
         swapped = false;
       }
 
-      host.querySelector("#pfPrevBtn").addEventListener("click", () => triggerFlip(-1));
-      host.querySelector("#pfNextBtn").addEventListener("click", () => triggerFlip(1));
-      host.querySelector("#pfOpenBtn").addEventListener("click", () => api.openItem(ITEMS[currIdx]));
+      host.querySelector("#pf2Prev").addEventListener("click", () => flip(-1));
+      host.querySelector("#pf2Next").addEventListener("click", () => flip(1));
+      pillBtn.addEventListener("click", () => api.openItem(ITEMS[currIdx]));
 
-      const onWheel = (e) => {
-        if (paused || Math.abs(e.deltaY) < 12) return;
-        triggerFlip(e.deltaY > 0 ? 1 : -1);
-      };
-      const onMove = (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 2;
-        my = (e.clientY / window.innerHeight - 0.5) * 2;
-      };
+      const onWheel = (e) => { if (!paused && Math.abs(e.deltaY) >= 12) flip(e.deltaY > 0 ? 1 : -1); };
+      const onMove = (e) => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; };
       const onKey = (e) => {
         if (paused) return;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") triggerFlip(1);
-        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") triggerFlip(-1);
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") flip(1);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") flip(-1);
         else if (e.key === "Enter") api.openItem(ITEMS[currIdx]);
       };
       const onResize = () => {
@@ -481,7 +522,7 @@
       window.addEventListener("keydown", onKey);
       window.addEventListener("resize", onResize);
 
-      applyHud(0);
+      applyState(0);
 
       function loop(ts) {
         rafId = requestAnimationFrame(loop);
@@ -490,7 +531,6 @@
         const diff = targetAngle - spinAngle;
         spinAngle += diff * 0.1;
 
-        // Swap texture & backdrop cleanly at the midpoint of the 360° flip
         if (!swapped && Math.abs(diff) < Math.PI * 1.15) {
           swapped = true;
           currIdx = pendingIdx;
@@ -498,15 +538,23 @@
             labelMat.map = textures[currIdx];
             labelMat.needsUpdate = true;
           }
-          applyHud(currIdx);
+          applyState(currIdx);
         }
 
         if (canGroup) {
-          canGroup.rotation.y = spinAngle + mx * 0.45;
-          canGroup.rotation.x = 0.08 + my * 0.22;
-          canGroup.rotation.z = Math.sin(t * 1.3) * 0.06 - diff * 0.04;
-          canGroup.position.y = 0.42 + Math.sin(t * 2.0) * 0.14;
+          canGroup.rotation.y = spinAngle + mx * 0.42;
+          canGroup.rotation.x = 0.06 + my * 0.18;
+          canGroup.rotation.z = -0.09 + Math.sin(t * 1.5) * 0.04 - diff * 0.04;
+          const bob = Math.sin(t * 2.1) * 0.13;
+          canGroup.position.y = 0.36 + bob;
+          if (shadowMesh) shadowMesh.scale.setScalar(1 - bob * 0.35);
         }
+
+        artNodes.forEach(({ el, sl, i }) => {
+          const px = -mx * sl.depth, py = -my * sl.depth + Math.sin(t * 1.6 + i * 1.5) * 9;
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${sl.scale}) rotate(${(Math.sin(t + i) * 6).toFixed(1)}deg)`;
+        });
+
         if (renderer && scene && camera) renderer.render(scene, camera);
       }
       rafId = requestAnimationFrame(loop);
@@ -529,116 +577,108 @@
   });
 
   /* ===========================================================================
-     STYLE 08: HYPERSPACE TUNNEL (INFINITE 3D TUNNEL + DYNAMIC FOV WARP)
+     STYLE 08: HYPERSPACE TUNNEL (BRIGHT LUMINOUS CORE + 80-TILE CURVED MOSAIC)
      =========================================================================== */
   window.STYLE_ENGINES.push({
     id: "hyperspace-tunnel",
     name: "Hyperspace Tunnel",
-    tagline: "Scroll to Warp-Fly Through 3D Project Walls",
-    theme: "dark",
+    tagline: "80-Tile Luminous Warp Tunnel — Scroll to Stretch",
+    theme: "light",
     mount(host, api) {
       const ITEMS = api.DATA.ITEMS;
-      api.setAccent("#67e8f9", "#a855f7");
+      api.setAccent("#2563eb", "#ec4899");
 
       host.innerHTML = `
-        <div class="ht-wrap" id="htWrap">
-          <div id="htCanvas" class="ht-canvas"></div>
-          <div class="ht-warp-badge" id="htWarpBadge">WARP 1.0x • SCROLL TO ACCELERATE • CLICK ANY WALL PANEL</div>
-          <div class="ht-reticle"></div>
-          <div class="ht-hud">
-            <div>
-              <div class="pf-kicker" id="htKicker">LOCKED TARGET</div>
-              <div class="pf-title" id="htTitle" style="font-size:1.05rem;">${ITEMS[0].title}</div>
+        <div class="ht2-wrap" id="ht2Wrap">
+          <div id="ht2Canvas" class="ht2-canvas"></div>
+          <div class="ht2-warp-pill" id="ht2WarpPill">WARP 1.0x • SCROLL FAST FOR HYPERSPACE STRETCH • CLICK ANY TILE</div>
+          <div class="ht2-hud">
+            <div style="min-width:0;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#67e8f9;" id="ht2Badge">${ITEMS[0].badge}</div>
+              <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="ht2Title">${ITEMS[0].title}</div>
             </div>
-            <button type="button" class="pf-btn primary" id="htLaunchBtn">Launch Target →</button>
+            <button type="button" class="pf-btn primary" id="ht2OpenBtn" style="padding:9px 16px;border-radius:999px;border:none;background:#fff;color:#090a0f;font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:800;cursor:pointer;flex-shrink:0;">Open Tile →</button>
           </div>
         </div>
       `;
 
-      const canvasHost = host.querySelector("#htCanvas");
-      const warpBadge = host.querySelector("#htWarpBadge");
-      const htKicker = host.querySelector("#htKicker");
-      const htTitle = host.querySelector("#htTitle");
+      const canvasHost = host.querySelector("#ht2Canvas");
+      const warpPill = host.querySelector("#ht2WarpPill");
+      const htBadge = host.querySelector("#ht2Badge");
+      const htTitle = host.querySelector("#ht2Title");
 
-      let scene, camera, renderer, textures = [], panelMeshes = [], rings = [], streaks;
+      let scene, camera, renderer, textures = [], ringGroups = [], clickables = [], centerOrb;
       let lockedItem = ITEMS[0], zTarget = 0, zCurr = 0, mx = 0, my = 0, touchY = null, paused = false, rafId = null;
-      const LOOP_LEN = ITEMS.length * 11; // 132 units
+
+      const RINGS = 10, TILES_PER_RING = 8, RING_SPACING = 6.2;
+      const LOOP_LEN = RINGS * RING_SPACING;
 
       if (typeof THREE !== "undefined") {
         scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x03040a, 0.022);
-        camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.1, 140);
-        camera.position.set(0, 0, 0);
+        scene.background = new THREE.Color(0xf8fafc);
+        scene.fog = new THREE.Fog(0xffffff, 18, 56);
 
-        renderer = new THREE.WebGLRenderer({ antialias: true });
+        camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 2);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         canvasHost.appendChild(renderer.domElement);
 
-        // Glowing Tunnel Ribs
-        const ringGeo = new THREE.TorusGeometry(6.8, 0.035, 8, 42);
-        for (let i = 0; i < 22; i++) {
-          const mat = new THREE.MeshBasicMaterial({
-            color: i % 2 === 0 ? 0x38bdf8 : 0xa855f7, transparent: true, opacity: 0.35
-          });
-          const ring = new THREE.Mesh(ringGeo, mat);
-          ring.position.z = -i * 6;
-          scene.add(ring);
-          rings.push(ring);
+        scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+        const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(4, 6, 8); scene.add(dl);
+
+        textures = ITEMS.map((it, i) => createVibrantPosterTexture(it, i, ITEMS.length, "poster"));
+
+        // Curved Cylinder Arc Tile Geometry (flush seamless mosaic wall)
+        const arcAngle = (Math.PI * 2) / TILES_PER_RING;
+        const tileGeo = new THREE.CylinderGeometry(7.2, 7.2, RING_SPACING - 0.35, 10, 1, true, 0, arcAngle - 0.055);
+        tileGeo.rotateX(Math.PI / 2); // Align cylinder length along Z axis!
+
+        let counter = 0;
+        for (let r = 0; r < RINGS; r++) {
+          const rg = new THREE.Group();
+          rg.userData = { baseZ: -r * RING_SPACING - 4 };
+          rg.position.z = rg.userData.baseZ;
+
+          for (let t = 0; t < TILES_PER_RING; t++) {
+            const itemIdx = counter % ITEMS.length;
+            counter++;
+            const mat = new THREE.MeshBasicMaterial({ map: textures[itemIdx], side: THREE.BackSide });
+            const tile = new THREE.Mesh(tileGeo, mat);
+            tile.rotation.z = t * arcAngle + (r % 2) * (arcAngle * 0.5);
+            tile.userData = { item: ITEMS[itemIdx] };
+            rg.add(tile);
+            clickables.push(tile);
+          }
+          scene.add(rg);
+          ringGroups.push(rg);
         }
 
-        // 12 Project Wall Panels spiraling along the tunnel cylinder
-        const panelGeo = new THREE.PlaneGeometry(5.2, 2.6);
-        ITEMS.forEach((item, i) => {
-          const tex = createProjectTexture(item, i, ITEMS.length, "wall");
-          textures.push(tex);
-          const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
-          const mesh = new THREE.Mesh(panelGeo, mat);
-          const ang = i * 1.15;
-          const R = 4.9;
-          mesh.userData = { item, ang, baseZ: -(i * 11 + 14), R };
-          mesh.position.set(Math.cos(ang) * R, Math.sin(ang) * R, mesh.userData.baseZ);
-          mesh.lookAt(0, 0, mesh.position.z);
-          scene.add(mesh);
-          panelMeshes.push(mesh);
-        });
-
-        // Warp Star Streaks
-        const S_COUNT = 320;
-        const sPos = new Float32Array(S_COUNT * 3);
-        for (let i = 0; i < S_COUNT; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const r = 2.5 + Math.random() * 5.2;
-          sPos[i * 3] = Math.cos(a) * r;
-          sPos[i * 3 + 1] = Math.sin(a) * r;
-          sPos[i * 3 + 2] = -Math.random() * 120;
-        }
-        const sGeo = new THREE.BufferGeometry();
-        sGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
-        streaks = new THREE.Points(
-          sGeo,
-          new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.14, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+        // Glossy Golden/Chrome Floating Orb at the Bright Vanishing Core (matches video 00:36-00:40)
+        centerOrb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, 32, 32),
+          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.3, roughness: 0.14, metalness: 0.85 })
         );
-        scene.add(streaks);
+        centerOrb.position.set(0, 0, -28);
+        scene.add(centerOrb);
       }
 
       const raycaster = typeof THREE !== "undefined" ? new THREE.Raycaster() : null;
       const mouseNdc = typeof THREE !== "undefined" ? new THREE.Vector2() : null;
 
-      host.querySelector("#htLaunchBtn").addEventListener("click", () => { if (lockedItem) api.openItem(lockedItem); });
+      host.querySelector("#ht2OpenBtn").addEventListener("click", () => { if (lockedItem) api.openItem(lockedItem); });
 
       const onClick = (e) => {
-        if (paused || !raycaster || !camera || e.target.closest(".ht-hud, .top-hud")) return;
+        if (paused || !raycaster || !camera || e.target.closest(".ht2-hud, .top-hud")) return;
         mouseNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
         mouseNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(mouseNdc, camera);
-        const hits = raycaster.intersectObjects(panelMeshes);
-        if (hits.length && hits[0].object.userData.item) {
-          api.openItem(hits[0].object.userData.item);
-        }
+        const hits = raycaster.intersectObjects(clickables);
+        if (hits.length && hits[0].object.userData.item) api.openItem(hits[0].object.userData.item);
       };
-
-      const onWheel = (e) => { if (!paused) zTarget += e.deltaY * 0.045; };
+      const onWheel = (e) => { if (!paused) zTarget += e.deltaY * 0.042; };
       const onMove = (e) => { mx = (e.clientX / window.innerWidth - 0.5) * 2; my = (e.clientY / window.innerHeight - 0.5) * 2; };
       const onTouchStart = (e) => { if (!paused && e.touches[0]) touchY = e.touches[0].clientY; };
       const onTouchMove = (e) => {
@@ -654,7 +694,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       };
 
-      host.querySelector("#htWrap").addEventListener("click", onClick);
+      host.querySelector("#ht2Wrap").addEventListener("click", onClick);
       window.addEventListener("wheel", onWheel, { passive: true });
       window.addEventListener("mousemove", onMove, { passive: true });
       window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -662,65 +702,51 @@
       window.addEventListener("touchend", onTouchEnd);
       window.addEventListener("resize", onResize);
 
+      let lastCycleIdx = 0;
       function loop(ts) {
         rafId = requestAnimationFrame(loop);
         if (paused) return;
 
-        // Gentle cruise drift + responsive scroll warp
-        zTarget += 0.035;
+        zTarget += 0.028;
         const vel = zTarget - zCurr;
-        zCurr += vel * 0.085;
+        zCurr += vel * 0.09;
         const speedAbs = Math.min(18, Math.abs(vel));
 
         if (camera) {
-          const wantFov = 64 + Math.min(34, speedAbs * 3.8);
-          camera.fov += (wantFov - camera.fov) * 0.1;
+          const wantFov = 68 + Math.min(38, speedAbs * 4.2);
+          camera.fov += (wantFov - camera.fov) * 0.12;
           camera.updateProjectionMatrix();
           camera.position.x += (mx * 1.4 - camera.position.x) * 0.06;
           camera.position.y += (-my * 1.1 - camera.position.y) * 0.06;
-          camera.rotation.z = -mx * 0.14 + Math.sin(ts * 0.0006) * 0.04;
-          camera.lookAt(mx * 0.8, -my * 0.6, -24);
+          camera.lookAt(mx * 0.6, -my * 0.5, -28);
         }
 
-        warpBadge.textContent = `WARP ${(1 + speedAbs * 0.45).toFixed(1)}x • SCROLL FOR HYPERSPACE • CLICK ANY PANEL`;
-
-        // Wrap rings infinitely
-        rings.forEach((r, i) => {
-          let rz = ((-i * 6 + zCurr) % 132);
-          if (rz > 4) rz -= 132;
-          if (rz < -128) rz += 132;
-          r.position.z = rz;
-          r.rotation.z = ts * 0.0003 * (i % 2 === 0 ? 1 : -1);
+        // Physical Z-stretch of the curved wall tiles when scrolling fast!
+        const zStretch = 1 + Math.min(2.4, speedAbs * 0.24);
+        ringGroups.forEach((rg, i) => {
+          let rz = ((rg.userData.baseZ + zCurr) % LOOP_LEN);
+          if (rz > 4) rz -= LOOP_LEN;
+          if (rz < -LOOP_LEN + 4) rz += LOOP_LEN;
+          rg.position.z = rz;
+          rg.scale.z = zStretch;
+          rg.rotation.z = ts * 0.00018 * (i % 2 === 0 ? 1 : -1) + mx * 0.12;
         });
 
-        // Wrap 12 project panels & detect nearest target ahead of camera
-        let bestMesh = null, bestDist = Infinity;
-        panelMeshes.forEach((m) => {
-          let pz = ((m.userData.baseZ + zCurr) % LOOP_LEN);
-          if (pz > 6) pz -= LOOP_LEN;
-          if (pz < -LOOP_LEN + 6) pz += LOOP_LEN;
-          m.position.z = pz;
-          m.lookAt(0, 0, pz + 3.2);
-          if (pz < -2 && Math.abs(pz) < bestDist) { bestDist = Math.abs(pz); bestMesh = m; }
-        });
+        if (centerOrb) {
+          centerOrb.position.x = Math.sin(ts * 0.0014) * 0.55 + mx * 1.2;
+          centerOrb.position.y = Math.cos(ts * 0.0018) * 0.45 - my * 0.9;
+          centerOrb.rotation.y = ts * 0.001;
+        }
 
-        if (bestMesh && bestMesh.userData.item !== lockedItem) {
-          lockedItem = bestMesh.userData.item;
-          htKicker.textContent = `LOCKED TARGET // ${lockedItem.badge}`;
+        const idxNow = Math.abs(Math.floor(zCurr / RING_SPACING)) % ITEMS.length;
+        if (idxNow !== lastCycleIdx) {
+          lastCycleIdx = idxNow;
+          lockedItem = ITEMS[idxNow];
+          htBadge.textContent = lockedItem.badge;
           htTitle.textContent = lockedItem.title;
-          api.setAccent(lockedItem.accentCss, "#" + lockedItem.spineB.toString(16).padStart(6, "0"));
         }
 
-        if (streaks) {
-          const arr = streaks.geometry.attributes.position.array;
-          const step = 0.25 + speedAbs * 0.65;
-          for (let i = 0; i < arr.length; i += 3) {
-            arr[i + 2] += step;
-            if (arr[i + 2] > 4) arr[i + 2] = -116;
-          }
-          streaks.geometry.attributes.position.needsUpdate = true;
-        }
-
+        warpPill.textContent = `WARP ${(1 + speedAbs * 0.55).toFixed(1)}x • SCROLL FAST TO STRETCH WALLS • CLICK ANY TILE`;
         if (renderer && scene && camera) renderer.render(scene, camera);
       }
       rafId = requestAnimationFrame(loop);
@@ -730,7 +756,7 @@
         resume() { paused = false; },
         destroy() {
           cancelAnimationFrame(rafId);
-          host.querySelector("#htWrap")?.removeEventListener("click", onClick);
+          host.querySelector("#ht2Wrap")?.removeEventListener("click", onClick);
           window.removeEventListener("wheel", onWheel);
           window.removeEventListener("mousemove", onMove);
           window.removeEventListener("touchstart", onTouchStart);
@@ -746,114 +772,155 @@
   });
 
   /* ===========================================================================
-     STYLE 09: CLIP-PATH REVEAL (PORTAL EXPANSION INTO FULL-SCREEN WORKS)
+     STYLE 09: CLIP-PATH REVEAL (LIQUID DARK-CHROME SHADER PORTAL + SERIF)
      =========================================================================== */
   window.STYLE_ENGINES.push({
     id: "clip-path-reveal",
     name: "Clip-Path Reveal",
-    tagline: "Scroll to Expand Editorial Portal to Fullscreen",
+    tagline: "Thin Vertical Liquid-Chrome Portal Expanding Fullscreen",
     theme: "light",
     mount(host, api) {
-      api.setAccent("#67e8f9", "#e879f9");
+      api.setAccent("#67e8f9", "#a855f7");
       const ITEMS = api.DATA.ITEMS;
 
       host.innerHTML = `
-        <div class="cp-scroller" id="cpScroller">
-          <div class="cp-stage-wrap" id="cpStageWrap">
-            <div class="cp-sticky">
-              <div class="cp-bg-type" aria-hidden="true">
-                <div class="cp-bg-row"><span>AVINABA</span><span>MAITY</span></div>
-                <div class="cp-bg-row"><span>BUILDS</span><span>SYSTEMS</span></div>
-                <div class="cp-bg-row"><span>&amp; 3D</span><span>CRAFT</span></div>
+        <div class="cp2-scroller" id="cp2Scroller">
+          <div class="cp2-stage-wrap" id="cp2Stage">
+            <div class="cp2-sticky">
+              <div class="cp2-corner" style="top:84px;left:28px;">EST. 2026</div>
+              <div class="cp2-corner" style="bottom:26px;left:28px;">KOLKATA, IN</div>
+              <div class="cp2-corner" style="bottom:26px;right:28px;">0 → 1 · SCROLL ↓</div>
+
+              <div class="cp2-serif-grid" aria-hidden="true">
+                <span style="text-align:left;">Avinaba</span><span style="text-align:right;">Builds</span>
+                <span style="text-align:left;font-style:italic;">Interfaces</span><span style="text-align:right;">&amp; Kernels</span>
               </div>
 
-              <div class="cp-portal" id="cpPortal">
-                <img src="${api.DATA.PORTRAIT}" alt="" class="cp-portal-img" id="cpPortalImg" />
-                <div class="cp-portal-glow"></div>
-                <div class="cp-portal-copy" id="cpPortalCopy">
+              <div class="cp2-portal" id="cp2Portal">
+                <div class="cp2-shader" id="cp2Shader"></div>
+                <div class="cp2-portal-copy" id="cp2Copy">
                   <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;color:#67e8f9;margin-bottom:10px;">PORTAL UNLOCKED // ALL 12 WORKS</div>
-                  <h2>Kernel Hypervisors to<br />Interactive 3D &amp; UI/UX.</h2>
-                  <p style="margin-top:12px;color:#cbd5e1;font-size:0.92rem;line-height:1.6;">Keep scrolling below to inspect every live engineering build and full-page UI/UX showcase.</p>
+                  <h2 style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(2.4rem,5.5vw,4.5rem);line-height:0.98;">Systems precision.<br />Sculptural craft.</h2>
+                  <p style="margin-top:14px;color:#cbd5e1;font-size:0.9rem;line-height:1.6;">Scroll below to explore every live engineering lab and interactive UI/UX showcase.</p>
                 </div>
               </div>
-
-              <div class="cp-scroll-cue" id="cpScrollCue">SCROLL DOWN TO EXPAND PORTAL ↓</div>
             </div>
           </div>
 
-          <section class="cp-works-band">
+          <section class="cp2-works">
             <div style="max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;">
               <div>
                 <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.16em;color:#67e8f9;">INSIDE THE PORTAL // LIVE LINKS TO DEVIL-MONARCH.GITHUB.IO</div>
-                <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3rem);margin-top:6px;">Selected Engineering &amp; UI/UX</h2>
+                <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3rem);margin-top:6px;">Selected Works</h2>
               </div>
-              <button type="button" class="pf-btn primary" id="cpAboutBtn">Open Editorial About Me →</button>
+              <button type="button" class="pf-btn primary" id="cp2AboutBtn" style="padding:10px 18px;border-radius:999px;border:none;background:#fff;color:#090a0f;font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:800;cursor:pointer;">Editorial About Me →</button>
             </div>
-            <div class="cp-grid" id="cpGrid"></div>
+            <div class="cp2-grid" id="cp2Grid"></div>
           </section>
         </div>
       `;
 
-      const scroller = host.querySelector("#cpScroller");
-      const stageWrap = host.querySelector("#cpStageWrap");
-      const portal = host.querySelector("#cpPortal");
-      const portalImg = host.querySelector("#cpPortalImg");
-      const portalCopy = host.querySelector("#cpPortalCopy");
-      const scrollCue = host.querySelector("#cpScrollCue");
-      const grid = host.querySelector("#cpGrid");
+      const scroller = host.querySelector("#cp2Scroller");
+      const stageWrap = host.querySelector("#cp2Stage");
+      const portal = host.querySelector("#cp2Portal");
+      const copy = host.querySelector("#cp2Copy");
+      const shaderHost = host.querySelector("#cp2Shader");
+      const grid = host.querySelector("#cp2Grid");
 
       ITEMS.forEach((item, i) => {
         const el = document.createElement("article");
-        el.className = "cp-card";
+        el.className = "cp2-card";
         el.innerHTML = `
           <div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:${item.accentCss};letter-spacing:0.12em;">${String(i + 1).padStart(2, "0")} // ${item.badge}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:${item.accentCss};">${String(i + 1).padStart(2, "0")} // ${item.badge}</div>
             <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.18rem;margin:8px 0 6px;">${item.title}</h3>
             <p style="font-size:0.82rem;color:#94a3b8;line-height:1.55;">${item.desc}</p>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09);font-family:'JetBrains Mono',monospace;font-size:0.68rem;">
-            <span style="color:#64748b;">${item.level}</span>
-            <strong style="color:#fff;">${item.cta}</strong>
+          <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09);font-family:'JetBrains Mono',monospace;font-size:0.68rem;">
+            <span style="color:#64748b;">${item.level}</span><strong style="color:#fff;">${item.cta}</strong>
           </div>
         `;
         el.addEventListener("click", () => api.openItem(item));
         grid.appendChild(el);
       });
+      host.querySelector("#cp2AboutBtn").addEventListener("click", () => api.openOverlay("about"));
 
-      host.querySelector("#cpAboutBtn").addEventListener("click", () => api.openOverlay("about"));
+      // Real-time WebGL Liquid Dark-Chrome Silk Folds inside the Portal (matching 00:42-00:44!)
+      let pRenderer, pScene, pCam, pMat, rafId = null, paused = false;
+      if (typeof THREE !== "undefined") {
+        pScene = new THREE.Scene();
+        pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        pRenderer = new THREE.WebGLRenderer({ antialias: true });
+        pRenderer.setSize(window.innerWidth, window.innerHeight);
+        pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        shaderHost.appendChild(pRenderer.domElement);
+
+        pMat = new THREE.ShaderMaterial({
+          uniforms: { uTime: { value: 0 }, uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) } },
+          vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
+            void main() {
+              vec2 p = (vUv - 0.5) * vec2(uRes.x / uRes.y, 1.0) * 2.4;
+              float t = uTime * 0.55;
+              for (int i = 0; i < 4; i++) {
+                p.x += 0.42 * sin(p.y * 1.8 + t + float(i));
+                p.y += 0.42 * cos(p.x * 1.6 - t * 0.8 + float(i));
+              }
+              float fold = sin(p.x * 3.0 + p.y * 2.5);
+              float spec = pow(clamp(fold * 0.5 + 0.5, 0.0, 1.0), 7.0);
+              vec3 darkSilk = vec3(0.02, 0.025, 0.06);
+              vec3 violetRim = vec3(0.45, 0.36, 0.92) * spec * 1.1;
+              vec3 cyanHighlight = vec3(0.75, 0.92, 1.0) * pow(spec, 3.0) * 1.4;
+              gl_FragColor = vec4(darkSilk + violetRim + cyanHighlight, 1.0);
+            }
+          `
+        });
+        pScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pMat));
+      }
 
       const updateClip = () => {
         const maxStage = Math.max(1, stageWrap.offsetHeight - window.innerHeight);
         const p = Math.max(0, Math.min(1, scroller.scrollTop / maxStage));
-        const ease = p * p * (3 - 2 * p); // smoothstep
-
-        const isMob = window.innerWidth < 680;
-        const startX = isMob ? 26 : 38;
-        const startY = 13;
+        const ease = p * p * (3 - 2 * p);
+        const startX = window.innerWidth < 680 ? 25 : 37;
         const insX = (startX * (1 - ease)).toFixed(2);
-        const insY = (startY * (1 - ease)).toFixed(2);
-        const rad = Math.round(160 * (1 - ease));
-
+        const insY = (12 * (1 - ease)).toFixed(2);
+        const rad = Math.round(14 * (1 - ease));
         portal.style.clipPath = `inset(${insY}% ${insX}% ${insY}% ${insX}% round ${rad}px)`;
-        portalImg.style.transform = `scale(${(1.18 - ease * 0.18).toFixed(3)})`;
-        portalImg.style.opacity = (0.34 + ease * 0.24).toFixed(3);
+        const cp = Math.max(0, Math.min(1, (ease - 0.48) / 0.44));
+        copy.style.opacity = cp.toFixed(3);
+        copy.style.transform = `translateY(${((1 - cp) * 26).toFixed(1)}px)`;
+      };
 
-        const copyP = Math.max(0, Math.min(1, (ease - 0.42) / 0.48));
-        portalCopy.style.opacity = copyP.toFixed(3);
-        portalCopy.style.transform = `translateY(${((1 - copyP) * 28).toFixed(1)}px)`;
-        scrollCue.style.opacity = Math.max(0, 1 - ease * 3).toFixed(3);
+      const onResize = () => {
+        updateClip();
+        if (pRenderer && pMat) {
+          pRenderer.setSize(window.innerWidth, window.innerHeight);
+          pMat.uniforms.uRes.value.set(window.innerWidth, window.innerHeight);
+        }
       };
 
       scroller.addEventListener("scroll", updateClip, { passive: true });
-      window.addEventListener("resize", updateClip);
+      window.addEventListener("resize", onResize);
       updateClip();
 
+      function loop(ts) {
+        rafId = requestAnimationFrame(loop);
+        if (paused || !pRenderer || !pMat) return;
+        pMat.uniforms.uTime.value = ts * 0.001;
+        pRenderer.render(pScene, pCam);
+      }
+      rafId = requestAnimationFrame(loop);
+
       return {
-        pause() {},
-        resume() {},
+        pause() { paused = true; },
+        resume() { paused = false; },
         destroy() {
+          cancelAnimationFrame(rafId);
           scroller.removeEventListener("scroll", updateClip);
-          window.removeEventListener("resize", updateClip);
+          window.removeEventListener("resize", onResize);
+          if (pRenderer) pRenderer.dispose();
           host.innerHTML = "";
         }
       };
@@ -861,138 +928,156 @@
   });
 
   /* ===========================================================================
-     STYLE 10: CYLINDER CAROUSEL (TILTED 3D CARD DRUM ON SUNLIT GALLERY)
+     STYLE 10: CYLINDER CAROUSEL (OUTPACE STUDIO — TRUE CURVED 3D WEBGL DRUM)
      =========================================================================== */
   window.STYLE_ENGINES.push({
     id: "cylinder-carousel",
     name: "Cylinder Carousel",
-    tagline: "Tilted 3D Drum — Drag or Scroll to Spin",
+    tagline: "Outpace-Style Curved 3D WebGL Poster Drum",
     theme: "light",
     mount(host, api) {
       const ITEMS = api.DATA.ITEMS;
-      api.setAccent("#09090b", "#6366f1");
+      api.setAccent("#09090b", "#2563eb");
 
       host.innerHTML = `
-        <div class="cc-wrap" id="ccWrap">
-          <div class="cc-crosshair"></div>
-          <div class="cc-ghost" id="ccGhost">WORKS</div>
-          <div class="cc-stage">
-            <div class="cc-ring" id="ccRing"></div>
+        <div class="cc2-wrap">
+          <div class="cc2-hero">
+            <div class="cc2-eyebrow">AVINABA MAITY STUDIO // STYLE 10</div>
+            <h1 class="cc2-title">The systems, AI &amp; design showcase</h1>
+            <a href="${api.DATA.OG}" target="_blank" rel="noopener noreferrer" class="cc2-cta">Launch OG Studio ↗</a>
           </div>
-          <div class="cc-footer-bar">
-            <span id="ccStatus">STYLE 10 // CYLINDER CAROUSEL — DRAG OR SCROLL</span>
-            <div style="display:flex;gap:8px;">
-              <button type="button" class="cc-ctrl-btn" id="ccPrev">← Prev</button>
-              <button type="button" class="cc-ctrl-btn" id="ccNext">Next →</button>
-            </div>
+
+          <div class="cc2-canvas-wrap" id="cc2CanvasWrap"></div>
+
+          <div class="cc2-caption-bar">
+            <button type="button" class="cc-ctrl-btn" id="cc2Prev">←</button>
+            <span id="cc2Caption" style="font-weight:700;color:#09090b;">01/12 · AURELIA PAY</span>
+            <button type="button" class="cc-ctrl-btn" id="cc2Open" style="background:#09090b;color:#fff;">Open ↗</button>
+            <button type="button" class="cc-ctrl-btn" id="cc2Next">→</button>
+          </div>
+
+          <div class="cc2-logos">
+            <span>Linux /dev/kvm</span><span>eBPF · Seccomp</span><span>Pyodide WASM</span>
+            <span>Three.js</span><span>Discord.py</span><span>Figma UI/UX</span><span>Playwright</span>
           </div>
         </div>
       `;
 
-      const wrap = host.querySelector("#ccWrap");
-      const ring = host.querySelector("#ccRing");
-      const ghost = host.querySelector("#ccGhost");
-      const status = host.querySelector("#ccStatus");
+      const wrap = host.querySelector("#cc2CanvasWrap");
+      const caption = host.querySelector("#cc2Caption");
+
+      let scene, camera, renderer, drumGroup, textures = [], meshes = [];
       const count = ITEMS.length;
-      const stepDeg = 360 / count;
-      const cardEls = [];
+      const stepRad = (Math.PI * 2) / count;
+      let angleTarget = 0, angleCurr = 0, frontIdx = 0;
+      let dragging = false, dragStartX = 0, dragStartAng = 0, moved = false, paused = false, rafId = null;
 
-      let angleTarget = 0, angleCurr = 0, lastSnapIdx = 0;
-      let dragging = false, dragStartX = 0, dragStartAngle = 0, movedDuringDrag = false;
-      let paused = false, rafId = null;
+      if (typeof THREE !== "undefined") {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width || window.innerWidth);
+        const h = Math.max(260, rect.height || window.innerHeight * 0.56);
 
-      ITEMS.forEach((item, i) => {
-        const el = document.createElement("article");
-        el.className = "cc-card";
-        el.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#52525b;">
-            <span style="padding:3px 8px;border-radius:999px;background:#f4f4f5;color:#18181b;font-weight:700;">${item.badge.split("//")[0].trim()}</span>
-            <span>${String(i + 1).padStart(2, "0")}/${count}</span>
-          </div>
-          <div>
-            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.18rem;line-height:1.15;color:#09090b;">${item.title}</h3>
-            <p style="font-size:0.76rem;color:#52525b;line-height:1.45;margin-top:6px;">${item.desc.slice(0, 96)}…</p>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e4e4e7;font-family:'JetBrains Mono',monospace;font-size:0.64rem;">
-            <span style="color:#71717a;">${item.level}</span>
-            <strong style="color:#09090b;">${item.cta}</strong>
-          </div>
-        `;
-        el.addEventListener("click", () => {
-          if (movedDuringDrag) return;
-          if (el.classList.contains("is-front")) api.openItem(item);
-          else {
-            const desired = -i * stepDeg;
-            const delta = ((((desired - angleTarget) % 360) + 540) % 360) - 180;
-            angleTarget += delta;
-          }
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+        camera.position.set(0, 0.2, 16.5);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        wrap.appendChild(renderer.domElement);
+
+        drumGroup = new THREE.Group();
+        drumGroup.rotation.x = 0.06;
+        drumGroup.rotation.z = -0.025;
+        scene.add(drumGroup);
+
+        textures = ITEMS.map((it, i) => createVibrantPosterTexture(it, i, count, "poster"));
+
+        // Genuinely CURVED Cylindrical Arc Segments (Outpace Studio effect!)
+        const R = 9.2;
+        const cardArc = stepRad * 0.88;
+        const arcGeo = new THREE.CylinderGeometry(R, R, 3.25, 18, 1, true, -cardArc / 2, cardArc);
+
+        ITEMS.forEach((item, i) => {
+          const mat = new THREE.MeshBasicMaterial({ map: textures[i], side: THREE.DoubleSide });
+          const m = new THREE.Mesh(arcGeo, mat);
+          m.rotation.y = i * stepRad;
+          m.userData = { item, idx: i };
+          drumGroup.add(m);
+          meshes.push(m);
         });
-        ring.appendChild(el);
-        cardEls.push(el);
-      });
+      }
 
-      host.querySelector("#ccPrev").addEventListener("click", () => { angleTarget += stepDeg; api.SFX.tick(1); });
-      host.querySelector("#ccNext").addEventListener("click", () => { angleTarget -= stepDeg; api.SFX.tick(2); });
+      const raycaster = typeof THREE !== "undefined" ? new THREE.Raycaster() : null;
+      const mouseNdc = typeof THREE !== "undefined" ? new THREE.Vector2() : null;
 
-      const onWheel = (e) => { if (!paused) angleTarget -= e.deltaY * 0.16; };
+      host.querySelector("#cc2Prev").addEventListener("click", () => { angleTarget += stepRad; api.SFX.tick(1); });
+      host.querySelector("#cc2Next").addEventListener("click", () => { angleTarget -= stepRad; api.SFX.tick(2); });
+      host.querySelector("#cc2Open").addEventListener("click", () => api.openItem(ITEMS[frontIdx]));
+
       const onDown = (e) => {
-        if (paused || e.target.closest(".cc-ctrl-btn, .top-hud")) return;
-        dragging = true; movedDuringDrag = false;
+        if (paused) return;
+        dragging = true; moved = false;
         dragStartX = e.clientX !== undefined ? e.clientX : e.touches[0].clientX;
-        dragStartAngle = angleTarget;
+        dragStartAng = angleTarget;
       };
       const onMove = (e) => {
         if (!dragging || paused) return;
         const cx = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : dragStartX);
-        if (Math.abs(cx - dragStartX) > 6) movedDuringDrag = true;
-        angleTarget = dragStartAngle + (cx - dragStartX) * 0.32;
+        if (Math.abs(cx - dragStartX) > 6) moved = true;
+        angleTarget = dragStartAng + (cx - dragStartX) * 0.0048;
       };
       const onUp = () => { dragging = false; };
-      const onKey = (e) => {
-        if (paused) return;
-        if (e.key === "ArrowRight") angleTarget -= stepDeg;
-        else if (e.key === "ArrowLeft") angleTarget += stepDeg;
+      const onClick = (e) => {
+        if (paused || moved || !raycaster || !camera) return;
+        const r = wrap.getBoundingClientRect();
+        mouseNdc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        mouseNdc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        raycaster.setFromCamera(mouseNdc, camera);
+        const hits = raycaster.intersectObjects(meshes);
+        if (hits.length && hits[0].object.userData.item) api.openItem(hits[0].object.userData.item);
+      };
+      const onWheel = (e) => { if (!paused) angleTarget -= e.deltaY * 0.0022; };
+      const onResize = () => {
+        if (!camera || !renderer) return;
+        const r = wrap.getBoundingClientRect();
+        camera.aspect = Math.max(1, r.width) / Math.max(1, r.height);
+        camera.updateProjectionMatrix();
+        renderer.setSize(r.width, r.height);
       };
 
       wrap.addEventListener("mousedown", onDown);
       wrap.addEventListener("touchstart", onDown, { passive: true });
+      wrap.addEventListener("click", onClick);
       window.addEventListener("mousemove", onMove, { passive: true });
       window.addEventListener("touchmove", onMove, { passive: true });
       window.addEventListener("mouseup", onUp);
       window.addEventListener("touchend", onUp);
       window.addEventListener("wheel", onWheel, { passive: true });
-      window.addEventListener("keydown", onKey);
+      window.addEventListener("resize", onResize);
 
+      let lastReported = -1;
       function loop() {
         rafId = requestAnimationFrame(loop);
         if (paused) return;
+        if (!dragging) angleTarget -= 0.0012; // subtle ambient gallery rotation
         angleCurr += (angleTarget - angleCurr) * 0.095;
 
-        const isMob = window.innerWidth < 680;
-        const radius = isMob ? 330 : Math.min(620, window.innerWidth * 0.44);
-        ring.style.transform = `translateZ(-${radius * 0.55}px) rotateX(-7deg) rotateZ(-3.5deg) rotateY(${angleCurr.toFixed(2)}deg)`;
+        if (drumGroup) drumGroup.rotation.y = angleCurr;
 
-        let frontIdx = 0, bestCos = -2;
-        cardEls.forEach((el, i) => {
-          const itemAng = i * stepDeg;
-          const totalRad = ((itemAng + angleCurr) * Math.PI) / 180;
-          const cos = Math.cos(totalRad);
-          if (cos > bestCos) { bestCos = cos; frontIdx = i; }
-
-          el.style.transform = `rotateY(${itemAng}deg) translateZ(${radius}px)`;
-          el.style.opacity = Math.max(0.18, 0.25 + (cos + 1) * 0.375).toFixed(3);
-          el.style.zIndex = String(Math.round((cos + 1) * 100));
-        });
-
-        cardEls.forEach((el, i) => el.classList.toggle("is-front", i === frontIdx));
-
-        if (frontIdx !== lastSnapIdx) {
-          lastSnapIdx = frontIdx;
-          const act = ITEMS[frontIdx];
-          ghost.textContent = act.title.split(" ")[0].toUpperCase();
-          status.textContent = `${String(frontIdx + 1).padStart(2, "0")}/${count} · ${act.title.toUpperCase()} — CLICK CARD TO OPEN`;
-          api.SFX.tick(frontIdx);
+        // Detect which curved card faces +Z front camera
+        let bestI = 0, bestCos = -2;
+        for (let i = 0; i < count; i++) {
+          const c = Math.cos(i * stepRad + angleCurr);
+          if (c > bestCos) { bestCos = c; bestI = i; }
         }
+        frontIdx = bestI;
+        if (frontIdx !== lastReported) {
+          lastReported = frontIdx;
+          const it = ITEMS[frontIdx];
+          caption.textContent = `${String(frontIdx + 1).padStart(2, "0")}/${count} · ${it.title.toUpperCase()}`;
+        }
+        if (renderer && scene && camera) renderer.render(scene, camera);
       }
       rafId = requestAnimationFrame(loop);
 
@@ -1003,12 +1088,15 @@
           cancelAnimationFrame(rafId);
           wrap.removeEventListener("mousedown", onDown);
           wrap.removeEventListener("touchstart", onDown);
+          wrap.removeEventListener("click", onClick);
           window.removeEventListener("mousemove", onMove);
           window.removeEventListener("touchmove", onMove);
           window.removeEventListener("mouseup", onUp);
           window.removeEventListener("touchend", onUp);
           window.removeEventListener("wheel", onWheel);
-          window.removeEventListener("keydown", onKey);
+          window.removeEventListener("resize", onResize);
+          textures.forEach((tx) => tx.dispose());
+          if (renderer) renderer.dispose();
           host.innerHTML = "";
         }
       };
@@ -1016,84 +1104,91 @@
   });
 
   /* ===========================================================================
-     STYLE 11: AGENTIC BUILD (MULTI-AGENT CURSORS ASSEMBLING PORTFOLIO LIVE)
+     STYLE 11: AGENTIC BUILD (CRIMSON & OBSIDIAN ARCHITECTURAL AI SWARM)
      =========================================================================== */
   window.STYLE_ENGINES.push({
     id: "agentic-build",
     name: "Agentic Build",
-    tagline: "AI Agent Swarm Assembling Your Portfolio Live",
+    tagline: "AI Swarm Constructing Your Crimson Blueprint Live",
     theme: "dark",
     mount(host, api) {
       const ITEMS = api.DATA.ITEMS;
-      api.setAccent("#67e8f9", "#10b981");
+      api.setAccent("#ef4444", "#38bdf8");
 
-      const FULL_HERO_TEXT = "AVINABA MAITY // SYSTEMS, AI & MULTI-STYLE UI/UX";
+      const HERO_TYPED = "SYSTEMS ARCHITECT & AI/ML ENGINEER";
 
       host.innerHTML = `
-        <div class="ab-scroller" id="abScroller">
-          <div class="ab-inner">
-            <div class="ab-toolbar">
-              <div><strong style="color:#67e8f9;">● 4 AGENTS ACTIVE</strong> · <span id="abStatusText">SCROLL DOWN OR CLICK AUTO-BUILD TO WATCH ASSEMBLY</span></div>
-              <div style="display:flex;gap:8px;align-items:center;">
-                <span id="abPct" style="color:#6ee7b7;font-weight:700;">0% BUILT</span>
-                <button type="button" class="ab-auto-btn" id="abAutoBtn">▶ Auto-Build</button>
+        <div class="ab2-scroller" id="ab2Scroller">
+          <div class="ab2-inner">
+            <div class="ab2-masthead" id="ab2Masthead">PORTFOLIO</div>
+
+            <div class="ab2-hero-grid">
+              <div class="ab2-panel" id="ab2BioPanel">
+                <span class="ab2-dim-tag">420 × 260px</span>
+                <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:#fca5a5;">Hello, I'm</div>
+                <div style="font-family:'Anton',sans-serif;font-size:3rem;line-height:0.95;color:#fff;margin-bottom:10px;">AVINABA.</div>
+                <div id="ab2TypedRole" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#67e8f9;min-height:1.2em;margin-bottom:12px;"></div>
+                <p style="font-size:0.82rem;color:#a1a1aa;line-height:1.6;">
+                  Architecting 16/64-bit Linux <code>/dev/kvm</code> hypervisors, eBPF syscall guards, interactive AI/ML playgrounds, 15 browser games, and multi-style UI/UX design systems.
+                </p>
+              </div>
+
+              <div class="ab2-panel" id="ab2PhotoPanel" style="padding:10px;">
+                <span class="ab2-dim-tag">me.jpeg · 3:4</span>
+                <div class="ab2-portrait-box">
+                  <img src="${api.DATA.PORTRAIT}" alt="Avinaba Maity" />
+                </div>
+              </div>
+
+              <div class="ab2-panel" id="ab2SpecPanel">
+                <span class="ab2-dim-tag">TELEMETRY // LIVE</span>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#ef4444;margin-bottom:10px;">// AUTONOMOUS CORE SPECS</div>
+                <div style="display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;">
+                  <div style="padding:9px;background:rgba(255,255,255,0.04);border-left:2px solid #ef4444;"><strong>tiny-kvm-vmm</strong> · 64-Bit Long Mode CI ✓</div>
+                  <div style="padding:9px;background:rgba(255,255,255,0.04);border-left:2px solid #38bdf8;"><strong>15 Interactive Labs</strong> · Zero Backend</div>
+                  <div style="padding:9px;background:rgba(255,255,255,0.04);border-left:2px solid #10b981;"><strong>MONARCH OS</strong> · eBPF + GitHub Pulse</div>
+                  <div style="padding:9px;background:rgba(255,255,255,0.04);border-left:2px solid #f59e0b;"><strong>15 Browser Games</strong> · Offline PWA</div>
+                </div>
               </div>
             </div>
 
-            <section class="ab-wire-hero" id="abHero">
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.66rem;color:#67e8f9;letter-spacing:0.14em;margin-bottom:10px;">AGENTIC COMPILER // LIVE DOM SYNTHESIS</div>
-              <h1 id="abTypedTitle" style="font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,4.2vw,3.1rem);min-height:1.2em;"></h1>
-              <p id="abHeroSub" style="margin-top:10px;color:#94a3b8;font-size:0.9rem;max-width:680px;line-height:1.6;opacity:0;transition:opacity 0.5s ease;">
-                Multi-agent workspace assembling live deep-links to MONARCH OS, 7-Module Systems Lab, 64-bit Linux KVM hypervisor, AI Lab v2, 3D Cyber-Sanctuary, and 4 interactive UI/UX pages.
-              </p>
-            </section>
-
-            <div class="ab-metrics" id="abMetrics">
-              <div class="ab-metric"><div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#67e8f9;">HYPERVISOR</div><strong style="font-size:1.15rem;">64-Bit KVM</strong></div>
-              <div class="ab-metric"><div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#6ee7b7;">INTERACTIVE LABS</div><strong style="font-size:1.15rem;">15 Simulators</strong></div>
-              <div class="ab-metric"><div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#e879f9;">UI/UX PAGES</div><strong style="font-size:1.15rem;">4 Live Styles</strong></div>
-              <div class="ab-metric"><div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#fbbf24;">BROWSER ARCADE</div><strong style="font-size:1.15rem;">15 PWA Games</strong></div>
-            </div>
-
-            <div class="ab-grid" id="abGrid"></div>
+            <div class="ab2-grid" id="ab2Grid"></div>
           </div>
         </div>
 
-        <div class="ab-agent-layer" id="abAgentLayer"></div>
+        <div class="ab2-term-dock">
+          <div><strong style="color:#ef4444;">● 4 AGENTS</strong> · <span id="ab2Status">SCROLL OR CLICK AUTO-BUILD TO SYNTHESIZE</span></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="ab2Pct" style="color:#6ee7b7;font-weight:700;">0%</span>
+            <button type="button" id="ab2AutoBtn" style="padding:6px 13px;border-radius:999px;border:none;background:#ef4444;color:#fff;font-family:inherit;font-size:0.66rem;font-weight:800;cursor:pointer;">▶ Auto-Build</button>
+          </div>
+        </div>
+        <div class="ab2-agent-layer" id="ab2AgentLayer"></div>
       `;
 
-      const scroller = host.querySelector("#abScroller");
-      const heroEl = host.querySelector("#abHero");
-      const typedEl = host.querySelector("#abTypedTitle");
-      const heroSub = host.querySelector("#abHeroSub");
-      const statusText = host.querySelector("#abStatusText");
-      const pctEl = host.querySelector("#abPct");
-      const autoBtn = host.querySelector("#abAutoBtn");
-      const metricEls = Array.from(host.querySelectorAll(".ab-metric"));
-      const grid = host.querySelector("#abGrid");
-      const agentLayer = host.querySelector("#abAgentLayer");
+      const scroller = host.querySelector("#ab2Scroller");
+      const masthead = host.querySelector("#ab2Masthead");
+      const bioPanel = host.querySelector("#ab2BioPanel");
+      const photoPanel = host.querySelector("#ab2PhotoPanel");
+      const specPanel = host.querySelector("#ab2SpecPanel");
+      const typedRole = host.querySelector("#ab2TypedRole");
+      const grid = host.querySelector("#ab2Grid");
+      const statusEl = host.querySelector("#ab2Status");
+      const pctEl = host.querySelector("#ab2Pct");
+      const autoBtn = host.querySelector("#ab2AutoBtn");
+      const agentLayer = host.querySelector("#ab2AgentLayer");
       const cardEls = [];
 
       ITEMS.forEach((item, i) => {
         const el = document.createElement("article");
-        el.className = "ab-card";
+        el.className = "ab2-card";
         el.innerHTML = `
-          <div class="ab-card-skeleton">
-            <div class="ab-skel-bar" style="width:45%;"></div>
-            <div class="ab-skel-bar" style="width:82%;height:18px;"></div>
-            <div class="ab-skel-bar" style="width:94%;"></div>
-            <div class="ab-skel-bar" style="width:60%;margin-top:auto;"></div>
-          </div>
-          <div class="ab-card-real">
-            <div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:${item.accentCss};letter-spacing:0.1em;">${String(i + 1).padStart(2, "0")} // ${item.badge}</div>
-              <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.08rem;margin:6px 0 5px;">${item.title}</h3>
-              <p style="font-size:0.78rem;color:#94a3b8;line-height:1.5;">${item.desc}</p>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-family:'JetBrains Mono',monospace;font-size:0.65rem;">
-              <span style="color:#64748b;">${item.level}</span>
-              <strong style="color:#fff;">${item.cta}</strong>
-            </div>
+          <span class="ab2-dim-tag" style="background:#18181b;border:1px solid rgba(255,255,255,0.2);">${item.level} · MOD ${String(i + 1).padStart(2, "0")}</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:${item.accentCss};margin-bottom:6px;">${item.badge}</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.08rem;margin-bottom:6px;">${item.title}</h3>
+          <p style="font-size:0.78rem;color:#94a3b8;line-height:1.5;margin-bottom:12px;">${item.desc}</p>
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.64rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:9px;">
+            <span style="color:#64748b;">${item.tags.split("•")[0]}</span><strong style="color:#fff;">${item.cta}</strong>
           </div>
         `;
         el.addEventListener("click", () => api.openItem(item));
@@ -1101,104 +1196,73 @@
         cardEls.push(el);
       });
 
-      // Spawn 4 Labeled AI Agent Cursors
       const AGENTS = [
-        { name: "Layout Agent",  color: "#67e8f9", x: 140, y: 180, tx: 200, ty: 200, task: "GRID" },
-        { name: "Systems Agent", color: "#34d399", x: 520, y: 240, tx: 460, ty: 280, task: "KVM" },
-        { name: "UI/UX Agent",   color: "#e879f9", x: 340, y: 360, tx: 380, ty: 320, task: "STYLE" },
-        { name: "Shader Agent",  color: "#fbbf24", x: 640, y: 180, tx: 600, ty: 260, task: "WEBGL" }
+        { name: "Layout Agent",  color: "#ef4444", x: 120, y: 180, tx: 220, ty: 220 },
+        { name: "Systems Agent", color: "#10b981", x: 540, y: 240, tx: 460, ty: 260 },
+        { name: "UI/UX Agent",   color: "#3b82f6", x: 340, y: 340, tx: 360, ty: 320 },
+        { name: "Shader Agent",  color: "#f59e0b", x: 640, y: 180, tx: 580, ty: 240 }
       ];
-
       AGENTS.forEach((ag) => {
         const node = document.createElement("div");
-        node.className = "ab-agent";
-        node.innerHTML = `
-          <svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1 L16 9 L9 11 L6 18 Z" fill="${ag.color}" stroke="#05070e" stroke-width="1.4"/></svg>
-          <span class="ab-agent-pill" style="background:${ag.color};">${ag.name}</span>
-        `;
+        node.className = "ab2-agent";
+        node.innerHTML = `<svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1 L16 9 L9 11 L6 18 Z" fill="${ag.color}" stroke="#05070e" stroke-width="1.4"/></svg><span class="ab2-agent-pill" style="background:${ag.color};">${ag.name}</span>`;
         agentLayer.appendChild(node);
         ag.el = node;
       });
 
-      let buildProgress = 0.08;
-      let autoBuilding = false;
-      let lastBuiltCards = 0;
-      let paused = false, rafId = null;
+      let buildP = 0.14, autoOn = false, lastBuilt = 0, paused = false, rafId = null;
 
       autoBtn.addEventListener("click", () => {
-        autoBuilding = !autoBuilding;
-        autoBtn.textContent = autoBuilding ? "⏸ Pause Build" : "▶ Auto-Build";
-        if (autoBuilding && buildProgress >= 0.98) {
-          scroller.scrollTop = 0;
-          buildProgress = 0.05;
-        }
+        autoOn = !autoOn;
+        autoBtn.textContent = autoOn ? "⏸ Pause" : "▶ Auto-Build";
+        if (autoOn && buildP >= 0.98) { scroller.scrollTop = 0; buildP = 0.06; }
       });
 
       function loop(ts) {
         rafId = requestAnimationFrame(loop);
         if (paused) return;
         const t = ts * 0.001;
-
-        const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
-        if (autoBuilding) {
-          scroller.scrollTop += 3.2;
-          if (scroller.scrollTop >= maxScroll - 2) {
-            autoBuilding = false;
-            autoBtn.textContent = "↻ Replay Build";
-          }
+        const maxS = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+        if (autoOn) {
+          scroller.scrollTop += 3.0;
+          if (scroller.scrollTop >= maxS - 2) { autoOn = false; autoBtn.textContent = "↻ Replay"; }
         }
 
-        // Progress advances both via scroll and minimal baseline so page isn't blank on arrival
-        const scrollP = scroller.scrollTop / maxScroll;
-        const targetP = Math.max(0.14, Math.min(1, 0.14 + scrollP * 0.86));
-        buildProgress += (targetP - buildProgress) * 0.12;
+        const targetP = Math.max(0.16, Math.min(1, 0.16 + (scroller.scrollTop / maxS) * 0.84));
+        buildP += (targetP - buildP) * 0.12;
 
-        // 1. Live Typing Headline
-        const charCount = Math.min(FULL_HERO_TEXT.length, Math.floor(buildProgress * FULL_HERO_TEXT.length * 3.2));
-        typedEl.textContent = FULL_HERO_TEXT.slice(0, charCount) + (charCount < FULL_HERO_TEXT.length ? "▌" : "");
-        heroEl.classList.toggle("built", buildProgress > 0.2);
-        heroSub.style.opacity = buildProgress > 0.24 ? "1" : "0";
+        masthead.classList.toggle("built", buildP > 0.18);
+        bioPanel.classList.toggle("built", buildP > 0.20);
+        photoPanel.classList.toggle("built", buildP > 0.25);
+        specPanel.classList.toggle("built", buildP > 0.30);
 
-        // 2. Metrics Materialize
-        metricEls.forEach((m, i) => {
-          m.classList.toggle("built", buildProgress > 0.24 + i * 0.05);
-        });
+        const chars = Math.min(HERO_TYPED.length, Math.floor(buildP * HERO_TYPED.length * 3.2));
+        typedRole.textContent = HERO_TYPED.slice(0, chars) + (chars < HERO_TYPED.length ? "▌" : "");
 
-        // 3. Project Cards Assemble One by One
-        let builtCount = 0;
+        let built = 0;
         cardEls.forEach((c, i) => {
-          const threshold = 0.32 + (i / cardEls.length) * 0.62;
-          const isBuilt = buildProgress >= threshold;
-          c.classList.toggle("built", isBuilt);
-          if (isBuilt) builtCount++;
+          const ok = buildP >= 0.32 + (i / cardEls.length) * 0.62;
+          c.classList.toggle("built", ok);
+          if (ok) built++;
         });
+        if (built > lastBuilt) api.SFX.tick(built);
+        lastBuilt = built;
 
-        if (builtCount > lastBuiltCards) {
-          api.SFX.tick(builtCount);
-          lastBuiltCards = builtCount;
-        } else if (builtCount < lastBuiltCards) {
-          lastBuiltCards = builtCount;
-        }
+        const pct = Math.min(100, Math.round(buildP * 100));
+        pctEl.textContent = `${pct}%`;
+        statusEl.textContent = pct >= 99 ? "PORTFOLIO SYNTHESIS COMPLETE ✓" : `BUILDING MODULE ${Math.min(ITEMS.length, built + 1)}/${ITEMS.length}…`;
 
-        const pct = Math.min(100, Math.round(buildProgress * 100));
-        pctEl.textContent = `${pct}% BUILT`;
-        statusText.textContent = pct >= 99
-          ? "BUILD COMPLETE ✓ — CLICK ANY CARD TO LAUNCH"
-          : `ASSEMBLING MODULE ${Math.min(ITEMS.length, builtCount + 1)} OF ${ITEMS.length}…`;
-
-        // 4. Steer the 4 AI Agent Cursors smoothly toward active elements being built
         AGENTS.forEach((ag, idx) => {
-          const targetCard = cardEls[Math.min(cardEls.length - 1, Math.max(0, builtCount - 1 + (idx % 2)))];
-          const anchor = buildProgress < 0.26 ? heroEl : targetCard;
+          const anchor = buildP < 0.32
+            ? [bioPanel, photoPanel, specPanel, masthead][idx % 4]
+            : cardEls[Math.min(cardEls.length - 1, Math.max(0, built - 1 + (idx % 2)))];
           if (anchor) {
             const r = anchor.getBoundingClientRect();
-            const ox = Math.sin(t * (1.8 + idx * 0.45) + idx * 2.1) * Math.min(140, r.width * 0.36);
-            const oy = Math.cos(t * (1.5 + idx * 0.35) + idx * 1.4) * Math.min(60, r.height * 0.32);
-            ag.tx = Math.max(20, Math.min(window.innerWidth - 130, r.left + r.width * 0.5 + ox));
-            ag.ty = Math.max(76, Math.min(window.innerHeight - 50, r.top + r.height * 0.5 + oy));
+            ag.tx = Math.max(20, Math.min(window.innerWidth - 130, r.left + r.width * 0.5 + Math.sin(t * (1.8 + idx * 0.4) + idx * 2) * Math.min(120, r.width * 0.35)));
+            ag.ty = Math.max(76, Math.min(window.innerHeight - 66, r.top + r.height * 0.5 + Math.cos(t * (1.4 + idx * 0.3) + idx) * Math.min(55, r.height * 0.3)));
           }
-          ag.x += (ag.tx - ag.x) * 0.075;
-          ag.y += (ag.ty - ag.y) * 0.075;
+          ag.x += (ag.tx - ag.x) * 0.08;
+          ag.y += (ag.ty - ag.y) * 0.08;
           ag.el.style.transform = `translate3d(${ag.x.toFixed(1)}px, ${ag.y.toFixed(1)}px, 0)`;
         });
       }
