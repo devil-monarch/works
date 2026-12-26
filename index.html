@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Avinaba Maity — Action Spiral Works &amp; UI/UX Showcase</title>
-  <meta name="description" content="Personal showcase of Avinaba Maity — 3D Translucent Spinal Column Action Spiral, Monochrome Editorial About Me, Multi-Style UI/UX Showcases, and direct links to live Systems, KVM, AI/ML, and 3D builds." />
+  <meta name="description" content="Personal showcase of Avinaba Maity — 3D Translucent Spinal Column Action Spiral, Monochrome Editorial About Me, 4 Full-Page UI/UX Showcases, and direct deep-links to live Systems, KVM, AI/ML &amp; 3D builds." />
   <meta name="theme-color" content="#070a14" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e879f9' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2367e8f9'/%3E%3C/svg%3E" />
 
@@ -15,11 +15,10 @@
 
   <style>
     :root {
-      --bg-void: #060812;
+      --bg-void: #05070e;
       --glass-border: rgba(255, 255, 255, 0.16);
-      --cyan: #67e8f9;
-      --orchid: #e879f9;
-      --rose: #f472b6;
+      --accent-a: #67e8f9;
+      --accent-b: #e879f9;
       --pearl: #f8fafc;
       --muted: #94a3b8;
       --paper: #eae9e4;
@@ -29,7 +28,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 44%, #121b30 0%, #080c18 52%, #04060d 100%);
+      background: radial-gradient(circle at 50% 44%, #111a2e 0%, #070b16 52%, #03050b 100%);
       color: var(--pearl);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -42,13 +41,13 @@
     .mist-vignette {
       position: fixed; inset: 0; z-index: 2; pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 50%, transparent 32%, rgba(4, 6, 13, 0.78) 100%),
-        radial-gradient(circle at 50% 20%, rgba(103, 232, 249, 0.10), transparent 52%),
-        radial-gradient(circle at 50% 80%, rgba(232, 121, 249, 0.10), transparent 52%);
+        radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(3, 5, 11, 0.80) 100%),
+        radial-gradient(circle at 50% 22%, rgba(103, 232, 249, 0.09), transparent 52%),
+        radial-gradient(circle at 50% 78%, rgba(232, 121, 249, 0.09), transparent 52%);
     }
 
     /* =========================================================================
-       TOP GLASS HUD & BOTTOM-LEFT FILTER MENU (ACTION SPIRAL)
+       TOP GLASS HUD & BOTTOM-LEFT FILTER MENU
        ========================================================================= */
     .top-hud {
       position: fixed; top: 20px; left: 24px; right: 24px; z-index: 30;
@@ -61,8 +60,9 @@
     }
     .brand-orb {
       width: 11px; height: 11px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--orchid));
-      box-shadow: 0 0 16px var(--cyan), 0 0 28px rgba(232, 121, 249, 0.5);
+      background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+      box-shadow: 0 0 16px var(--accent-a), 0 0 28px var(--accent-b);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
     }
     .brand-text {
       font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 0.92rem;
@@ -82,13 +82,14 @@
     }
     .nav-pill button, .nav-pill a {
       border: none; background: transparent; color: #cbd5e1;
-      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+      font-family: "JetBrains Mono", monospace; font-size: 0.67rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
     }
     .nav-pill button:hover, .nav-pill a:hover, .nav-pill button.active {
-      background: rgba(255, 255, 255, 0.12); color: #fff;
+      background: rgba(255, 255, 255, 0.13); color: #fff;
     }
+    .nav-pill .sfx-btn.muted { opacity: 0.55; }
     .nav-pill .studio-link {
       background: linear-gradient(135deg, rgba(103, 232, 249, 0.18), rgba(232, 121, 249, 0.22));
       border: 1px solid rgba(232, 121, 249, 0.35); color: #f5d0fe;
@@ -96,7 +97,7 @@
 
     .filter-hud {
       position: fixed; left: 26px; bottom: 26px; z-index: 30;
-      display: flex; flex-direction: column; gap: 10px; max-width: 240px;
+      display: flex; flex-direction: column; gap: 10px; max-width: 245px;
     }
     .filter-heading {
       font-family: "JetBrains Mono", monospace; font-size: 0.64rem; font-weight: 700;
@@ -110,9 +111,9 @@
       display: inline-flex; align-items: center; gap: 7px; padding: 3px 0; transition: all 0.16s ease;
     }
     .filter-btn:hover, .filter-btn.active { color: #fff; transform: translateX(4px); }
-    .filter-btn.active { color: var(--cyan); font-weight: 700; }
+    .filter-btn.active { color: var(--accent-a); font-weight: 700; }
     .filter-btn span.arrow { opacity: 0.5; }
-    .filter-btn.active span.arrow, .filter-btn:hover span.arrow { opacity: 1; color: var(--orchid); }
+    .filter-btn.active span.arrow, .filter-btn:hover span.arrow { opacity: 1; color: var(--accent-b); }
 
     .hud-about-cta {
       margin-top: 6px; padding: 9px 16px; border-radius: 999px;
@@ -123,79 +124,113 @@
       backdrop-filter: blur(12px); align-self: flex-start; transition: all 0.2s ease;
     }
     .hud-about-cta:hover {
-      border-color: var(--cyan); background: rgba(103, 232, 249, 0.18);
+      border-color: var(--accent-a); background: rgba(103, 232, 249, 0.18);
       box-shadow: 0 0 24px rgba(103, 232, 249, 0.28);
     }
 
+    /* Right-Side Anatomical Spine Telemetry Rail */
     .spiral-rail {
       position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 30;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-      font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.65rem; color: var(--muted);
+    }
+    .rail-vertebra-badge {
+      padding: 4px 8px; border-radius: 8px;
+      background: rgba(12, 16, 30, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--accent-a); font-weight: 700; letter-spacing: 0.1em;
+      min-width: 44px; text-align: center; backdrop-filter: blur(10px);
+      transition: color 0.3s ease, border-color 0.3s ease;
     }
     .rail-track {
-      width: 2px; height: 150px; background: rgba(255, 255, 255, 0.12);
+      width: 2px; height: 146px; background: rgba(255, 255, 255, 0.12);
       border-radius: 999px; position: relative; overflow: hidden;
     }
     .rail-fill {
       position: absolute; top: 0; left: 0; right: 0; height: 20%;
-      background: linear-gradient(180deg, var(--cyan), var(--orchid)); border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-a), var(--accent-b));
+      border-radius: 999px;
     }
     .scroll-hint {
       position: fixed; bottom: 26px; right: 26px; z-index: 30;
-      font-family: "JetBrains Mono", monospace; font-size: 0.65rem;
+      font-family: "JetBrains Mono", monospace; font-size: 0.64rem;
       letter-spacing: 0.14em; text-transform: uppercase; color: rgba(148, 163, 184, 0.8);
       pointer-events: none;
     }
 
     /* =========================================================================
-       3D ACTION SPIRAL STAGE & FROSTED GLASS CARDS
+       3D ACTION SPIRAL STAGE & HOLOGRAPHIC GLASS CARDS
        ========================================================================= */
     .spiral-stage {
       position: fixed; inset: 0; z-index: 10;
-      perspective: 1400px; overflow: hidden; touch-action: none;
+      perspective: 1450px; overflow: hidden; touch-action: none;
     }
     .spiral-card {
       position: absolute; top: 50%; left: 50%;
-      width: min(450px, 84vw); height: min(295px, 49vh);
-      margin-left: calc(min(450px, 84vw) / -2);
-      margin-top: calc(min(295px, 49vh) / -2);
+      width: min(460px, 84vw); height: min(302px, 50vh);
+      margin-left: calc(min(460px, 84vw) / -2);
+      margin-top: calc(min(302px, 50vh) / -2);
       border-radius: 24px; overflow: hidden; cursor: pointer;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.10), rgba(11, 16, 30, 0.72));
-      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.10), rgba(10, 15, 28, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       display: flex; flex-direction: column; justify-content: space-between;
-      padding: 22px 24px; will-change: transform, opacity;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+      padding: 22px 24px;
+      will-change: transform, opacity, filter;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .spiral-card.is-front {
-      border-color: rgba(103, 232, 249, 0.58);
-      box-shadow: 0 38px 95px rgba(0, 0, 0, 0.78), 0 0 42px rgba(103, 232, 249, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      border-color: var(--card-accent, rgba(103, 232, 249, 0.62));
+      box-shadow:
+        0 40px 96px rgba(0, 0, 0, 0.82),
+        0 0 44px var(--card-glow, rgba(103, 232, 249, 0.22)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.40);
     }
-    .spiral-card-bg { position: absolute; inset: 0; z-index: 0; opacity: 0.38; pointer-events: none; transition: opacity 0.25s ease; }
-    .spiral-card.is-front .spiral-card-bg { opacity: 0.58; }
-    .card-top, .card-mid, .card-foot { position: relative; z-index: 2; }
+    .spiral-card-bg { position: absolute; inset: 0; z-index: 0; opacity: 0.40; pointer-events: none; transition: opacity 0.25s ease; }
+    .spiral-card.is-front .spiral-card-bg { opacity: 0.64; }
+
+    /* Custom Visual Motif Layer inside Each Card */
+    .card-motif {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0.32; transition: opacity 0.25s ease;
+    }
+    .spiral-card.is-front .card-motif { opacity: 0.56; }
+
+    /* Holographic Mouse Glare Layer */
+    .card-glare {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+      background: radial-gradient(
+        260px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(255, 255, 255, 0.24),
+        rgba(103, 232, 249, 0.11) 35%,
+        transparent 70%
+      );
+      transition: opacity 0.2s ease;
+    }
+    .spiral-card.is-front:hover .card-glare { opacity: 1; }
+
+    .card-top, .card-mid, .card-foot { position: relative; z-index: 3; }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .card-badge {
       font-family: "JetBrains Mono", monospace; font-size: 0.62rem; font-weight: 700;
       letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
-      background: rgba(6, 9, 18, 0.58); border: 1px solid rgba(255, 255, 255, 0.18); color: #e0f2fe;
+      background: rgba(6, 9, 18, 0.62); border: 1px solid rgba(255, 255, 255, 0.2); color: #e0f2fe;
     }
-    .card-badge.ui-badge { border-color: rgba(232, 121, 249, 0.55); color: #f5d0fe; background: rgba(88, 28, 135, 0.45); }
-    .card-index { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: rgba(255, 255, 255, 0.6); }
+    .card-badge.ui-badge { border-color: rgba(232, 121, 249, 0.55); color: #f5d0fe; background: rgba(88, 28, 135, 0.48); }
+    .card-index { font-family: "JetBrains Mono", monospace; font-size: 0.67rem; color: rgba(255, 255, 255, 0.66); }
     .card-mid { margin: auto 0; }
     .card-title {
-      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.36rem, 3.1vw, 1.86rem);
+      font-family: "Space Grotesk", sans-serif; font-size: clamp(1.36rem, 3.1vw, 1.88rem);
       font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; color: #fff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
     }
-    .card-desc { margin-top: 8px; font-size: 0.84rem; line-height: 1.5; color: rgba(226, 232, 240, 0.86); max-width: 92%; }
+    .card-desc { margin-top: 8px; font-size: 0.84rem; line-height: 1.5; color: rgba(226, 232, 240, 0.88); max-width: 92%; }
     .card-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
     .card-tags {
-      font-family: "JetBrains Mono", monospace; font-size: 0.64rem; color: rgba(203, 213, 225, 0.8);
+      font-family: "JetBrains Mono", monospace; font-size: 0.63rem; color: rgba(203, 213, 225, 0.82);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .card-action {
@@ -205,8 +240,8 @@
       background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
     }
     .spiral-card.is-front .card-action {
-      background: linear-gradient(135deg, rgba(103, 232, 249, 0.28), rgba(232, 121, 249, 0.32));
-      border-color: rgba(103, 232, 249, 0.65);
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.26), rgba(232, 121, 249, 0.30));
+      border-color: var(--card-accent, rgba(103, 232, 249, 0.7));
     }
 
     /* =========================================================================
@@ -220,10 +255,10 @@
     .page-overlay.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
     .overlay-return-bar {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 130;
       display: none; align-items: center; gap: 10px;
       padding: 6px 8px 6px 12px; border-radius: 999px;
-      background: rgba(10, 11, 16, 0.88); border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 11, 16, 0.88); border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
       font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: #e2e8f0;
@@ -242,15 +277,29 @@
     }
     .switch-ui-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
 
+    /* Inverting Editorial Cursor (Active inside About Me on desktop) */
+    .echo-cursor {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #ffffff; mix-blend-mode: difference;
+      pointer-events: none; opacity: 0;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+    .echo-cursor.visible { opacity: 1; }
+    .echo-cursor.big { width: 48px; height: 48px; }
+
     /* =========================================================================
-       ABOUT ME — ECHO / EDITORIAL MONOCHROME EXPERIENCE
+       ABOUT ME — ECHO EDITORIAL MONOCHROME EXPERIENCE
        ========================================================================= */
     .echo-about {
       position: relative; background: var(--paper); color: var(--ink);
-      min-height: 100vh; overflow-x: hidden;
+      min-height: 100vh; overflow-x: clip;
     }
+
+    /* 00. Blinking Eyes Curtain */
     .eyes-curtain {
-      position: fixed; inset: 0; z-index: 110; background: #000000;
+      position: fixed; inset: 0; z-index: 125; background: #000000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
     }
@@ -282,10 +331,11 @@
     }
     .eyes-skip {
       margin-top: 44px; font-family: "JetBrains Mono", monospace; font-size: 0.66rem;
-      letter-spacing: 0.22em; color: rgba(255, 255, 255, 0.42); text-transform: uppercase;
+      letter-spacing: 0.22em; color: rgba(255, 255, 255, 0.45); text-transform: uppercase;
       cursor: pointer; background: none; border: none;
     }
 
+    /* 01. Studio Hero + Interactive Real Photo Portrait Canvas */
     .echo-hero {
       position: relative; min-height: 100vh; width: 100%;
       background: var(--paper); color: var(--ink);
@@ -308,10 +358,24 @@
     }
     .echo-portrait-card {
       position: absolute; left: 50%; bottom: clamp(28px, 8vh, 84px); transform: translateX(-50%);
-      width: clamp(200px, 24vw, 310px); aspect-ratio: 3 / 4;
-      background: linear-gradient(180deg, #d7d6d1 0%, #c8c7c1 100%);
-      border: 1px solid rgba(12, 12, 14, 0.14); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.18);
-      overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+      width: clamp(220px, 26vw, 335px); aspect-ratio: 4 / 5;
+      background: #d8d7d1; border: 1px solid rgba(12, 12, 14, 0.16);
+      box-shadow: 0 32px 76px rgba(0, 0, 0, 0.22);
+      overflow: hidden; cursor: crosshair;
+    }
+    .echo-portrait-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 18%; display: block;
+    }
+    .echo-portrait-webgl {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
+    }
+    .echo-portrait-webgl canvas { width: 100% !important; height: 100% !important; display: block; }
+    .echo-portrait-hint {
+      position: absolute; bottom: 10px; left: 10px; z-index: 4;
+      padding: 4px 9px; background: rgba(9, 9, 11, 0.72); color: #f4f4f6;
+      font-family: "JetBrains Mono", monospace; font-size: 0.58rem; letter-spacing: 0.12em;
+      text-transform: uppercase; pointer-events: none; backdrop-filter: blur(6px);
     }
     .echo-scroll-note {
       position: absolute; left: 0; bottom: clamp(110px, 19vh, 185px);
@@ -319,9 +383,10 @@
       letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; color: #18181b;
     }
 
+    /* 02. Dark Kinetic ABOUT ME + Scroll-Velocity Diagonal Tapes */
     .echo-dark-stage {
       position: relative; min-height: 105vh; background: #070709; color: #f4f4f6;
-      padding: 110px 0 90px; overflow: hidden;
+      padding: 110px 0 92px; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .echo-dark-top {
@@ -352,24 +417,24 @@
 
     .echo-tapes {
       position: relative; z-index: 2; margin-top: 64px;
-      display: flex; flex-direction: column; gap: 12px; transform: rotate(-3.2deg) scale(1.06);
+      display: flex; flex-direction: column; gap: 12px;
+      transform: rotate(-3.2deg) scale(1.06);
     }
-    .echo-tape-row {
-      display: flex; width: max-content;
+    .echo-tape-clip {
+      overflow: hidden; width: 100%;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.03);
-      animation: echoMarquee 24s linear infinite;
     }
-    .echo-tape-row.rev { animation-direction: reverse; animation-duration: 28s; }
+    .echo-tape-track { display: flex; width: max-content; will-change: transform; }
     .echo-tape-item {
       font-family: "Anton", "Space Grotesk", sans-serif;
       font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 1.02;
       letter-spacing: 0.03em; padding: 8px 26px; color: #f4f4f6; white-space: nowrap;
     }
     .echo-tape-item.hollow { color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45); }
-    @keyframes echoMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+    /* 03. Crisp Statement */
     .echo-statement {
       background: var(--paper); color: var(--ink);
       padding: clamp(72px, 12vh, 130px) clamp(18px, 4vw, 54px);
@@ -383,38 +448,46 @@
     .echo-stmt-line.right { text-align: right; margin-top: 10px; }
     .echo-stmt-sub { max-width: 660px; margin-top: 40px; font-size: 0.96rem; line-height: 1.75; color: #3f3f46; }
 
+    /* 04. STICKY FADING & RE-EMERGING "SERVICES" + FROSTED 4-COLUMN GRID */
     .echo-services {
-      background: var(--paper); color: var(--ink);
-      padding: 44px clamp(18px, 4vw, 54px) 90px;
-      border-bottom: 1px solid rgba(12, 12, 14, 0.14); position: relative; overflow: hidden;
+      position: relative; background: var(--paper); color: var(--ink);
+      padding: 64px clamp(18px, 4vw, 54px) 160px;
+      border-bottom: 1px solid rgba(12, 12, 14, 0.14);
+    }
+    .echo-services-sticky {
+      position: sticky; top: 82px; z-index: 1;
+      pointer-events: none; will-change: opacity, filter, transform;
+      padding-bottom: 24px;
     }
     .echo-services-banner {
       font-family: "Anton", "Space Grotesk", sans-serif;
-      font-size: clamp(4.8rem, 15vw, 13.5rem); line-height: 0.84;
+      font-size: clamp(5.2rem, 16.5vw, 15rem); line-height: 0.84;
       letter-spacing: -0.02em; text-transform: uppercase; color: #0c0c0e;
-      margin-bottom: -18px; position: relative; z-index: 1;
+      text-align: left;
     }
     .echo-svc-grid {
-      position: relative; z-index: 2;
+      position: relative; z-index: 3; margin-top: 46px;
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid rgba(12, 12, 14, 0.22);
-      border-left: 1px solid rgba(12, 12, 14, 0.18);
-      background: rgba(234, 233, 228, 0.92);
+      border-top: 1px solid rgba(12, 12, 14, 0.24);
+      border-left: 1px solid rgba(12, 12, 14, 0.20);
+      background: rgba(234, 233, 228, 0.78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
     }
     .echo-svc-col {
       padding: 24px 20px 26px;
       border-right: 1px solid rgba(12, 12, 14, 0.18);
       border-bottom: 1px solid rgba(12, 12, 14, 0.18);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 365px;
       transition: background 0.2s ease;
     }
-    .echo-svc-col:hover { background: #ffffff; }
+    .echo-svc-col:hover { background: rgba(255, 255, 255, 0.92); }
     .echo-svc-num { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: #52525b; letter-spacing: 0.08em; }
     .echo-svc-title { font-family: "Space Grotesk", sans-serif; font-size: 1.24rem; font-weight: 700; line-height: 1.2; margin: 10px 0 12px; color: #09090b; }
-    .echo-svc-desc { font-size: 0.8rem; line-height: 1.6; color: #52525b; }
+    .echo-svc-desc { font-size: 0.8rem; line-height: 1.6; color: #3f3f46; }
     .echo-svc-art {
       margin: 22px 0 18px; height: 96px; border: 1px solid rgba(12, 12, 14, 0.14);
-      background: #f4f3ef; display: flex; align-items: center; justify-content: center;
+      background: rgba(248, 247, 243, 0.85); display: flex; align-items: center; justify-content: center;
       font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: #18181b; text-align: center;
     }
     .echo-svc-link {
@@ -422,30 +495,44 @@
       color: #09090b; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .echo-svc-link:hover { text-decoration: underline; }
+    .echo-services-tail { height: 22vh; }
 
+    /* 05. Scroll-Driven "LET'S [CHESS FRAME] COOK" Zoom Section */
     .echo-zoom-section {
-      background: var(--paper); padding: clamp(72px, 12vh, 130px) clamp(18px, 4vw, 54px);
+      background: var(--paper); padding: clamp(86px, 14vh, 150px) clamp(18px, 4vw, 54px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border-bottom: 1px solid rgba(12, 12, 14, 0.14);
+      border-bottom: 1px solid rgba(12, 12, 14, 0.14); overflow: hidden;
+    }
+    .echo-cook-stage {
+      width: 100%; max-width: 1180px;
+      display: flex; align-items: center; justify-content: center; gap: clamp(14px, 3vw, 36px);
+      position: relative;
+    }
+    .echo-flank-word {
+      font-family: "Anton", "Space Grotesk", sans-serif;
+      font-size: clamp(2.4rem, 7vw, 6.4rem); line-height: 0.9;
+      color: #09090b; letter-spacing: 0.02em; user-select: none; will-change: transform, opacity;
+      flex-shrink: 0;
     }
     .echo-chess-frame {
-      width: min(860px, 100%); aspect-ratio: 16 / 10;
+      width: min(680px, 64vw); aspect-ratio: 16 / 10;
       background: linear-gradient(180deg, #dcdbd5 0%, #c9c8c0 100%);
       border: 1px solid rgba(12, 12, 14, 0.18); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.14);
       position: relative; overflow: hidden;
-      transform: scale(0.72); opacity: 0.75; transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+      will-change: transform, opacity, filter;
       display: flex; align-items: center; justify-content: center;
     }
     .echo-chess-caption {
-      position: absolute; bottom: 16px; left: 20px; right: 20px;
+      position: absolute; bottom: 14px; left: 18px; right: 18px;
       display: flex; justify-content: space-between;
-      font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.12em;
+      font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.12em;
       text-transform: uppercase; color: #27272a;
     }
 
-    .echo-footer { background: var(--paper); color: var(--ink); padding: clamp(64px, 10vh, 110px) clamp(20px, 5vw, 64px) 56px; }
+    /* 06. Editorial Serif Contact + Giant Edge-to-Edge Footer Wordmark */
+    .echo-footer { background: var(--paper); color: var(--ink); padding: clamp(72px, 10vh, 110px) clamp(20px, 5vw, 64px) 18px; overflow: hidden; }
     .echo-footer-top {
-      max-width: 1120px; margin: 0 auto;
+      max-width: 1140px; margin: 0 auto;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px;
       padding-bottom: 48px; border-bottom: 1px solid rgba(12, 12, 14, 0.18);
     }
@@ -457,7 +544,7 @@
     }
     .echo-contact-box:hover { background: #09090b; color: #eae9e4; }
     .echo-footer-bottom {
-      max-width: 1120px; margin: 28px auto 0;
+      max-width: 1140px; margin: 28px auto 22px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
       font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: #52525b;
     }
@@ -467,6 +554,12 @@
       font-family: inherit; font-size: inherit; font-weight: 600; cursor: pointer;
     }
     .echo-footer-links a:hover, .echo-footer-links button:hover { text-decoration: underline; }
+    .echo-footer-giant {
+      font-family: "Anton", "Space Grotesk", sans-serif;
+      font-size: clamp(4.8rem, 22.5vw, 20.5rem); line-height: 0.78;
+      letter-spacing: -0.02em; text-align: center; color: #09090b;
+      margin-top: 12px; user-select: none;
+    }
 
     /* =========================================================================
        4 DEDICATED FULL-PAGE UI/UX SHOWCASES
@@ -516,10 +609,12 @@
       .echo-dark-top { grid-template-columns: 1fr; }
     }
     @media (max-width: 780px) {
-      .brand-sub, .scroll-hint, .spiral-rail, .echo-scroll-note { display: none; }
+      .brand-sub, .scroll-hint, .spiral-rail, .echo-scroll-note, .echo-cursor { display: none !important; }
       .top-hud { top: 14px; left: 14px; right: 14px; }
       .filter-hud { left: 14px; bottom: 14px; }
       .au-grid, .ku-hero, .so-shell, .echo-svc-grid { grid-template-columns: 1fr; }
+      .echo-cook-stage { flex-direction: column; }
+      .echo-chess-frame { width: 100%; }
       .li-row { grid-template-columns: 72px 1fr 96px; }
       .li-row .li-hide-sm { display: none; }
     }
@@ -529,6 +624,9 @@
   <!-- 3D Semi-Transparent Human Spinal Column Canvas -->
   <div id="spineCanvasWrap" aria-hidden="true"></div>
   <div class="mist-vignette" aria-hidden="true"></div>
+
+  <!-- Inverting Editorial Cursor (Active inside About Me) -->
+  <div class="echo-cursor" id="echoCursor" aria-hidden="true"></div>
 
   <!-- Top Minimal Glass Navigation -->
   <header class="top-hud">
@@ -542,6 +640,7 @@
       <button type="button" id="navWorkBtn" class="active">Spiral</button>
       <button type="button" id="navUiBtn">UI/UX</button>
       <button type="button" id="navAboutBtn">About</button>
+      <button type="button" id="sfxToggleBtn" class="sfx-btn" title="Toggle Glass Audio SFX">🔊 SFX</button>
       <a href="https://devil-monarch.github.io/" target="_blank" rel="noopener noreferrer" class="studio-link">OG Studio ↗</a>
     </nav>
   </header>
@@ -559,8 +658,9 @@
     <button type="button" class="hud-about-cta" id="hudAboutBtn">About Me →</button>
   </aside>
 
-  <!-- Right-Side Spiral Progress Rail -->
+  <!-- Right-Side Anatomical Telemetry Rail -->
   <div class="spiral-rail" id="spiralRail" aria-hidden="true">
+    <div class="rail-vertebra-badge" id="railVertebra">C3</div>
     <span id="railCurr">01</span>
     <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
     <span id="railTotal">12</span>
@@ -587,127 +687,219 @@
       const OG = "https://devil-monarch.github.io";
 
       /* =======================================================================
-         1. PORTFOLIO WORKS + 4 DEDICATED UI/UX PAGES
+         0. CRYSTAL / GLASS MICRO-AUDIO ENGINE
+         ======================================================================= */
+      const SpiralSFX = (() => {
+        let ctx = null;
+        let enabled = true;
+        function getCtx() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          return ctx;
+        }
+        return {
+          isEnabled: () => enabled,
+          toggle() { enabled = !enabled; return enabled; },
+          tick(pitchOffset = 0) {
+            const c = getCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = "sine";
+            const f = 820 + (pitchOffset % 6) * 65;
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.45, now + 0.055);
+            g.gain.setValueAtTime(0.0005, now);
+            g.gain.linearRampToValueAtTime(0.032, now + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0004, now + 0.09);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now); osc.stop(now + 0.1);
+          },
+          swell() {
+            const c = getCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [261.63, 392.0, 523.25].forEach((freq, i) => {
+              const osc = c.createOscillator();
+              const g = c.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + i * 0.04);
+              g.gain.setValueAtTime(0.0004, now + i * 0.04);
+              g.gain.linearRampToValueAtTime(0.025, now + i * 0.04 + 0.12);
+              g.gain.exponentialRampToValueAtTime(0.0003, now + i * 0.04 + 0.55);
+              osc.connect(g); g.connect(c.destination);
+              osc.start(now + i * 0.04); osc.stop(now + i * 0.04 + 0.6);
+            });
+          }
+        };
+      })();
+
+      /* =======================================================================
+         1. BESPOKE SVG MOTIFS FOR EACH SPIRAL CARD
+         ======================================================================= */
+      const MOTIFS = {
+        grid: `<svg viewBox="0 0 460 300" width="100%" height="100%" preserveAspectRatio="none"><defs><pattern id="mGrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="0.7"/></pattern></defs><rect width="460" height="300" fill="url(#mGrid)"/><rect x="300" y="34" width="124" height="74" rx="10" fill="none" stroke="rgba(103,232,249,0.55)" stroke-width="1.2"/></svg>`,
+        windows: `<svg viewBox="0 0 460 300" width="100%" height="100%"><rect x="245" y="28" width="185" height="118" rx="12" fill="none" stroke="rgba(244,114,182,0.5)" stroke-width="1.2"/><line x1="245" y1="50" x2="430" y2="50" stroke="rgba(255,255,255,0.28)"/><circle cx="260" cy="39" r="3" fill="#f43f5e"/><circle cx="272" cy="39" r="3" fill="#f59e0b"/><circle cx="284" cy="39" r="3" fill="#10b981"/><rect x="285" y="96" width="150" height="92" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(232,121,249,0.55)" stroke-width="1.2"/></svg>`,
+        editorial: `<svg viewBox="0 0 460 300" width="100%" height="100%"><line x1="28" y1="74" x2="432" y2="74" stroke="rgba(255,255,255,0.25)"/><line x1="312" y1="24" x2="312" y2="276" stroke="rgba(244,114,182,0.4)"/><text x="328" y="138" fill="rgba(255,255,255,0.28)" font-family="Georgia,serif" font-style="italic" font-size="68">04</text></svg>`,
+        kernel: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g stroke="rgba(16,185,129,0.48)" fill="none" stroke-width="1.1"><rect x="292" y="36" width="136" height="36" rx="6"/><rect x="292" y="84" width="136" height="36" rx="6"/><rect x="292" y="132" width="136" height="36" rx="6"/><path d="M360 72 V84 M360 120 V132"/></g><g fill="rgba(110,231,183,0.7)" font-family="monospace" font-size="10"><text x="306" y="58">CR3 → PML4</text><text x="306" y="106">EPT → HPA</text><text x="306" y="154">eBPF: PASS</text></g></svg>`,
+        wave: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g fill="rgba(192,132,252,0.55)"><rect x="280" y="92" width="6" height="44" rx="3"/><rect x="294" y="70" width="6" height="88" rx="3"/><rect x="308" y="52" width="6" height="124" rx="3"/><rect x="322" y="82" width="6" height="64" rx="3"/><rect x="336" y="42" width="6" height="144" rx="3"/><rect x="350" y="66" width="6" height="96" rx="3"/><rect x="364" y="86" width="6" height="56" rx="3"/><rect x="378" y="60" width="6" height="108" rx="3"/><rect x="392" y="96" width="6" height="36" rx="3"/></g></svg>`,
+        neural: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g stroke="rgba(56,189,248,0.42)" stroke-width="1"><line x1="290" y1="68" x2="355" y2="54"/><line x1="290" y1="68" x2="355" y2="108"/><line x1="290" y1="138" x2="355" y2="54"/><line x1="290" y1="138" x2="355" y2="108"/><line x1="290" y1="138" x2="355" y2="162"/><line x1="355" y1="54" x2="416" y2="108"/><line x1="355" y1="108" x2="416" y2="108"/><line x1="355" y1="162" x2="416" y2="108"/></g><g fill="#38bdf8"><circle cx="290" cy="68" r="5"/><circle cx="290" cy="138" r="5"/><circle cx="355" cy="54" r="5"/><circle cx="355" cy="108" r="5"/><circle cx="355" cy="162" r="5"/><circle cx="416" cy="108" r="7"/></g></svg>`,
+        rings: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g fill="none" stroke="rgba(192,132,252,0.52)" stroke-width="1.2"><circle cx="366" cy="112" r="74" stroke-dasharray="6 5"/><circle cx="366" cy="112" r="50"/><circle cx="366" cy="112" r="24" stroke="#67e8f9"/></g></svg>`,
+        saas: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g stroke="rgba(226,232,240,0.28)" fill="none"><rect x="260" y="38" width="174" height="28" rx="6"/><rect x="260" y="76" width="174" height="28" rx="6"/><rect x="260" y="114" width="174" height="28" rx="6"/><rect x="260" y="152" width="174" height="28" rx="6"/></g></svg>`,
+        radar: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g fill="none" stroke="rgba(103,232,249,0.42)"><circle cx="362" cy="114" r="76"/><circle cx="362" cy="114" r="48"/><circle cx="362" cy="114" r="20"/><line x1="286" y1="114" x2="438" y2="114"/><line x1="362" y1="38" x2="362" y2="190"/></g><circle cx="390" cy="84" r="4" fill="#f472b6"/><circle cx="332" cy="138" r="4" fill="#67e8f9"/></svg>`,
+        packets: `<svg viewBox="0 0 460 300" width="100%" height="100%"><path d="M268 62 L422 92 L268 126 L422 158" fill="none" stroke="rgba(167,139,250,0.6)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="268" cy="62" r="4.5" fill="#67e8f9"/><circle cx="422" cy="92" r="4.5" fill="#c084fc"/><circle cx="268" cy="126" r="4.5" fill="#67e8f9"/><circle cx="422" cy="158" r="4.5" fill="#10b981"/></svg>`,
+        code: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g fill="rgba(251,191,36,0.48)" font-family="monospace" font-size="13"><text x="278" y="64">&gt;&gt;&gt; import wasm</text><text x="278" y="92">def solve(G):</text><text x="294" y="118">return opt</text><text x="278" y="148">0x20080 -&gt; OK</text></g></svg>`,
+        arcade: `<svg viewBox="0 0 460 300" width="100%" height="100%"><g fill="none" stroke="rgba(236,72,153,0.48)" stroke-width="1.3"><polygon points="362,38 416,132 308,132"/><polygon points="362,64 396,122 328,122" stroke="#67e8f9"/></g></svg>`
+      };
+
+      /* =======================================================================
+         2. PORTFOLIO WORKS + 4 DEDICATED UI/UX PAGES (WITH SPINE COLOR SYNC)
          ======================================================================= */
       const ITEMS = [
         {
-          id: "ui-aurelia", cat: "uiux", type: "uiux",
+          id: "ui-aurelia", cat: "uiux", type: "uiux", level: "C3",
+          spineA: 0x67e8f9, spineB: 0xf472b6, accentCss: "#67e8f9", glowCss: "rgba(103,232,249,0.26)", motif: MOTIFS.grid,
           badge: "UI/UX PAGE 01 // FINTECH",
           title: "Aurelia Pay — Swiss Fintech UI",
           desc: "Clean light-mode neo-banking interface with live currency conversion, metal card freeze toggle, and hairline Swiss grid discipline.",
           tags: "FIGMA • DESIGN SYSTEM • LIGHT UI", cta: "Open Full Page →",
-          bg: "radial-gradient(circle at 80% 20%, rgba(103,232,249,0.42), transparent 55%), linear-gradient(135deg, rgba(248,250,252,0.22), rgba(15,23,42,0.55))"
+          bg: "radial-gradient(circle at 80% 20%, rgba(103,232,249,0.40), transparent 55%), linear-gradient(135deg, rgba(248,250,252,0.18), rgba(15,23,42,0.62))"
         },
         {
-          id: "os", cat: "worlds", type: "link",
+          id: "os", cat: "worlds", type: "link", level: "C5",
+          spineA: 0xf43f5e, spineB: 0xe879f9, accentCss: "#fb7185", glowCss: "rgba(244,63,94,0.28)", motif: MOTIFS.windows,
           badge: "LIVE BUILD // WEB DESKTOP",
           title: "MONARCH OS & eBPF Guard",
           desc: "Bootable Arch/Hyprland browser desktop with draggable glass windows, live GitHub REST telemetry, and an interactive Kernel eBPF syscall filter.",
           tags: "HTML5 • JS • KERNEL eBPF • PWA", cta: "Launch on OG Site ↗",
           href: `${OG}/os.html`,
-          bg: "radial-gradient(circle at 20% 25%, rgba(232,121,249,0.35), transparent 55%), linear-gradient(135deg, rgba(15,23,42,0.6), rgba(30,27,75,0.6))"
+          bg: "radial-gradient(circle at 20% 25%, rgba(244,63,94,0.34), transparent 55%), linear-gradient(135deg, rgba(15,23,42,0.62), rgba(30,27,75,0.65))"
         },
         {
-          id: "ui-kuro", cat: "uiux", type: "uiux",
+          id: "ui-kuro", cat: "uiux", type: "uiux", level: "C7",
+          spineA: 0xf472b6, spineB: 0xfde68a, accentCss: "#f472b6", glowCss: "rgba(244,114,182,0.26)", motif: MOTIFS.editorial,
           badge: "UI/UX PAGE 02 // EDITORIAL",
           title: "Kuro Atelier — Luxury Commerce",
           desc: "High-fashion brutalist editorial storefront featuring oversized serif typography, interactive garment colorways, and minimal bag flow.",
           tags: "EDITORIAL • SERIF • E-COMMERCE UI", cta: "Open Full Page →",
-          bg: "radial-gradient(circle at 75% 80%, rgba(244,114,182,0.38), transparent 55%), linear-gradient(135deg, rgba(39,35,32,0.6), rgba(15,23,42,0.65))"
+          bg: "radial-gradient(circle at 75% 80%, rgba(244,114,182,0.38), transparent 55%), linear-gradient(135deg, rgba(39,35,32,0.62), rgba(15,23,42,0.68))"
         },
         {
-          id: "systems", cat: "systems", type: "link",
+          id: "systems", cat: "systems", type: "link", level: "T2",
+          spineA: 0x10b981, spineB: 0x38bdf8, accentCss: "#34d399", glowCss: "rgba(16,185,129,0.28)", motif: MOTIFS.kernel,
           badge: "LIVE BUILD // 7 SIMULATORS",
           title: "OS, VT-x/EPT & eBPF Systems Lab",
           desc: "Seven browser-native systems simulators: CPU Scheduler, Virtual Memory, x86 Debugger, VM-Exit, ELF32 CrackMe, Intel VT-x/EPT Walker & eBPF.",
           tags: "KERNEL • x86 • VT-x • SECCOMP", cta: "Launch on OG Site ↗",
           href: `${OG}/systems-lab.html`,
-          bg: "radial-gradient(circle at 30% 75%, rgba(16,185,129,0.35), transparent 55%), linear-gradient(135deg, rgba(6,78,59,0.38), rgba(15,23,42,0.7))"
+          bg: "radial-gradient(circle at 30% 75%, rgba(16,185,129,0.36), transparent 55%), linear-gradient(135deg, rgba(6,78,59,0.40), rgba(15,23,42,0.72))"
         },
         {
-          id: "ui-solstice", cat: "uiux", type: "uiux",
+          id: "ui-solstice", cat: "uiux", type: "uiux", level: "T4",
+          spineA: 0xc084fc, spineB: 0x38bdf8, accentCss: "#c084fc", glowCss: "rgba(192,132,252,0.28)", motif: MOTIFS.wave,
           badge: "UI/UX PAGE 03 // SPATIAL GLASS",
           title: "Solstice — Spatial Audio OS",
           desc: "Vibrant aurora-backed frosted glass media player with working track switching, real-time EQ sliders, and spatial depth cues.",
           tags: "GLASSMORPHISM • SPATIAL • MEDIA UI", cta: "Open Full Page →",
-          bg: "radial-gradient(circle at 25% 20%, rgba(192,132,252,0.5), transparent 55%), radial-gradient(circle at 80% 80%, rgba(56,189,248,0.45), transparent 55%)"
+          bg: "radial-gradient(circle at 25% 20%, rgba(192,132,252,0.48), transparent 55%), radial-gradient(circle at 80% 80%, rgba(56,189,248,0.42), transparent 55%)"
         },
         {
-          id: "ai-lab", cat: "ai", type: "link",
+          id: "ai-lab", cat: "ai", type: "link", level: "T7",
+          spineA: 0x38bdf8, spineB: 0x818cf8, accentCss: "#38bdf8", glowCss: "rgba(56,189,248,0.28)", motif: MOTIFS.neural,
           badge: "LIVE BUILD // 5 AI TOOLS",
           title: "Interactive AI & ML Mini-Lab v2",
           desc: "Zero-library Neural Network backpropagation, Transformer Self-Attention heatmaps, Draw-a-Digit (0–9) Classifier, A* Pathfinding & K-Means.",
           tags: "NEURAL NETS • TRANSFORMER • CANVAS", cta: "Launch on OG Site ↗",
           href: `${OG}/ai-lab.html`,
-          bg: "radial-gradient(circle at 75% 25%, rgba(56,189,248,0.42), transparent 55%), linear-gradient(135deg, rgba(12,74,110,0.45), rgba(15,23,42,0.7))"
+          bg: "radial-gradient(circle at 75% 25%, rgba(56,189,248,0.42), transparent 55%), linear-gradient(135deg, rgba(12,74,110,0.46), rgba(15,23,42,0.72))"
         },
         {
-          id: "kvm", cat: "systems", type: "link",
+          id: "kvm", cat: "systems", type: "link", level: "T10",
+          spineA: 0xa855f7, spineB: 0x38bdf8, accentCss: "#c084fc", glowCss: "rgba(168,85,247,0.30)", motif: MOTIFS.rings,
           badge: "OPEN SOURCE // C & LINUX KVM",
           title: "tiny-kvm-vmm (16 & 64-Bit VMM)",
           desc: "From-scratch Linux /dev/kvm hypervisor in C booting 64-bit Long Mode guests with 4-level page tables, COM1 serial VM-Exits & green CI.",
           tags: "C11 • /dev/kvm • x86-64 • PAGING", cta: "Inspect GitHub Repo ↗",
           href: "https://github.com/devil-monarch/tiny-kvm-vmm",
-          bg: "radial-gradient(circle at 50% 25%, rgba(168,85,247,0.45), transparent 55%), linear-gradient(135deg, rgba(59,7,100,0.45), rgba(15,23,42,0.75))"
+          bg: "radial-gradient(circle at 50% 25%, rgba(168,85,247,0.45), transparent 55%), linear-gradient(135deg, rgba(59,7,100,0.46), rgba(15,23,42,0.76))"
         },
         {
-          id: "ui-linearis", cat: "uiux", type: "uiux",
+          id: "ui-linearis", cat: "uiux", type: "uiux", level: "T12",
+          spineA: 0xe2e8f0, spineB: 0x67e8f9, accentCss: "#e2e8f0", glowCss: "rgba(226,232,240,0.22)", motif: MOTIFS.saas,
           badge: "UI/UX PAGE 04 // SAAS PRODUCT",
           title: "Linearis — Monochrome AI SaaS",
           desc: "Ultra-crisp keyboard-first dark SaaS workspace with interactive issue status cycling, sprint filtering, and tight developer ergonomics.",
           tags: "SAAS • PRODUCT UI • DARK MODE", cta: "Open Full Page →",
-          bg: "radial-gradient(circle at 80% 25%, rgba(148,163,184,0.32), transparent 55%), linear-gradient(135deg, rgba(24,24,27,0.7), rgba(9,9,11,0.85))"
+          bg: "radial-gradient(circle at 80% 25%, rgba(148,163,184,0.32), transparent 55%), linear-gradient(135deg, rgba(24,24,27,0.72), rgba(9,9,11,0.86))"
         },
         {
-          id: "world", cat: "worlds", type: "link",
+          id: "world", cat: "worlds", type: "link", level: "L1",
+          spineA: 0x22d3ee, spineB: 0xf472b6, accentCss: "#22d3ee", glowCss: "rgba(34,211,238,0.28)", motif: MOTIFS.radar,
           badge: "LIVE BUILD // THREE.JS 3D",
           title: "3D Cyber-Sanctuary (9 Monoliths)",
           desc: "Walkable Three.js courtyard with 9 holographic monoliths, live Courtyard Radar, Arcade Trophy Pedestal, eBPF Dome Defense & 5 Shards.",
           tags: "THREE.JS • WEB AUDIO • 3D WORLD", cta: "Enter 3D World ↗",
           href: `${OG}/world.html`,
-          bg: "radial-gradient(circle at 20% 80%, rgba(103,232,249,0.4), transparent 55%), radial-gradient(circle at 80% 20%, rgba(244,114,182,0.35), transparent 55%)"
+          bg: "radial-gradient(circle at 20% 80%, rgba(34,211,238,0.40), transparent 55%), radial-gradient(circle at 80% 20%, rgba(244,114,182,0.35), transparent 55%)"
         },
         {
-          id: "net-lab", cat: "systems", type: "link",
+          id: "net-lab", cat: "systems", type: "link", level: "L3",
+          spineA: 0x8b5cf6, spineB: 0x10b981, accentCss: "#a78bfa", glowCss: "rgba(139,92,246,0.28)", motif: MOTIFS.packets,
           badge: "LIVE BUILD // NET & SECURITY",
           title: "Networks & Security Lab",
           desc: "Interactive TCP 3-Way Handshake with packet loss/RTO retransmission, TLS 1.3 Diffie-Hellman key math, and a Token-Bucket DDoS Firewall.",
           tags: "TCP/IP • TLS 1.3 • FIREWALL", cta: "Launch on OG Site ↗",
           href: `${OG}/net-lab.html`,
-          bg: "radial-gradient(circle at 60% 70%, rgba(139,92,246,0.42), transparent 55%), linear-gradient(135deg, rgba(30,27,75,0.55), rgba(15,23,42,0.75))"
+          bg: "radial-gradient(circle at 60% 70%, rgba(139,92,246,0.42), transparent 55%), linear-gradient(135deg, rgba(30,27,75,0.55), rgba(15,23,42,0.76))"
         },
         {
-          id: "ide", cat: "ai", type: "link",
+          id: "ide", cat: "ai", type: "link", level: "L5",
+          spineA: 0xf59e0b, spineB: 0x38bdf8, accentCss: "#fbbf24", glowCss: "rgba(245,158,11,0.28)", motif: MOTIFS.code,
           badge: "LIVE BUILD // WEBASSEMBLY",
           title: "MONARCH Python WASM IDE & Shaders",
           desc: "Execute real CPython 3.12 directly inside the browser via Pyodide WebAssembly, paired with a 60 FPS WebGL GLSL Raymarching Studio.",
           tags: "PYODIDE • CPYTHON 3.12 • GLSL", cta: "Launch Python IDE ↗",
           href: `${OG}/ide.html`,
-          bg: "radial-gradient(circle at 25% 30%, rgba(251,191,36,0.38), transparent 55%), linear-gradient(135deg, rgba(69,26,3,0.4), rgba(15,23,42,0.75))"
+          bg: "radial-gradient(circle at 25% 30%, rgba(251,191,36,0.38), transparent 55%), linear-gradient(135deg, rgba(69,26,3,0.42), rgba(15,23,42,0.76))"
         },
         {
-          id: "games", cat: "worlds", type: "link",
+          id: "games", cat: "worlds", type: "link", level: "S1",
+          spineA: 0xec4899, spineB: 0xef4444, accentCss: "#f472b6", glowCss: "rgba(236,72,153,0.30)", motif: MOTIFS.arcade,
           badge: "LIVE BUILD // 15 GAMES + STUDIO",
           title: "Crimson Arcade & Client Studio",
           desc: "15 offline-capable browser games (including swept-ray CCD Crimson Ricochet) plus live 24/7 Discord bot & Playwright scraping sandboxes.",
           tags: "15 GAMES • DISCORD.PY • PLAYWRIGHT", cta: "Open 15-Game Hub ↗",
           href: `${OG}/games.html`,
-          bg: "radial-gradient(circle at 70% 30%, rgba(236,72,153,0.42), transparent 55%), linear-gradient(135deg, rgba(80,7,36,0.45), rgba(15,23,42,0.75))"
+          bg: "radial-gradient(circle at 70% 30%, rgba(236,72,153,0.42), transparent 55%), linear-gradient(135deg, rgba(80,7,36,0.45), rgba(15,23,42,0.76))"
         }
       ];
 
       const UI_PAGES = ITEMS.filter((it) => it.type === "uiux").map((it) => it.id);
 
       /* =======================================================================
-         2. THREE.JS SEMI-TRANSPARENT HUMAN SPINAL COLUMN (VERTEBRAE + CORD)
+         3. THREE.JS SEMI-TRANSPARENT HUMAN SPINAL COLUMN + SYNAPTIC TETHER
          ======================================================================= */
       let scene, camera, renderer, spineGroup, dustMesh;
-      let boneShaderMat = null, cordShaderMat = null;
+      let boneShaderMat = null, cordShaderMat = null, nerveMat = null, sheathMat = null;
+      let tetherLine = null, tetherLinePos = null, tetherBeads = null, tetherBeadPos = null, tetherMat = null;
+      let lightA = null, lightB = null;
       const vertebraRefs = [];
       const discRefs = [];
-      let scrollTarget = 0, scrollCurrent = 0;
-      let pointerX = 0, pointerY = 0;
+      const targetColorA = new THREE.Color(0x67e8f9);
+      const targetColorB = new THREE.Color(0xf472b6);
+      const currColorA   = new THREE.Color(0x67e8f9);
+      const currColorB   = new THREE.Color(0xf472b6);
+
+      let scrollTarget = 0, scrollCurrent = 0, lastScrollInputTs = 0;
+      let lastFrontIdx = -1, pointerX = 0, pointerY = 0;
       let filteredItems = [...ITEMS], cardNodes = [], activeOverlayId = null;
+      let spiralRafId = null;
 
       window.addEventListener("mousemove", (e) => {
         pointerX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -717,11 +909,11 @@
       function createBoneShaderMaterial() {
         return new THREE.ShaderMaterial({
           uniforms: {
-            uTime:      { value: 0 },
-            uPulseY:    { value: 0 },
-            uBaseCol:   { value: new THREE.Color(0xdbe8f7) },
-            uRimCyan:   { value: new THREE.Color(0x67e8f9) },
-            uRimOrchid: { value: new THREE.Color(0xe879f9) }
+            uTime:    { value: 0 },
+            uPulseY:  { value: 0 },
+            uBaseCol: { value: new THREE.Color(0xdbe8f7) },
+            uRimA:    { value: new THREE.Color(0x67e8f9) },
+            uRimB:    { value: new THREE.Color(0xf472b6) }
           },
           vertexShader: `
             varying vec3 vNormal;
@@ -740,8 +932,8 @@
             uniform float uTime;
             uniform float uPulseY;
             uniform vec3 uBaseCol;
-            uniform vec3 uRimCyan;
-            uniform vec3 uRimOrchid;
+            uniform vec3 uRimA;
+            uniform vec3 uRimB;
             varying vec3 vNormal;
             varying vec3 vViewDir;
             varying float vWorldY;
@@ -749,26 +941,32 @@
               vec3 N = normalize(vNormal);
               vec3 V = normalize(vViewDir);
               float ndotv = clamp(abs(dot(N, V)), 0.0, 1.0);
-              float fresnel = pow(1.0 - ndotv, 2.05);
+              float fresnel = pow(1.0 - ndotv, 1.95);
+              float marrow  = pow(ndotv, 2.4) * 0.28;
 
-              // Subtle anatomical studio rim & specular sheen
-              vec3 L = normalize(vec3(0.45, 0.72, 0.55));
-              float spec = pow(max(dot(reflect(-L, N), V), 0.0), 18.0);
-              float lambert = max(dot(N, L), 0.0) * 0.38;
+              // Crisp studio directional & rim bloom
+              vec3 L1 = normalize(vec3(0.45, 0.72, 0.55));
+              vec3 L2 = normalize(vec3(-0.6, -0.3, 0.7));
+              float spec = pow(max(dot(reflect(-L1, N), V), 0.0), 22.0);
+              float rimBack = pow(1.0 - ndotv, 3.6);
+              float lambert = max(dot(N, L1), 0.0) * 0.36 + max(dot(N, L2), 0.0) * 0.18;
 
-              // Traveling neural impulse along the spine
+              // Traveling neural impulse along spine
               float distToPulse = abs(vWorldY - uPulseY);
-              float pulse = exp(-distToPulse * distToPulse * 0.18);
+              float pulse = exp(-distToPulse * distToPulse * 0.16);
 
-              // Blend bone pearl, icy cyan & orchid rim refraction
-              float tintMix = 0.5 + 0.5 * sin(vWorldY * 0.25 - uTime * 0.9);
-              vec3 rimCol = mix(uRimCyan, uRimOrchid, tintMix);
+              float tintMix = 0.5 + 0.5 * sin(vWorldY * 0.26 - uTime * 0.9);
+              vec3 rimCol = mix(uRimA, uRimB, tintMix);
 
-              vec3 color = uBaseCol * (0.34 + lambert)
-                         + rimCol * (fresnel * 0.95 + pulse * 0.55)
-                         + vec3(1.0) * (spec * 0.65 + fresnel * fresnel * 0.35);
+              // Subtle chromatic edge split
+              vec3 chroma = vec3(rimCol.r * 1.12, rimCol.g, rimCol.b * 1.15) * rimBack * 0.65;
 
-              float alpha = clamp(0.14 + fresnel * 0.68 + spec * 0.24 + pulse * 0.16, 0.0, 0.92);
+              vec3 color = uBaseCol * (0.30 + lambert)
+                         + rimCol * (fresnel * 1.05 + marrow * 0.7 + pulse * 0.65)
+                         + chroma
+                         + vec3(1.0) * (spec * 0.75 + rimBack * 0.42);
+
+              float alpha = clamp(0.13 + fresnel * 0.72 + spec * 0.25 + pulse * 0.18, 0.0, 0.94);
               gl_FragColor = vec4(color, alpha);
             }
           `,
@@ -782,7 +980,9 @@
         return new THREE.ShaderMaterial({
           uniforms: {
             uTime:   { value: 0 },
-            uPulseY: { value: 0 }
+            uPulseY: { value: 0 },
+            uColA:   { value: new THREE.Color(0x67e8f9) },
+            uColB:   { value: new THREE.Color(0xf472b6) }
           },
           vertexShader: `
             varying float vWorldY;
@@ -800,16 +1000,17 @@
           fragmentShader: `
             uniform float uTime;
             uniform float uPulseY;
+            uniform vec3 uColA;
+            uniform vec3 uColB;
             varying float vWorldY;
             varying vec3 vNormal;
             varying vec3 vViewDir;
             void main() {
-              float core = pow(clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0), 0.7);
-              float wave = 0.5 + 0.5 * sin(vWorldY * 1.4 - uTime * 3.6);
-              float pulse = exp(-pow(vWorldY - uPulseY, 2.0) * 0.22);
-              vec3 col = mix(vec3(0.30, 0.85, 0.98), vec3(0.92, 0.48, 0.98), wave * 0.55);
-              col += vec3(0.65, 0.95, 1.0) * pulse * 0.9;
-              float alpha = clamp(0.32 + core * 0.5 + pulse * 0.3, 0.0, 0.95);
+              float core = pow(clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0), 0.65);
+              float wave = 0.5 + 0.5 * sin(vWorldY * 1.45 - uTime * 3.8);
+              float pulse = exp(-pow(vWorldY - uPulseY, 2.0) * 0.2);
+              vec3 col = mix(uColA, uColB, wave * 0.55) + vec3(0.75, 0.96, 1.0) * pulse * 0.95;
+              float alpha = clamp(0.36 + core * 0.52 + pulse * 0.32, 0.0, 0.96);
               gl_FragColor = vec4(col, alpha);
             }
           `,
@@ -823,10 +1024,10 @@
         if (typeof THREE === "undefined") return;
         const wrap = document.getElementById("spineCanvasWrap");
         scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x060812, 0.032);
+        scene.fog = new THREE.FogExp2(0x05070e, 0.03);
 
         camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 120);
-        camera.position.set(0, 0.4, 14.5);
+        camera.position.set(0, 0.35, 14.5);
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -834,8 +1035,8 @@
         wrap.appendChild(renderer.domElement);
 
         scene.add(new THREE.AmbientLight(0x94a3b8, 0.65));
-        const l1 = new THREE.PointLight(0x67e8f9, 3.0, 45); l1.position.set(-7, 7, 10); scene.add(l1);
-        const l2 = new THREE.PointLight(0xe879f9, 3.0, 45); l2.position.set(7, -5, 9); scene.add(l2);
+        lightA = new THREE.PointLight(0x67e8f9, 3.2, 46); lightA.position.set(-7, 7, 10); scene.add(lightA);
+        lightB = new THREE.PointLight(0xf472b6, 3.2, 46); lightB.position.set(7, -5, 9); scene.add(lightB);
 
         spineGroup = new THREE.Group();
         scene.add(spineGroup);
@@ -843,75 +1044,46 @@
         boneShaderMat = createBoneShaderMaterial();
         cordShaderMat = createCordShaderMaterial();
 
-        // Anatomical Human Sagittal S-Curve (Cervical -> Thoracic -> Lumbar -> Sacral)
         const SPINE_H = 23.0;
         const sampleSpinePoint = (u) => {
-          // u = 0 (top/cervical) -> 1 (bottom/sacral)
           const y = (0.5 - u) * SPINE_H;
-          // Natural human lordosis/kyphosis profile in Z
           const z = Math.sin(u * Math.PI * 2.15 - 0.35) * 0.95 - Math.sin(u * Math.PI) * 0.25;
           const x = Math.sin(u * Math.PI * 1.4) * 0.12;
           return new THREE.Vector3(x, y, z);
         };
 
-        const curveSamples = [];
-        const cordSamples = [];
+        const curveSamples = [], cordSamples = [];
         for (let i = 0; i <= 48; i++) {
           const u = i / 48;
           const p = sampleSpinePoint(u);
           curveSamples.push(p);
-          // Spinal cord sits inside the posterior vertebral foramen (behind vertebral body)
           cordSamples.push(new THREE.Vector3(p.x, p.y, p.z - 0.62));
         }
         const spineCurve = new THREE.CatmullRomCurve3(curveSamples);
-        const cordCurve = new THREE.CatmullRomCurve3(cordSamples);
+        const cordCurve  = new THREE.CatmullRomCurve3(cordSamples);
 
-        // Luminous Central Spinal Cord + Outer Dura Mater Glass Sheath
-        spineGroup.add(new THREE.Mesh(
-          new THREE.TubeGeometry(cordCurve, 120, 0.15, 14, false),
-          cordShaderMat
-        ));
-        spineGroup.add(new THREE.Mesh(
-          new THREE.TubeGeometry(cordCurve, 100, 0.27, 14, false),
-          new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.11, depthWrite: false, blending: THREE.AdditiveBlending })
-        ));
+        spineGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 120, 0.16, 14, false), cordShaderMat));
+        sheathMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.13, depthWrite: false, blending: THREE.AdditiveBlending });
+        spineGroup.add(new THREE.Mesh(new THREE.TubeGeometry(cordCurve, 100, 0.30, 14, false), sheathMat));
 
-        // Shared Sculpted Anatomical Bone Geometries
-        // 1. Hourglass Vertebral Body (Centrum) via LatheGeometry
+        // Sculpted Hourglass Vertebral Body + Processes
         const bodyProfile = [
-          new THREE.Vector2(0.01, -0.25),
-          new THREE.Vector2(0.56, -0.25),
-          new THREE.Vector2(0.59, -0.19),
-          new THREE.Vector2(0.49,  0.00),
-          new THREE.Vector2(0.59,  0.19),
-          new THREE.Vector2(0.56,  0.25),
+          new THREE.Vector2(0.01, -0.25), new THREE.Vector2(0.56, -0.25), new THREE.Vector2(0.59, -0.19),
+          new THREE.Vector2(0.49,  0.00), new THREE.Vector2(0.59,  0.19), new THREE.Vector2(0.56,  0.25),
           new THREE.Vector2(0.01,  0.25)
         ];
-        const bodyGeo = new THREE.LatheGeometry(bodyProfile, 18);
-        bodyGeo.scale(1.18, 1.0, 0.92); // Natural kidney/oval transverse profile
-
-        // 2. Pedicles, Laminae, Transverse Processes, Spinous Process & Articular Facets
-        const pedicleGeo = new THREE.CylinderGeometry(0.12, 0.14, 0.56, 10);
-        pedicleGeo.rotateX(Math.PI / 2);
-
+        const bodyGeo = new THREE.LatheGeometry(bodyProfile, 18); bodyGeo.scale(1.18, 1.0, 0.92);
+        const pedicleGeo = new THREE.CylinderGeometry(0.12, 0.14, 0.56, 10); pedicleGeo.rotateX(Math.PI / 2);
         const laminaGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.58, 10);
-        const transverseGeo = new THREE.CylinderGeometry(0.075, 0.14, 0.88, 10);
-        transverseGeo.rotateZ(Math.PI / 2);
-
-        const spinousGeo = new THREE.ConeGeometry(0.135, 1.02, 8);
-        spinousGeo.rotateX(-Math.PI / 2);
-
+        const transverseGeo = new THREE.CylinderGeometry(0.075, 0.14, 0.88, 10); transverseGeo.rotateZ(Math.PI / 2);
+        const spinousGeo = new THREE.ConeGeometry(0.135, 1.04, 8); spinousGeo.rotateX(-Math.PI / 2);
         const facetGeo = new THREE.CylinderGeometry(0.075, 0.085, 0.34, 8);
+        const discGeo = new THREE.CylinderGeometry(0.57, 0.57, 0.14, 18); discGeo.scale(1.16, 1.0, 0.90);
 
-        // Intervertebral Disc Geometry & Material
-        const discGeo = new THREE.CylinderGeometry(0.57, 0.57, 0.14, 18);
-        discGeo.scale(1.16, 1.0, 0.90);
-
-        const nerveMat = new THREE.MeshBasicMaterial({
-          color: 0x67e8f9, transparent: true, opacity: 0.24, depthWrite: false, blending: THREE.AdditiveBlending
+        nerveMat = new THREE.MeshBasicMaterial({
+          color: 0x67e8f9, transparent: true, opacity: 0.26, depthWrite: false, blending: THREE.AdditiveBlending
         });
 
-        // Build 26 Articulated Vertebrae + Intervertebral Discs + Paired Nerve Roots
         const VERTEBRA_COUNT = 26;
         const upVec = new THREE.Vector3(0, 1, 0);
 
@@ -920,93 +1092,46 @@
           const pos = spineCurve.getPoint(u);
           const tangent = spineCurve.getTangent(u).normalize();
 
-          // Anatomical sizing: smaller cervical (top), medium thoracic, wider lumbar (bottom), tapering sacrum
           let s;
-          if (u < 0.25)      s = 0.72 + (u / 0.25) * 0.18;          // Cervical C1-C7
-          else if (u < 0.72) s = 0.90 + ((u - 0.25) / 0.47) * 0.28; // Thoracic T1-T12
-          else if (u < 0.90) s = 1.18 + ((u - 0.72) / 0.18) * 0.14; // Lumbar L1-L5
-          else               s = 1.32 - ((u - 0.90) / 0.10) * 0.48; // Sacral taper
+          if (u < 0.25)      s = 0.72 + (u / 0.25) * 0.18;
+          else if (u < 0.72) s = 0.90 + ((u - 0.25) / 0.47) * 0.28;
+          else if (u < 0.90) s = 1.18 + ((u - 0.72) / 0.18) * 0.14;
+          else               s = 1.32 - ((u - 0.90) / 0.10) * 0.48;
 
           const vGroup = new THREE.Group();
           vGroup.position.copy(pos);
-
-          // Align vertebra Y-axis with local tangent of the S-curve
-          const q = new THREE.Quaternion().setFromUnitVectors(upVec, tangent.clone().negate());
-          vGroup.quaternion.copy(q);
+          vGroup.quaternion.setFromUnitVectors(upVec, tangent.clone().negate());
           vGroup.scale.setScalar(s);
 
-          // 1. Vertebral Body (Anterior)
-          const body = new THREE.Mesh(bodyGeo, boneShaderMat);
-          vGroup.add(body);
+          vGroup.add(new THREE.Mesh(bodyGeo, boneShaderMat));
 
-          // 2. Left & Right Pedicles enclosing the spinal cord
-          const pedL = new THREE.Mesh(pedicleGeo, boneShaderMat);
-          pedL.position.set(-0.36, 0.02, -0.44);
-          pedL.rotation.y = 0.26;
-          vGroup.add(pedL);
+          const pedL = new THREE.Mesh(pedicleGeo, boneShaderMat); pedL.position.set(-0.36, 0.02, -0.44); pedL.rotation.y = 0.26; vGroup.add(pedL);
+          const pedR = new THREE.Mesh(pedicleGeo, boneShaderMat); pedR.position.set( 0.36, 0.02, -0.44); pedR.rotation.y = -0.26; vGroup.add(pedR);
 
-          const pedR = new THREE.Mesh(pedicleGeo, boneShaderMat);
-          pedR.position.set(0.36, 0.02, -0.44);
-          pedR.rotation.y = -0.26;
-          vGroup.add(pedR);
+          const lamL = new THREE.Mesh(laminaGeo, boneShaderMat); lamL.position.set(-0.22, -0.02, -0.82); lamL.rotation.set(Math.PI / 2, 0, -0.78); vGroup.add(lamL);
+          const lamR = new THREE.Mesh(laminaGeo, boneShaderMat); lamR.position.set( 0.22, -0.02, -0.82); lamR.rotation.set(Math.PI / 2, 0,  0.78); vGroup.add(lamR);
 
-          // 3. Left & Right Laminae closing the posterior vertebral arch
-          const lamL = new THREE.Mesh(laminaGeo, boneShaderMat);
-          lamL.position.set(-0.22, -0.02, -0.82);
-          lamL.rotation.set(Math.PI / 2, 0, -0.78);
-          vGroup.add(lamL);
-
-          const lamR = new THREE.Mesh(laminaGeo, boneShaderMat);
-          lamR.position.set(0.22, -0.02, -0.82);
-          lamR.rotation.set(Math.PI / 2, 0, 0.78);
-          vGroup.add(lamR);
-
-          // 4. Swept Wing-Like Transverse Processes
           const wingSpread = (u > 0.22 && u < 0.85) ? 1.12 : 0.78;
-          const trL = new THREE.Mesh(transverseGeo, boneShaderMat);
-          trL.position.set(-0.78 * wingSpread, 0.04, -0.58);
-          trL.rotation.y = -0.34;
-          trL.rotation.z = 0.12;
-          trL.scale.x = wingSpread;
-          vGroup.add(trL);
+          const trL = new THREE.Mesh(transverseGeo, boneShaderMat); trL.position.set(-0.78 * wingSpread, 0.04, -0.58); trL.rotation.y = -0.34; trL.rotation.z =  0.12; trL.scale.x = wingSpread; vGroup.add(trL);
+          const trR = new THREE.Mesh(transverseGeo, boneShaderMat); trR.position.set( 0.78 * wingSpread, 0.04, -0.58); trR.rotation.y =  0.34; trR.rotation.z = -0.12; trR.scale.x = wingSpread; vGroup.add(trR);
 
-          const trR = new THREE.Mesh(transverseGeo, boneShaderMat);
-          trR.position.set(0.78 * wingSpread, 0.04, -0.58);
-          trR.rotation.y = 0.34;
-          trR.rotation.z = -0.12;
-          trR.scale.x = wingSpread;
-          vGroup.add(trR);
-
-          // 5. Iconic Downward-Angled Spinous Process (Dorsal Fin)
           const spinous = new THREE.Mesh(spinousGeo, boneShaderMat);
-          const dorsalSlope = (u > 0.25 && u < 0.72) ? 0.44 : 0.24; // Thoracic spines angle steeper down
           spinous.position.set(0, -0.16, -1.26);
-          spinous.rotation.x = -dorsalSlope;
+          spinous.rotation.x = -((u > 0.25 && u < 0.72) ? 0.44 : 0.24);
           vGroup.add(spinous);
 
-          // 6. Superior Articular Pillars
-          const facL = new THREE.Mesh(facetGeo, boneShaderMat);
-          facL.position.set(-0.34, 0.22, -0.60);
-          vGroup.add(facL);
-
-          const facR = new THREE.Mesh(facetGeo, boneShaderMat);
-          facR.position.set(0.34, 0.22, -0.60);
-          vGroup.add(facR);
+          const facL = new THREE.Mesh(facetGeo, boneShaderMat); facL.position.set(-0.34, 0.22, -0.60); vGroup.add(facL);
+          const facR = new THREE.Mesh(facetGeo, boneShaderMat); facR.position.set( 0.34, 0.22, -0.60); vGroup.add(facR);
 
           spineGroup.add(vGroup);
-          vertebraRefs.push({ group: vGroup, basePos: pos.clone(), baseScale: s, u, idx: i });
+          vertebraRefs.push({ group: vGroup, basePos: pos.clone(), s, u, idx: i });
 
-          // Intervertebral Disc + Branching Spinal Nerve Roots between vertebrae
           if (i < VERTEBRA_COUNT - 1) {
             const uMid = 0.04 + ((i + 0.5) / (VERTEBRA_COUNT - 1)) * 0.92;
             const midPos = spineCurve.getPoint(uMid);
             const midTan = spineCurve.getTangent(uMid).normalize();
             const discMat = new THREE.MeshBasicMaterial({
-              color: i % 2 === 0 ? 0x67e8f9 : 0xc084fc,
-              transparent: true,
-              opacity: 0.26,
-              depthWrite: false,
-              blending: THREE.AdditiveBlending
+              color: 0x67e8f9, transparent: true, opacity: 0.24, depthWrite: false, blending: THREE.AdditiveBlending
             });
             const disc = new THREE.Mesh(discGeo, discMat);
             disc.position.copy(midPos);
@@ -1015,19 +1140,35 @@
             spineGroup.add(disc);
             discRefs.push({ mesh: disc, mat: discMat, y: midPos.y, idx: i });
 
-            // Paired delicate spinal nerve roots branching left & right out of the intervertebral space
             [-1, 1].forEach((side) => {
-              const rootOrigin = new THREE.Vector3(midPos.x, midPos.y, midPos.z - 0.60);
-              const rootMid    = new THREE.Vector3(midPos.x + side * 0.95 * s, midPos.y - 0.16, midPos.z - 0.54);
-              const rootTip    = new THREE.Vector3(midPos.x + side * 1.95 * s, midPos.y - 0.58, midPos.z - 0.15);
-              const nerveCurve = new THREE.CatmullRomCurve3([rootOrigin, rootMid, rootTip]);
-              const nerveMesh = new THREE.Mesh(new THREE.TubeGeometry(nerveCurve, 10, 0.018, 5, false), nerveMat);
-              spineGroup.add(nerveMesh);
+              const r0 = new THREE.Vector3(midPos.x, midPos.y, midPos.z - 0.60);
+              const r1 = new THREE.Vector3(midPos.x + side * 0.95 * s, midPos.y - 0.16, midPos.z - 0.54);
+              const r2 = new THREE.Vector3(midPos.x + side * 1.95 * s, midPos.y - 0.58, midPos.z - 0.15);
+              spineGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([r0, r1, r2]), 10, 0.018, 5, false), nerveMat));
             });
           }
         }
 
-        // Floating Bioluminescent Neural Dust
+        // Live Synaptic Tether (Arc + Energy Beads connecting Spine to Active Front Card)
+        const TETHER_PTS = 28;
+        tetherLinePos = new Float32Array(TETHER_PTS * 3);
+        const tetherGeo = new THREE.BufferGeometry();
+        tetherGeo.setAttribute("position", new THREE.BufferAttribute(tetherLinePos, 3));
+        tetherMat = new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending });
+        tetherLine = new THREE.Line(tetherGeo, tetherMat);
+        scene.add(tetherLine);
+
+        const BEAD_COUNT = 12;
+        tetherBeadPos = new Float32Array(BEAD_COUNT * 3);
+        const beadGeo = new THREE.BufferGeometry();
+        beadGeo.setAttribute("position", new THREE.BufferAttribute(tetherBeadPos, 3));
+        tetherBeads = new THREE.Points(
+          beadGeo,
+          new THREE.PointsMaterial({ color: 0xffffff, size: 0.22, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending })
+        );
+        scene.add(tetherBeads);
+
+        // Bioluminescent Neural Dust
         const count = 240;
         const posArr = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
@@ -1039,7 +1180,7 @@
         dustGeo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
         dustMesh = new THREE.Points(
           dustGeo,
-          new THREE.PointsMaterial({ color: 0xbaf3ff, size: 0.085, transparent: true, opacity: 0.6 })
+          new THREE.PointsMaterial({ color: 0xbaf3ff, size: 0.085, transparent: true, opacity: 0.58 })
         );
         scene.add(dustMesh);
 
@@ -1051,13 +1192,14 @@
       }
 
       /* =======================================================================
-         3. 3D HELICAL ACTION SPIRAL CARDS
+         4. 3D HELICAL ACTION SPIRAL CARDS (DOF BLUR, MAGNETIC SNAP, HOLO GLARE)
          ======================================================================= */
       const stage = document.getElementById("spiralStage");
 
       function buildSpiralCards() {
         stage.innerHTML = "";
         cardNodes = [];
+        lastFrontIdx = -1;
         const total = filteredItems.length;
         document.getElementById("railTotal").textContent = String(total).padStart(2, "0");
 
@@ -1065,11 +1207,15 @@
           const el = document.createElement("article");
           el.className = "spiral-card";
           el.setAttribute("tabindex", "0");
+          el.style.setProperty("--card-accent", item.accentCss);
+          el.style.setProperty("--card-glow", item.glowCss);
           el.innerHTML = `
             <div class="spiral-card-bg" style="background:${item.bg};"></div>
+            <div class="card-motif">${item.motif || ""}</div>
+            <div class="card-glare"></div>
             <div class="card-top">
               <span class="card-badge ${item.type === "uiux" ? "ui-badge" : ""}">${item.badge}</span>
-              <span class="card-index">${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}</span>
+              <span class="card-index">${item.level} · ${String(idx + 1).padStart(2, "0")}/${String(total).padStart(2, "0")}</span>
             </div>
             <div class="card-mid">
               <h2 class="card-title">${item.title}</h2>
@@ -1080,97 +1226,361 @@
               <span class="card-action">${item.cta}</span>
             </div>
           `;
-          el.addEventListener("click", () => {
-            if (Math.abs(idx - scrollCurrent) > 0.35) scrollTarget = idx;
-            else openItem(item);
+
+          const node = { item, el, idx, hoverX: 0, hoverY: 0, hovering: false };
+
+          el.addEventListener("mousemove", (e) => {
+            if (!el.classList.contains("is-front")) return;
+            const r = el.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width;
+            const ny = (e.clientY - r.top) / r.height;
+            el.style.setProperty("--gx", `${(nx * 100).toFixed(1)}%`);
+            el.style.setProperty("--gy", `${(ny * 100).toFixed(1)}%`);
+            node.hoverX = (nx - 0.5) * 14;
+            node.hoverY = (0.5 - ny) * 10;
+            node.hovering = true;
           });
+          el.addEventListener("mouseleave", () => {
+            node.hoverX = 0; node.hoverY = 0; node.hovering = false;
+          });
+          el.addEventListener("click", () => {
+            if (Math.abs(idx - scrollCurrent) > 0.35) {
+              scrollTarget = idx;
+              lastScrollInputTs = performance.now();
+            } else {
+              openItem(item);
+            }
+          });
+
           stage.appendChild(el);
-          cardNodes.push({ item, el, idx });
+          cardNodes.push(node);
         });
         scrollTarget = 0; scrollCurrent = 0;
       }
 
       function openItem(item) {
+        SpiralSFX.swell();
         if (item.type === "uiux") openOverlay(item.id);
         else if (item.href) window.open(item.href, "_blank", "noopener,noreferrer");
       }
 
+      const vTmp = new THREE.Vector3();
+      const tetherStart = new THREE.Vector3();
+      const tetherCtrl  = new THREE.Vector3();
+      const tetherEnd   = new THREE.Vector3(0, 0, 5.4);
+
       function updateSpiralLayout(timeSec) {
         const maxIdx = Math.max(0, filteredItems.length - 1);
+        const nowMs = performance.now();
+
+        // Magnetic Snap when idle
+        if (nowMs - lastScrollInputTs > 150 && touchY === null) {
+          const snapped = Math.round(scrollTarget);
+          scrollTarget += (snapped - scrollTarget) * 0.085;
+        }
         scrollTarget = Math.max(0, Math.min(maxIdx, scrollTarget));
-        scrollCurrent += (scrollTarget - scrollCurrent) * 0.095;
+        const vel = scrollTarget - scrollCurrent;
+        scrollCurrent += vel * 0.1;
 
         const isMobile = window.innerWidth < 760;
-        const radiusX = isMobile ? window.innerWidth * 0.34 : Math.min(410, window.innerWidth * 0.29);
-        const radiusZ = isMobile ? 210 : 350;
-        const stepAngle = 0.88, stepY = isMobile ? 165 : 195;
+        const radiusX = isMobile ? window.innerWidth * 0.34 : Math.min(415, window.innerWidth * 0.29);
+        const radiusZ = isMobile ? 215 : 355;
+        const stepAngle = 0.88, stepY = isMobile ? 165 : 196;
         const frontIdx = Math.max(0, Math.min(maxIdx, Math.round(scrollCurrent)));
+        const velTiltX = Math.max(-10, Math.min(10, vel * 9.5));
 
-        cardNodes.forEach(({ el, idx }) => {
+        // Sync Theme Colors, Telemetry & Crystal Click on Front Card Change
+        if (frontIdx !== lastFrontIdx && filteredItems[frontIdx]) {
+          const active = filteredItems[frontIdx];
+          if (lastFrontIdx !== -1) SpiralSFX.tick(frontIdx);
+          lastFrontIdx = frontIdx;
+          targetColorA.setHex(active.spineA);
+          targetColorB.setHex(active.spineB);
+          document.documentElement.style.setProperty("--accent-a", active.accentCss);
+          document.documentElement.style.setProperty("--accent-b", "#" + active.spineB.toString(16).padStart(6, "0"));
+          document.getElementById("railVertebra").textContent = active.level || "T4";
+        }
+
+        cardNodes.forEach((node) => {
+          const { el, idx } = node;
           const rel = idx - scrollCurrent, absRel = Math.abs(rel);
           if (absRel > 4.2) { el.style.opacity = "0"; el.style.pointerEvents = "none"; return; }
+
           const angle = rel * stepAngle;
           const x = Math.sin(angle) * radiusX;
           const y = rel * stepY + Math.sin(timeSec * 1.4 + idx) * 5;
           const z = (Math.cos(angle) - 1) * radiusZ;
-          const rotY = -Math.sin(angle) * 26, rotZ = Math.sin(angle) * 2.4;
-          const scale = Math.max(0.62, 1 - absRel * 0.14);
+          const isFront = idx === frontIdx && absRel < 0.45;
+
+          const rotY = -Math.sin(angle) * 26 + (isFront ? node.hoverX : 0);
+          const rotX = velTiltX + (isFront ? node.hoverY : 0);
+          const rotZ = Math.sin(angle) * 2.4;
+          const scale = Math.max(0.62, 1 - absRel * 0.14) * (isFront && node.hovering ? 1.025 : 1);
           const opacity = Math.max(0, 1 - absRel * 0.34);
 
-          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+          // 3D Depth-of-Field Optical Blur for cards spiraling behind the spine
+          const blurPx = isFront ? 0 : Math.min(5.2, Math.max(0, (absRel - 0.45) * 2.2));
+          el.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px) brightness(${(1 - absRel * 0.12).toFixed(2)})` : "none";
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
           el.style.opacity = opacity.toFixed(3);
           el.style.zIndex = String(Math.round(500 + z));
           el.style.pointerEvents = opacity > 0.18 ? "auto" : "none";
-          el.classList.toggle("is-front", idx === frontIdx && absRel < 0.45);
+          el.classList.toggle("is-front", isFront);
         });
 
         document.getElementById("railCurr").textContent = String(frontIdx + 1).padStart(2, "0");
         const scrollFrac = maxIdx > 0 ? scrollCurrent / maxIdx : 0;
         document.getElementById("railFill").style.top = `${scrollFrac * 80}%`;
 
-        // Sync 3D Translucent Human Spine with Scroll & Neural Impulse Wave
+        // Smooth Color Morphing + Spine Sync + Live Synaptic Tether
+        currColorA.lerp(targetColorA, 0.06);
+        currColorB.lerp(targetColorB, 0.06);
+
         if (spineGroup) {
-          // Rotate smoothly on scroll + gentle ambient spin so you see anterior, lateral & dorsal spinous fins
           spineGroup.rotation.y = 0.55 + scrollCurrent * 0.72 + timeSec * 0.16;
-          // Shift vertically along the spine as you browse projects
           spineGroup.position.y = (scrollFrac - 0.5) * 4.4;
           spineGroup.rotation.z = Math.sin(timeSec * 0.7) * 0.03;
 
-          // Neural impulse wave synced to scroll + gentle breathing oscillation
-          const pulseY = (0.5 - scrollFrac) * 14.0 + Math.sin(timeSec * 1.8) * 3.8;
+          const pulseY = (0.5 - scrollFrac) * 14.0 + Math.sin(timeSec * 1.8) * 3.2;
           if (boneShaderMat) {
             boneShaderMat.uniforms.uTime.value = timeSec;
             boneShaderMat.uniforms.uPulseY.value = pulseY;
+            boneShaderMat.uniforms.uRimA.value.copy(currColorA);
+            boneShaderMat.uniforms.uRimB.value.copy(currColorB);
           }
           if (cordShaderMat) {
             cordShaderMat.uniforms.uTime.value = timeSec;
             cordShaderMat.uniforms.uPulseY.value = pulseY;
+            cordShaderMat.uniforms.uColA.value.copy(currColorA);
+            cordShaderMat.uniforms.uColB.value.copy(currColorB);
           }
+          if (nerveMat) nerveMat.color.copy(currColorA);
+          if (sheathMat) sheathMat.color.copy(currColorA);
+          if (lightA) lightA.color.copy(currColorA);
+          if (lightB) lightB.color.copy(currColorB);
+          if (tetherMat) tetherMat.color.copy(currColorA);
 
-          // Subtle breathing micro-expansion on intervertebral discs near the neural pulse
           discRefs.forEach((d) => {
             const worldY = d.y + spineGroup.position.y;
             const glow = Math.exp(-Math.pow(worldY - pulseY, 2) * 0.18);
             d.mat.opacity = 0.16 + glow * 0.48;
+            d.mat.color.copy(d.idx % 2 === 0 ? currColorA : currColorB);
           });
+
+          // Find vertebra closest to center screen & fire Live Synaptic Tether toward active front card
+          if (vertebraRefs.length && tetherLine && tetherBeads) {
+            spineGroup.updateMatrixWorld();
+            let bestV = vertebraRefs[12], bestDy = Infinity;
+            for (const v of vertebraRefs) {
+              v.group.getWorldPosition(vTmp);
+              const dy = Math.abs(vTmp.y);
+              if (dy < bestDy) { bestDy = dy; bestV = v; }
+            }
+            bestV.group.getWorldPosition(tetherStart);
+            tetherEnd.set(Math.sin(timeSec * 1.4) * 0.45, Math.cos(timeSec * 1.1) * 0.25, 5.4);
+            tetherCtrl.set(
+              (tetherStart.x + tetherEnd.x) * 0.5 + Math.sin(timeSec * 2.2) * 1.4,
+              (tetherStart.y + tetherEnd.y) * 0.5 + 0.85,
+              (tetherStart.z + tetherEnd.z) * 0.5 + 0.6
+            );
+
+            const nPts = tetherLinePos.length / 3;
+            for (let i = 0; i < nPts; i++) {
+              const t = i / (nPts - 1);
+              const inv = 1 - t;
+              const bx = inv * inv * tetherStart.x + 2 * inv * t * tetherCtrl.x + t * t * tetherEnd.x;
+              const by = inv * inv * tetherStart.y + 2 * inv * t * tetherCtrl.y + t * t * tetherEnd.y;
+              const bz = inv * inv * tetherStart.z + 2 * inv * t * tetherCtrl.z + t * t * tetherEnd.z;
+              tetherLinePos[i * 3] = bx; tetherLinePos[i * 3 + 1] = by; tetherLinePos[i * 3 + 2] = bz;
+            }
+            tetherLine.geometry.attributes.position.needsUpdate = true;
+
+            const nBeads = tetherBeadPos.length / 3;
+            for (let i = 0; i < nBeads; i++) {
+              const t = ((i / nBeads) + timeSec * 0.65) % 1;
+              const inv = 1 - t;
+              tetherBeadPos[i * 3]     = inv * inv * tetherStart.x + 2 * inv * t * tetherCtrl.x + t * t * tetherEnd.x;
+              tetherBeadPos[i * 3 + 1] = inv * inv * tetherStart.y + 2 * inv * t * tetherCtrl.y + t * t * tetherEnd.y;
+              tetherBeadPos[i * 3 + 2] = inv * inv * tetherStart.z + 2 * inv * t * tetherCtrl.z + t * t * tetherEnd.z;
+            }
+            tetherBeads.geometry.attributes.position.needsUpdate = true;
+          }
         }
 
         if (camera) {
           camera.position.x += (pointerX * 1.15 - camera.position.x) * 0.05;
-          camera.position.y += (-pointerY * 0.85 + 0.4 - camera.position.y) * 0.05;
+          camera.position.y += (-pointerY * 0.85 + 0.35 - camera.position.y) * 0.05;
           camera.lookAt(0, 0, 0);
         }
-
         if (dustMesh) dustMesh.rotation.y = timeSec * 0.035 + scrollCurrent * 0.07;
       }
 
+      function startSpiralLoop() {
+        if (spiralRafId !== null) return;
+        const step = (ts) => {
+          updateSpiralLayout(ts * 0.001);
+          if (renderer && scene && camera) renderer.render(scene, camera);
+          spiralRafId = requestAnimationFrame(step);
+        };
+        spiralRafId = requestAnimationFrame(step);
+      }
+
+      function stopSpiralLoop() {
+        if (spiralRafId !== null) {
+          cancelAnimationFrame(spiralRafId);
+          spiralRafId = null;
+        }
+      }
+
       /* =======================================================================
-         4. ABOUT ME (ECHO EDITORIAL MONOCHROME)
+         5. INTERACTIVE WEBGL LIQUID-PIXEL PORTRAIT EFFECT (ON UNTOUCHED me.jpg)
+         ======================================================================= */
+      function mountInteractivePortrait(cardEl, webglHost, imgEl) {
+        if (typeof THREE === "undefined" || !cardEl || !webglHost || !imgEl) return () => {};
+
+        let pRenderer = null, pRaf = null, destroyed = false;
+        const TRAIL_LEN = 10;
+        const trailVecs = Array.from({ length: TRAIL_LEN }, () => new THREE.Vector4(0.5, 0.5, 0, 0));
+        let trailIdx = 0, lastMx = 0.5, lastMy = 0.5, activeHover = false;
+
+        const onPointerMove = (e) => {
+          const r = cardEl.getBoundingClientRect();
+          const ux = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          const uy = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
+          const dx = ux - lastMx, dy = uy - lastMy;
+          const spd = Math.min(1.0, Math.hypot(dx, dy) * 14);
+          lastMx = ux; lastMy = uy; activeHover = true;
+          trailVecs[trailIdx].set(ux, uy, Math.max(0.35, spd), dx * 18);
+          trailIdx = (trailIdx + 1) % TRAIL_LEN;
+        };
+        const onPointerLeave = () => { activeHover = false; };
+        cardEl.addEventListener("mousemove", onPointerMove);
+        cardEl.addEventListener("mouseleave", onPointerLeave);
+
+        const buildShader = () => {
+          if (destroyed) return;
+          try {
+            const w = Math.max(200, cardEl.clientWidth), h = Math.max(250, cardEl.clientHeight);
+            const tex = new THREE.Texture(imgEl);
+            tex.needsUpdate = true;
+            tex.minFilter = THREE.LinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+
+            const pScene = new THREE.Scene();
+            const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            pRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            pRenderer.setSize(w, h);
+            pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            webglHost.innerHTML = "";
+            webglHost.appendChild(pRenderer.domElement);
+
+            const imgAspect = (imgEl.naturalWidth || 4) / (imgEl.naturalHeight || 5);
+            const boxAspect = w / h;
+
+            const mat = new THREE.ShaderMaterial({
+              uniforms: {
+                uTex:       { value: tex },
+                uTime:      { value: 0 },
+                uImgAspect: { value: imgAspect },
+                uBoxAspect: { value: boxAspect },
+                uTrail:     { value: trailVecs }
+              },
+              vertexShader: `
+                varying vec2 vUv;
+                void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+              `,
+              fragmentShader: `
+                uniform sampler2D uTex;
+                uniform float uTime;
+                uniform float uImgAspect;
+                uniform float uBoxAspect;
+                uniform vec4 uTrail[10];
+                varying vec2 vUv;
+
+                vec2 coverUv(vec2 uv) {
+                  vec2 s = vec2(1.0);
+                  if (uBoxAspect > uImgAspect) s.y = uImgAspect / uBoxAspect;
+                  else s.x = uBoxAspect / uImgAspect;
+                  vec2 centered = (uv - 0.5) * s + 0.5;
+                  // Slight upward framing to keep face centered cleanly
+                  centered.y = clamp(centered.y + (1.0 - s.y) * 0.25, 0.0, 1.0);
+                  return centered;
+                }
+
+                void main() {
+                  vec2 uv = vUv;
+                  vec2 disp = vec2(0.0);
+                  float energy = 0.0;
+
+                  // Localized liquid-pixel smear & ripple along mouse trail
+                  for (int i = 0; i < 10; i++) {
+                    vec4 pt = uTrail[i];
+                    if (pt.z > 0.004) {
+                      vec2 diff = uv - pt.xy;
+                      diff.x *= uBoxAspect;
+                      float d = length(diff);
+                      float radius = 0.20;
+                      float influence = exp(-(d * d) / (radius * radius * 0.34)) * pt.z;
+                      float wave = sin(d * 42.0 - uTime * 9.0) * 0.012;
+                      vec2 dir = normalize(diff + vec2(0.0001));
+                      // Pixel-block quantization mixed with liquid stretch
+                      vec2 blockOffset = floor(uv * 56.0) / 56.0 - uv;
+                      disp += (dir * (wave + 0.038 * influence) + vec2(pt.w * 0.015, 0.0) * influence + blockOffset * 0.35 * influence);
+                      energy += influence;
+                    }
+                  }
+
+                  vec2 sampleUv = coverUv(clamp(uv - disp, 0.001, 0.999));
+                  // Subtle chromatic edge split only where the mouse ripples
+                  float chroma = clamp(energy * 0.009, 0.0, 0.016);
+                  float r = texture2D(uTex, clamp(sampleUv + vec2(chroma, 0.0), 0.0, 1.0)).r;
+                  float g = texture2D(uTex, sampleUv).g;
+                  float b = texture2D(uTex, clamp(sampleUv - vec2(chroma, 0.0), 0.0, 1.0)).b;
+
+                  gl_FragColor = vec4(r, g, b, 1.0);
+                }
+              `
+            });
+
+            pScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+            const renderLoop = (ts) => {
+              if (destroyed) return;
+              mat.uniforms.uTime.value = ts * 0.001;
+              for (let i = 0; i < TRAIL_LEN; i++) {
+                trailVecs[i].z *= activeHover ? 0.935 : 0.89;
+                trailVecs[i].w *= 0.91;
+              }
+              pRenderer.render(pScene, pCam);
+              pRaf = requestAnimationFrame(renderLoop);
+            };
+            pRaf = requestAnimationFrame(renderLoop);
+          } catch (_err) {
+            // Gracefully keep underlying crisp <img> visible if WebGL texture is blocked locally
+            webglHost.innerHTML = "";
+          }
+        };
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) buildShader();
+        else imgEl.addEventListener("load", buildShader, { once: true });
+
+        return () => {
+          destroyed = true;
+          cardEl.removeEventListener("mousemove", onPointerMove);
+          cardEl.removeEventListener("mouseleave", onPointerLeave);
+          if (pRaf) cancelAnimationFrame(pRaf);
+          if (pRenderer) pRenderer.dispose();
+        };
+      }
+
+      /* =======================================================================
+         6. ABOUT ME (ECHO EDITORIAL MONOCHROME — FULL UPGRADE)
          ======================================================================= */
       const overlay = document.getElementById("pageOverlay");
       const returnBar = document.getElementById("overlayReturnBar");
       const overlayLabel = document.getElementById("overlayPageLabel");
       const nextUiBtn = document.getElementById("nextUiBtn");
+      const echoCursor = document.getElementById("echoCursor");
       let aboutCleanup = null;
 
       function renderAboutPage() {
@@ -1178,10 +1588,11 @@
         const tape2 = ["TRANSFORMER AI", "PLAYWRIGHT", "DISCORD.PY", "FIGMA UI/UX", "WEBGL GLSL", "PYODIDE WASM"];
 
         const makeTape = (arr, hollowOdd) =>
-          [...arr, ...arr].map((lbl, i) => `<span class="echo-tape-item ${hollowOdd && i % 2 === 1 ? "hollow" : ""}">${lbl} //</span>`).join("");
+          [...arr, ...arr, ...arr].map((lbl, i) => `<span class="echo-tape-item ${hollowOdd && i % 2 === 1 ? "hollow" : ""}">${lbl} //</span>`).join("");
 
         overlay.innerHTML = `
           <div class="echo-about" id="echoAboutRoot">
+            <!-- 00. Pitch-Black Blinking Eyes Intro Curtain -->
             <div class="eyes-curtain" id="eyesCurtain">
               <div class="eyes-pair">
                 <div class="eye-socket left"><div class="eye-pupil" id="pupilL"></div></div>
@@ -1190,6 +1601,7 @@
               <button type="button" class="eyes-skip" id="eyesSkipBtn">ENTER PROFILE →</button>
             </div>
 
+            <!-- 01. Studio Off-White Hero + Interactive Real Photo (me.jpg) -->
             <section class="echo-hero">
               <div class="echo-hero-meta">
                 <span>AVINABA MAITY — SYSTEMS, AI &amp; CREATIVE ENGINEER</span>
@@ -1200,30 +1612,27 @@
                 <div class="echo-scroll-note">SCROLL TO<br />EXPLORE THE<br />FRAMES ↓</div>
 
                 <div class="echo-portrait-card" id="echoPortraitCard">
-                  <svg viewBox="0 0 300 400" width="100%" height="100%" aria-label="Avinaba Maity Monochrome Portrait">
-                    <defs>
-                      <radialGradient id="studioSpot" cx="50%" cy="32%" r="65%">
-                        <stop offset="0%" stop-color="#ecebe6" />
-                        <stop offset="100%" stop-color="#bdbcb5" />
-                      </radialGradient>
-                    </defs>
-                    <rect width="300" height="400" fill="url(#studioSpot)" />
-                    <path d="M40 400 C46 310 92 276 150 276 C208 276 254 310 260 400 Z" fill="#141416" />
-                    <path d="M118 278 L150 324 L182 278 Z" fill="#27272a" />
-                    <rect x="132" y="232" width="36" height="52" rx="14" fill="#232326" />
-                    <ellipse cx="150" cy="176" rx="52" ry="66" fill="#18181b" />
-                    <path d="M96 168 C94 110 122 92 152 92 C188 92 208 116 205 168 C196 144 176 136 150 138 C126 136 108 148 96 168 Z" fill="#09090b" />
-                    <rect x="108" y="160" width="36" height="20" rx="5" fill="#050507" stroke="#f4f4f6" stroke-width="1.5" />
-                    <rect x="156" y="160" width="36" height="20" rx="5" fill="#050507" stroke="#f4f4f6" stroke-width="1.5" />
-                    <line x1="144" y1="168" x2="156" y2="168" stroke="#f4f4f6" stroke-width="1.5" />
-                    <text x="150" y="378" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2.5">AVINABA // MONARCH</text>
-                  </svg>
+                  <img
+                    src="me.jpg"
+                    alt="Avinaba Maity Portrait"
+                    class="echo-portrait-img"
+                    id="mePhotoImg"
+                    crossorigin="anonymous"
+                    onerror="this.style.display='none';document.getElementById('mePhotoFallbackBox').style.display='flex';"
+                  />
+                  <div id="mePhotoFallbackBox" style="display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#27272a;background:linear-gradient(180deg,#dcdbd4,#c5c4bc);">
+                    <strong style="font-size:0.86rem;margin-bottom:6px;">UPLOAD me.jpg</strong>
+                    <span>Add your untouched photo as <code>me.jpg</code> in the repo root to activate live liquid cursor distortion.</span>
+                  </div>
+                  <div class="echo-portrait-webgl" id="mePortraitWebgl"></div>
+                  <div class="echo-portrait-hint">SWEEP CURSOR ✦</div>
                 </div>
 
                 <div class="echo-giant-word">AVINABA</div>
               </div>
             </section>
 
+            <!-- 02. Dark Kinetic ABOUT ME + Scroll-Velocity Diagonal Tapes -->
             <section class="echo-dark-stage">
               <div class="echo-dark-top">
                 <div>
@@ -1244,11 +1653,12 @@
               </div>
 
               <div class="echo-tapes" aria-hidden="true">
-                <div class="echo-tape-row">${makeTape(tape1, true)}</div>
-                <div class="echo-tape-row rev">${makeTape(tape2, false)}</div>
+                <div class="echo-tape-clip"><div class="echo-tape-track" id="echoTape1">${makeTape(tape1, true)}</div></div>
+                <div class="echo-tape-clip"><div class="echo-tape-track" id="echoTape2">${makeTape(tape2, false)}</div></div>
               </div>
             </section>
 
+            <!-- 03. Crisp Off-White Staggered Editorial Statement -->
             <section class="echo-statement">
               <div class="echo-stmt-line" id="stmtLine1">TURNING COMPLEX IDEAS</div>
               <div class="echo-stmt-line right" id="stmtLine2">INTO SCALABLE SOFTWARE</div>
@@ -1257,9 +1667,13 @@
               </p>
             </section>
 
-            <section class="echo-services">
-              <div class="echo-services-banner">SERVICES</div>
-              <div class="echo-svc-grid">
+            <!-- 04. Sticky Fading & Re-Emerging "SERVICES" + Frosted 4-Column Grid -->
+            <section class="echo-services" id="echoServicesSec">
+              <div class="echo-services-sticky" id="echoServicesSticky">
+                <div class="echo-services-banner">SERVICES</div>
+              </div>
+
+              <div class="echo-svc-grid" id="echoSvcGrid">
                 <article class="echo-svc-col">
                   <div>
                     <div class="echo-svc-num">( 01 — 04 )</div>
@@ -1308,44 +1722,54 @@
                   </div>
                 </article>
               </div>
+              <div class="echo-services-tail"></div>
             </section>
 
+            <!-- 05. Scroll-Driven "LET'S [CHESS FRAME] COOK" Zoom Section -->
             <section class="echo-zoom-section" id="echoZoomSection">
-              <div class="echo-chess-frame" id="echoChessFrame">
-                <svg viewBox="0 0 800 500" width="100%" height="100%" aria-label="Systems Engineering vs Design Craft Editorial Artwork">
-                  <rect width="800" height="500" fill="#d8d7d0" />
-                  <ellipse cx="400" cy="408" rx="285" ry="26" fill="rgba(0,0,0,0.12)" />
-                  <rect x="330" y="302" width="140" height="8" fill="#141416" />
-                  <rect x="396" y="310" width="8" height="94" fill="#141416" />
-                  <rect x="364" y="400" width="72" height="6" fill="#141416" />
-                  <rect x="352" y="288" width="6" height="14" fill="#141416" />
-                  <circle cx="355" cy="285" r="4" fill="#141416" />
-                  <rect x="386" y="282" width="7" height="20" fill="#141416" />
-                  <polygon points="389.5,274 385,282 394,282" fill="#141416" />
-                  <rect x="430" y="286" width="6" height="16" fill="#f8fafc" stroke="#141416" stroke-width="1.5" />
-                  <circle cx="433" cy="283" r="4" fill="#f8fafc" stroke="#141416" stroke-width="1.5" />
-                  <g fill="#121215">
-                    <circle cx="242" cy="194" r="22" />
-                    <path d="M214 222 C230 218 264 228 282 254 L318 286 L306 298 L268 274 L262 326 L308 336 L304 402 L286 402 L284 352 L226 346 C206 342 198 318 202 288 Z" />
-                    <path d="M196 266 L206 350 L264 350 M210 350 L198 404 M254 350 L264 404" stroke="#18181b" stroke-width="5" fill="none" />
-                  </g>
-                  <g>
-                    <circle cx="556" cy="186" r="22" fill="#18181b" />
-                    <path d="M524 222 C540 212 574 214 588 232 L592 322 L526 322 L522 282 L494 282 L494 268 L528 264 Z" fill="#f4f3ee" stroke="#18181b" stroke-width="2" />
-                    <path d="M526 322 L592 322 L564 348 L510 352 L500 402 L482 402 L492 334 Z" fill="#121215" />
-                    <path d="M602 262 L592 350 L534 350 M588 350 L600 404 M544 350 L534 404" stroke="#18181b" stroke-width="5" fill="none" />
-                  </g>
-                </svg>
-                <div class="echo-chess-caption">
-                  <span>SYSTEMS ENGINEERING × VISUAL CRAFT</span>
-                  <span>EVERY PIXEL &amp; EVERY REGISTER</span>
+              <div class="echo-cook-stage">
+                <div class="echo-flank-word" id="flankLeft">LET'S</div>
+                <div class="echo-chess-frame" id="echoChessFrame">
+                  <svg viewBox="0 0 800 500" width="100%" height="100%" aria-label="Systems Engineering vs Design Craft Editorial Artwork">
+                    <rect width="800" height="500" fill="#d8d7d0" />
+                    <ellipse cx="400" cy="408" rx="285" ry="26" fill="rgba(0,0,0,0.12)" />
+                    <rect x="330" y="302" width="140" height="8" fill="#141416" />
+                    <rect x="396" y="310" width="8" height="94" fill="#141416" />
+                    <rect x="364" y="400" width="72" height="6" fill="#141416" />
+                    <rect x="352" y="288" width="6" height="14" fill="#141416" />
+                    <circle cx="355" cy="285" r="4" fill="#141416" />
+                    <rect x="386" y="282" width="7" height="20" fill="#141416" />
+                    <polygon points="389.5,274 385,282 394,282" fill="#141416" />
+                    <rect x="430" y="286" width="6" height="16" fill="#f8fafc" stroke="#141416" stroke-width="1.5" />
+                    <circle cx="433" cy="283" r="4" fill="#f8fafc" stroke="#141416" stroke-width="1.5" />
+                    <g fill="#121215">
+                      <circle cx="242" cy="194" r="22" />
+                      <path d="M214 222 C230 218 264 228 282 254 L318 286 L306 298 L268 274 L262 326 L308 336 L304 402 L286 402 L284 352 L226 346 C206 342 198 318 202 288 Z" />
+                      <path d="M196 266 L206 350 L264 350 M210 350 L198 404 M254 350 L264 404" stroke="#18181b" stroke-width="5" fill="none" />
+                    </g>
+                    <g>
+                      <circle cx="556" cy="186" r="22" fill="#18181b" />
+                      <path d="M524 222 C540 212 574 214 588 232 L592 322 L526 322 L522 282 L494 282 L494 268 L528 264 Z" fill="#f4f3ee" stroke="#18181b" stroke-width="2" />
+                      <path d="M526 322 L592 322 L564 348 L510 352 L500 402 L482 402 L492 334 Z" fill="#121215" />
+                      <path d="M602 262 L592 350 L534 350 M588 350 L600 404 M544 350 L534 404" stroke="#18181b" stroke-width="5" fill="none" />
+                    </g>
+                  </svg>
+                  <div class="echo-chess-caption">
+                    <span>SYSTEMS ENGINEERING × VISUAL CRAFT</span>
+                    <span>EVERY PIXEL &amp; EVERY REGISTER</span>
+                  </div>
                 </div>
+                <div class="echo-flank-word" id="flankRight">COOK</div>
               </div>
             </section>
 
+            <!-- 06. Editorial Serif Contact + Giant Edge-to-Edge Footer Wordmark -->
             <footer class="echo-footer">
               <div class="echo-footer-top">
-                <div class="echo-serif-tag">Your systems, AI &amp;<br />creative engineering partner.</div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.18em;color:#52525b;margin-bottom:8px;">GET IN TOUCH // OPEN TO INTERNSHIPS &amp; BUILDS</div>
+                  <div class="echo-serif-tag">Your systems, AI &amp;<br />creative engineering partner.</div>
+                </div>
                 <button type="button" class="echo-contact-box" id="echoCopyEmailBtn">Contact</button>
               </div>
               <div class="echo-footer-bottom">
@@ -1359,29 +1783,46 @@
                   <button type="button" id="replayEyesBtn">Replay Intro 👁</button>
                 </div>
               </div>
+              <div class="echo-footer-giant">AVINABA</div>
             </footer>
           </div>
         `;
 
+        // 1. Mount Interactive WebGL Liquid-Pixel Distortion on Untouched me.jpg
+        const destroyPortrait = mountInteractivePortrait(
+          document.getElementById("echoPortraitCard"),
+          document.getElementById("mePortraitWebgl"),
+          document.getElementById("mePhotoImg")
+        );
+
+        // 2. Blinking Eyes Curtain & Cursor Tracking + Inverting Editorial Cursor
         const curtain = document.getElementById("eyesCurtain");
         const pupilL = document.getElementById("pupilL");
         const pupilR = document.getElementById("pupilR");
         let dismissTimer = setTimeout(() => { if (curtain) curtain.classList.add("dismissed"); }, 1850);
 
-        const onMoveEyes = (e) => {
+        const isDesktop = window.matchMedia("(pointer: fine)").matches;
+        if (isDesktop) echoCursor.classList.add("visible");
+
+        const onMouseMoveAbout = (e) => {
+          if (isDesktop) {
+            echoCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+            const interactive = e.target && e.target.closest && e.target.closest("a, button, .echo-portrait-card");
+            echoCursor.classList.toggle("big", Boolean(interactive));
+          }
           if (!curtain || curtain.classList.contains("dismissed")) return;
           const dx = ((e.clientX / window.innerWidth) - 0.5) * 26;
           const dy = ((e.clientY / window.innerHeight) - 0.5) * 14;
           if (pupilL) pupilL.style.transform = `translate(${dx}px, ${dy}px)`;
           if (pupilR) pupilR.style.transform = `translate(${dx}px, ${dy}px)`;
         };
-        window.addEventListener("mousemove", onMoveEyes);
+        window.addEventListener("mousemove", onMouseMoveAbout);
 
         document.getElementById("eyesSkipBtn").addEventListener("click", () => {
           clearTimeout(dismissTimer); curtain.classList.add("dismissed");
         });
         document.getElementById("replayEyesBtn").addEventListener("click", () => {
-          overlay.scrollTo({ top: 0, behavior: "smooth" });
+          smoothTargetY = 0; overlay.scrollTo({ top: 0, behavior: "smooth" });
           curtain.classList.remove("dismissed");
           clearTimeout(dismissTimer);
           dismissTimer = setTimeout(() => curtain.classList.add("dismissed"), 1850);
@@ -1394,38 +1835,116 @@
         });
         document.getElementById("aboutToUiBtn").addEventListener("click", () => openOverlay("ui-aurelia"));
 
+        // 3. Butter-Smooth Wheel Momentum + Velocity Tech Tapes + Sticky SERVICES Fade + LET'S COOK Zoom
+        const tape1El = document.getElementById("echoTape1");
+        const tape2El = document.getElementById("echoTape2");
         const stmt1 = document.getElementById("stmtLine1");
         const stmt2 = document.getElementById("stmtLine2");
-        const chessFrame = document.getElementById("echoChessFrame");
+        const svcSticky = document.getElementById("echoServicesSticky");
+        const svcGrid = document.getElementById("echoSvcGrid");
         const zoomSec = document.getElementById("echoZoomSection");
+        const chessFrame = document.getElementById("echoChessFrame");
+        const flankL = document.getElementById("flankLeft");
+        const flankR = document.getElementById("flankRight");
 
-        const onAboutScroll = () => {
+        let smoothTargetY = 0, smoothCurrY = 0, smoothActive = false, lastScrollY = 0, scrollVel = 0;
+        let tapeOffset1 = 0, tapeOffset2 = 0, aboutRafId = null;
+
+        const onOverlayWheel = (e) => {
+          if (!isDesktop) return;
+          e.preventDefault();
+          const maxScroll = Math.max(0, overlay.scrollHeight - overlay.clientHeight);
+          if (!smoothActive) { smoothTargetY = overlay.scrollTop; smoothCurrY = overlay.scrollTop; }
+          smoothTargetY = Math.max(0, Math.min(maxScroll, smoothTargetY + e.deltaY * 1.05));
+          smoothActive = true;
+        };
+        const onNativePointerDown = () => { smoothActive = false; };
+        overlay.addEventListener("wheel", onOverlayWheel, { passive: false });
+        overlay.addEventListener("pointerdown", onNativePointerDown, { passive: true });
+        overlay.addEventListener("touchstart", onNativePointerDown, { passive: true });
+
+        const aboutFrameLoop = () => {
+          if (smoothActive) {
+            const diff = smoothTargetY - smoothCurrY;
+            smoothCurrY += diff * 0.11;
+            overlay.scrollTop = smoothCurrY;
+            if (Math.abs(diff) < 0.4) smoothActive = false;
+          } else {
+            smoothCurrY = overlay.scrollTop;
+            smoothTargetY = smoothCurrY;
+          }
+
+          const rawVel = overlay.scrollTop - lastScrollY;
+          lastScrollY = overlay.scrollTop;
+          scrollVel += (rawVel - scrollVel) * 0.14;
+
+          // Scroll-Velocity Diagonal Tech Tapes
+          if (tape1El && tape2El) {
+            const w1 = tape1El.scrollWidth / 3 || 1000;
+            const w2 = tape2El.scrollWidth / 3 || 1000;
+            tapeOffset1 = (tapeOffset1 + 0.9 + scrollVel * 0.35 + w1 * 10) % w1;
+            tapeOffset2 = (tapeOffset2 - 0.85 - scrollVel * 0.35 + w2 * 10) % w2;
+            tape1El.style.transform = `translate3d(${-tapeOffset1.toFixed(1)}px, 0, 0)`;
+            tape2El.style.transform = `translate3d(${-tapeOffset2.toFixed(1)}px, 0, 0)`;
+          }
+
           const vh = window.innerHeight || 800;
+
+          // Staggered Statement Parallax
           if (stmt1 && stmt2) {
             const r = stmt1.getBoundingClientRect();
             const progress = Math.max(-1, Math.min(1, (vh * 0.55 - r.top) / vh));
-            stmt1.style.transform = `translateX(${(progress * 28).toFixed(1)}px)`;
-            stmt2.style.transform = `translateX(${(-progress * 28).toFixed(1)}px)`;
+            stmt1.style.transform = `translate3d(${(progress * 32).toFixed(1)}px, 0, 0)`;
+            stmt2.style.transform = `translate3d(${(-progress * 32).toFixed(1)}px, 0, 0)`;
           }
-          if (chessFrame && zoomSec) {
+
+          // Sticky SERVICES Fade while Cards Pass Over It, Re-Emerging Cleanly After
+          if (svcSticky && svcGrid) {
+            const sr = svcSticky.getBoundingClientRect();
+            const gr = svcGrid.getBoundingClientRect();
+            // Compute vertical overlap ratio between grid and sticky headline
+            const overlapTop = Math.max(sr.top, gr.top);
+            const overlapBot = Math.min(sr.bottom, gr.bottom);
+            const overlapPx = Math.max(0, overlapBot - overlapTop);
+            const ratio = Math.min(1, overlapPx / Math.max(1, sr.height * 0.72));
+            const opacity = 1 - ratio * 0.84; // drops to 0.16 behind cards, returns to 1.0 before & after
+            const blur = ratio * 2.5;
+            svcSticky.style.opacity = opacity.toFixed(3);
+            svcSticky.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : "none";
+          }
+
+          // Scroll-Driven LET'S [CHESS FRAME] COOK Zoom
+          if (zoomSec && chessFrame && flankL && flankR) {
             const zr = zoomSec.getBoundingClientRect();
-            const p = Math.max(0, Math.min(1, (vh - zr.top) / (vh * 0.85)));
-            chessFrame.style.transform = `scale(${(0.62 + p * 0.38).toFixed(3)})`;
-            chessFrame.style.opacity = (0.45 + p * 0.55).toFixed(3);
+            const p = Math.max(0, Math.min(1, (vh * 0.92 - zr.top) / (vh * 0.78)));
+            const sc = 0.42 + p * 0.58;
+            chessFrame.style.transform = `scale(${sc.toFixed(3)})`;
+            chessFrame.style.opacity = (0.35 + p * 0.65).toFixed(3);
+            const spread = (1 - p) * 44;
+            flankL.style.transform = `translate3d(${spread.toFixed(1)}px, 0, 0)`;
+            flankR.style.transform = `translate3d(${(-spread).toFixed(1)}px, 0, 0)`;
+            flankL.style.opacity = (0.25 + p * 0.75).toFixed(3);
+            flankR.style.opacity = (0.25 + p * 0.75).toFixed(3);
           }
+
+          aboutRafId = requestAnimationFrame(aboutFrameLoop);
         };
-        overlay.addEventListener("scroll", onAboutScroll, { passive: true });
-        onAboutScroll();
+        aboutRafId = requestAnimationFrame(aboutFrameLoop);
 
         aboutCleanup = () => {
           clearTimeout(dismissTimer);
-          window.removeEventListener("mousemove", onMoveEyes);
-          overlay.removeEventListener("scroll", onAboutScroll);
+          destroyPortrait();
+          if (aboutRafId) cancelAnimationFrame(aboutRafId);
+          window.removeEventListener("mousemove", onMouseMoveAbout);
+          overlay.removeEventListener("wheel", onOverlayWheel);
+          overlay.removeEventListener("pointerdown", onNativePointerDown);
+          overlay.removeEventListener("touchstart", onNativePointerDown);
+          echoCursor.classList.remove("visible", "big");
         };
       }
 
       /* =======================================================================
-         5. 4 FULL-PAGE INTERACTIVE UI/UX SHOWCASES
+         7. 4 FULL-PAGE INTERACTIVE UI/UX SHOWCASES
          ======================================================================= */
       function renderAureliaPage() {
         overlay.innerHTML = `
@@ -1651,8 +2170,12 @@
         renderRows();
       }
 
+      /* =======================================================================
+         8. OVERLAY ROUTING + SMART GPU PERFORMANCE PAUSE
+         ======================================================================= */
       function openOverlay(id) {
         if (aboutCleanup) { aboutCleanup(); aboutCleanup = null; }
+        stopSpiralLoop(); // Pause 3D Spine GPU loop while overlay is open
         activeOverlayId = id;
         overlay.scrollTop = 0;
 
@@ -1677,14 +2200,16 @@
         overlay.setAttribute("aria-hidden", "true");
         returnBar.classList.remove("show");
         history.replaceState(null, "", "#spiral");
+        startSpiralLoop(); // Resume 3D Spine GPU loop smoothly
       }
 
       /* =======================================================================
-         6. INPUTS & LOOP
+         9. INPUTS, AUDIO TOGGLE & STARTUP
          ======================================================================= */
       window.addEventListener("wheel", (e) => {
         if (activeOverlayId) return;
         scrollTarget += e.deltaY * 0.0028;
+        lastScrollInputTs = performance.now();
       }, { passive: true });
 
       let touchY = null;
@@ -1693,14 +2218,15 @@
         if (activeOverlayId || touchY === null) return;
         scrollTarget += (touchY - e.touches[0].clientY) * 0.0075;
         touchY = e.touches[0].clientY;
+        lastScrollInputTs = performance.now();
       }, { passive: true });
-      stage.addEventListener("touchend", () => { touchY = null; });
+      stage.addEventListener("touchend", () => { touchY = null; lastScrollInputTs = performance.now(); });
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && activeOverlayId) { closeOverlay(); return; }
         if (activeOverlayId) return;
-        if (e.key === "ArrowDown" || e.key === "ArrowRight") scrollTarget = Math.round(scrollTarget + 1);
-        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") scrollTarget = Math.round(scrollTarget - 1);
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { scrollTarget = Math.round(scrollTarget + 1); lastScrollInputTs = performance.now(); }
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { scrollTarget = Math.round(scrollTarget - 1); lastScrollInputTs = performance.now(); }
         else if (e.key === "Enter") { const cur = filteredItems[Math.round(scrollCurrent)]; if (cur) openItem(cur); }
       });
 
@@ -1715,21 +2241,26 @@
       document.querySelectorAll(".filter-btn").forEach((btn) => btn.addEventListener("click", () => setCategory(btn.dataset.cat)));
       document.getElementById("navWorkBtn").addEventListener("click", () => { closeOverlay(); setCategory("all"); });
       document.getElementById("navUiBtn").addEventListener("click", () => { closeOverlay(); setCategory("uiux"); });
-      document.getElementById("navAboutBtn").addEventListener("click", () => openOverlay("about"));
-      document.getElementById("hudAboutBtn").addEventListener("click", () => openOverlay("about"));
+      document.getElementById("navAboutBtn").addEventListener("click", () => { SpiralSFX.swell(); openOverlay("about"); });
+      document.getElementById("hudAboutBtn").addEventListener("click", () => { SpiralSFX.swell(); openOverlay("about"); });
       document.getElementById("brandHomeBtn").addEventListener("click", (e) => { e.preventDefault(); closeOverlay(); setCategory("all"); });
       document.getElementById("backToSpiralBtn").addEventListener("click", closeOverlay);
-      nextUiBtn.addEventListener("click", () => openOverlay(UI_PAGES[(UI_PAGES.indexOf(activeOverlayId) + 1) % UI_PAGES.length]));
+      nextUiBtn.addEventListener("click", () => {
+        SpiralSFX.tick(2);
+        openOverlay(UI_PAGES[(UI_PAGES.indexOf(activeOverlayId) + 1) % UI_PAGES.length]);
+      });
 
-      function animate(ts) {
-        updateSpiralLayout(ts * 0.001);
-        if (renderer && scene && camera) renderer.render(scene, camera);
-        requestAnimationFrame(animate);
-      }
+      const sfxBtn = document.getElementById("sfxToggleBtn");
+      sfxBtn.addEventListener("click", () => {
+        const on = SpiralSFX.toggle();
+        sfxBtn.textContent = on ? "🔊 SFX" : "🔇 SFX";
+        sfxBtn.classList.toggle("muted", !on);
+        if (on) SpiralSFX.tick(3);
+      });
 
       initGlassSpineScene();
       buildSpiralCards();
-      requestAnimationFrame(animate);
+      startSpiralLoop();
 
       const initHash = (window.location.hash || "").replace("#", "");
       if (initHash === "about" || UI_PAGES.includes(initHash)) openOverlay(initHash);
