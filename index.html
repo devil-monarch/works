@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Avinaba Maity — Interactive Multi-Style Portfolio</title>
-  <meta name="description" content="Multi-style interactive personal portfolio of Avinaba Maity featuring Action Spiral, Liquid Cursor Reveal, 3D Page Flythrough, Object Click Momentum, Particle Disintegration, Genie Scroll, 4 UI/UX pages, and Editorial About Me." />
+  <title>Avinaba Maity — 11 Interactive Portfolio Styles &amp; UI/UX Showcase</title>
+  <meta name="description" content="Personal showcase of Avinaba Maity featuring 11 live interactive visual styles (3D Translucent Spine, Liquid Metaball Reveal, 3D Face Particle Disintegration, Hyperspace Tunnel, Curved WebGL Carousel, Agentic Build), 4 full-page UI/UX design systems, and deep links to live KVM, eBPF &amp; AI builds." />
   <meta name="theme-color" content="#070a14" />
+
+  <!-- Open Graph / WhatsApp / Discord / LinkedIn Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Avinaba Maity // Multi-Style Works" />
+  <meta property="og:title" content="Avinaba Maity — 11 Interactive WebGL Styles, 4 UI/UX Systems &amp; Live Labs" />
+  <meta property="og:description" content="Switch live between 11 interactive aesthetics—3D Translucent Spine, Liquid Reveal, 3D Face Particles, Hyperspace Tunnel, Cylinder Carousel &amp; Agentic Build—linked directly to live KVM, eBPF &amp; AI demos." />
+  <meta property="og:image" content="me.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avinaba Maity — 11 Interactive WebGL Styles &amp; UI/UX Showcase" />
+  <meta name="twitter:description" content="Explore 11 live visual styles, 4 interactive UI/UX pages with Design System Inspector, and deep-linked Systems &amp; AI labs." />
+  <meta name="twitter:image" content="me.jpeg" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e879f9' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2367e8f9'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,8 +47,21 @@
     /* Full-Viewport Engine Mount Host */
     .mode-host { position: fixed; inset: 0; z-index: 5; overflow: hidden; }
 
+    /* 300ms Glass Shutter Style Transition */
+    .style-shutter {
+      position: fixed; inset: 0; z-index: 75; pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 22, 40, 0.92), rgba(5, 7, 14, 0.98));
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      opacity: 0; transform: scale(1.03);
+      transition: opacity 0.16s ease, transform 0.2s ease;
+    }
+    .style-shutter.active { opacity: 1; transform: scale(1); }
+    .shutter-num { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-a); }
+    .shutter-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+
     /* =========================================================================
-       TOP NAVBAR + LIVE STYLE SWITCHER (< 01/06 · ACTION SPIRAL >)
+       ADAPTIVE TOP NAVBAR + LIVE STYLE SWITCHER (< 01/11 · STYLE >)
        ========================================================================= */
     .top-hud {
       position: fixed; top: 18px; left: 22px; right: 22px; z-index: 60;
@@ -47,8 +72,9 @@
       pointer-events: auto; justify-self: start;
       display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff;
       padding: 6px 12px 6px 8px; border-radius: 999px;
-      background: rgba(10, 14, 26, 0.56); border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 14, 26, 0.62); border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
     .brand-orb {
       width: 10px; height: 10px; border-radius: 50%;
@@ -60,18 +86,17 @@
       letter-spacing: 0.14em; text-transform: uppercase;
     }
 
-    /* Center Style Switcher Pill */
     .style-switcher {
       pointer-events: auto; justify-self: center; position: relative;
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
       background: rgba(10, 14, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .sw-arrow {
       width: 30px; height: 30px; border-radius: 50%; border: none;
-      background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 1rem; line-height: 1;
+      background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 1rem; line-height: 1;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
       transition: all 0.15s ease;
     }
@@ -86,10 +111,9 @@
     .sw-label-btn:hover { background: rgba(255, 255, 255, 0.09); }
     .sw-idx { color: var(--accent-a); }
 
-    /* Style Picker Dropdown */
     .sw-menu {
       position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
-      width: min(310px, 88vw); max-height: 64vh; overflow-y: auto;
+      width: min(320px, 88vw); max-height: 66vh; overflow-y: auto;
       padding: 8px; border-radius: 18px;
       background: rgba(9, 12, 22, 0.96); border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(20px); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
@@ -103,15 +127,15 @@
       font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
     }
     .sw-menu-item:hover, .sw-menu-item.active {
-      background: rgba(103, 232, 249, 0.14); border-color: rgba(103, 232, 249, 0.45); color: #fff;
+      background: rgba(103, 232, 249, 0.15); border-color: rgba(103, 232, 249, 0.45); color: #fff;
     }
 
-    /* Right Nav Pill */
     .nav-pill {
       pointer-events: auto; justify-self: end;
       display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
-      background: rgba(10, 14, 26, 0.68); border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 14, 26, 0.7); border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
     .nav-pill button, .nav-pill a {
       border: none; background: transparent; color: #cbd5e1;
@@ -127,7 +151,28 @@
       border: 1px solid rgba(232, 121, 249, 0.35); color: #f5d0fe;
     }
 
-    /* Shared Bottom Project Dock (Used by Liquid Reveal & Particle Disintegration) */
+    /* Adaptive Light Theme Navbar State */
+    body.theme-light .brand-mark,
+    body.theme-light .style-switcher,
+    body.theme-light .nav-pill {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(12, 12, 14, 0.14);
+      box-shadow: 0 12px 32px rgba(12, 12, 14, 0.10);
+      color: #09090b;
+    }
+    body.theme-light .sw-label-btn,
+    body.theme-light .nav-pill button,
+    body.theme-light .nav-pill a { color: #18181b; }
+    body.theme-light .sw-idx { color: #2563eb; }
+    body.theme-light .sw-arrow { background: rgba(12, 12, 14, 0.08); color: #09090b; }
+    body.theme-light .sw-arrow:hover { background: #09090b; color: #fff; }
+    body.theme-light .nav-pill button:hover,
+    body.theme-light .nav-pill a:hover { background: rgba(12, 12, 14, 0.08); color: #000; }
+    body.theme-light .nav-pill .studio-link {
+      background: #09090b; border-color: #09090b; color: #fff;
+    }
+
+    /* Shared Bottom Project Dock */
     .mode-project-dock {
       position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 35;
       max-width: min(92vw, 980px); overflow-x: auto; display: flex; gap: 6px; padding: 6px;
@@ -143,37 +188,19 @@
     .dock-pill:hover { background: rgba(103, 232, 249, 0.2); border-color: #67e8f9; color: #fff; }
 
     /* =========================================================================
-       ENGINE 01: ACTION SPIRAL STYLES
+       ENGINE 01: ACTION SPIRAL BASE STYLES
        ========================================================================= */
     .sp-canvas-wrap { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
     .sp-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
-    .sp-mist {
-      position: fixed; inset: 0; z-index: 2; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(3, 5, 11, 0.80) 100%);
-    }
+    .sp-mist { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(3, 5, 11, 0.80) 100%); }
     .sp-filter-hud { position: fixed; left: 26px; bottom: 26px; z-index: 30; display: flex; flex-direction: column; gap: 9px; }
     .sp-filter-head { font-family: "JetBrains Mono", monospace; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(226, 232, 240, 0.72); }
     .sp-filter-list { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-    .sp-filter-btn {
-      background: transparent; border: none; color: rgba(203, 213, 225, 0.76);
-      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 3px 0; transition: all 0.16s ease;
-    }
+    .sp-filter-btn { background: transparent; border: none; color: rgba(203, 213, 225, 0.76); font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 3px 0; transition: all 0.16s ease; }
     .sp-filter-btn:hover, .sp-filter-btn.active { color: var(--accent-a); font-weight: 700; transform: translateX(4px); }
-    .sp-about-cta {
-      margin-top: 6px; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(16, 22, 38, 0.7); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.67rem;
-      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; align-self: flex-start;
-    }
-    .sp-rail {
-      position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 30;
-      display: flex; flex-direction: column; align-items: center; gap: 9px;
-      font-family: "JetBrains Mono", monospace; font-size: 0.65rem; color: var(--muted);
-    }
-    .sp-vert-badge {
-      padding: 4px 8px; border-radius: 8px; background: rgba(12, 16, 30, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16); color: var(--accent-a); font-weight: 700; min-width: 44px; text-align: center;
-    }
+    .sp-about-cta { margin-top: 6px; padding: 8px 15px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(16, 22, 38, 0.7); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; align-self: flex-start; }
+    .sp-rail { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 9px; font-family: "JetBrains Mono", monospace; font-size: 0.65rem; color: var(--muted); }
+    .sp-vert-badge { padding: 4px 8px; border-radius: 8px; background: rgba(12, 16, 30, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--accent-a); font-weight: 700; min-width: 44px; text-align: center; }
     .sp-rail-track { width: 2px; height: 146px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; position: relative; overflow: hidden; }
     .sp-rail-fill { position: absolute; top: 0; left: 0; right: 0; height: 20%; background: linear-gradient(180deg, var(--accent-a), var(--accent-b)); }
     .sp-scroll-hint { position: fixed; bottom: 26px; right: 26px; z-index: 30; font-family: "JetBrains Mono", monospace; font-size: 0.63rem; letter-spacing: 0.14em; color: rgba(148, 163, 184, 0.8); pointer-events: none; }
@@ -206,128 +233,21 @@
     .card-tags { font-family: "JetBrains Mono", monospace; font-size: 0.63rem; color: rgba(203, 213, 225, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-action { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700; padding: 6px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; white-space: nowrap; }
 
-    /* =========================================================================
-       ENGINE 02: LIQUID CURSOR REVEAL STYLES
-       ========================================================================= */
-    .lq-wrap { position: fixed; inset: 0; cursor: crosshair; }
+    /* Shared Engine Utility Styles */
+    .lq-wrap { position: fixed; inset: 0; cursor: crosshair; touch-action: none; }
     .lq-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .lq-hero-copy {
-      position: fixed; left: clamp(20px, 4vw, 56px); bottom: 84px; z-index: 25; pointer-events: none; max-width: 520px;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
-    }
-    .lq-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.16em; color: #67e8f9; margin-bottom: 6px; }
+    .lq-hero-copy { position: fixed; left: clamp(20px, 4vw, 56px); bottom: 84px; z-index: 25; pointer-events: none; max-width: 520px; text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85); }
+    .lq-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.16em; color: #a3e635; margin-bottom: 6px; }
     .lq-title { font-family: "Anton", "Space Grotesk", sans-serif; font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 0.92; letter-spacing: 0.02em; }
     .lq-sub { font-size: 0.88rem; color: #e2e8f0; margin-top: 8px; line-height: 1.55; }
-
-    /* =========================================================================
-       ENGINE 03: 3D PAGE FLYTHROUGH STYLES
-       ========================================================================= */
-    .ft-wrap { position: fixed; inset: 0; background: radial-gradient(circle at 50% 20%, #1e1b4b, #070a1c 60%, #03040b); overflow: hidden; }
-    .ft-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-    .ft-hud-top {
-      position: fixed; left: 24px; right: 24px; bottom: 20px; z-index: 30;
-      display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem; letter-spacing: 0.12em; color: #93c5fd; pointer-events: none;
-    }
-    .ft-viewport { position: fixed; inset: 0; z-index: 5; perspective: 1150px; display: flex; justify-content: center; overflow: hidden; }
-    .ft-plane {
-      width: min(980px, 92vw); transform-style: preserve-3d; transform-origin: center top;
-      padding: 90px 0 320px; will-change: transform;
-    }
-    .ft-hero-slab {
-      padding: 36px; border-radius: 26px; margin-bottom: 28px;
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.25), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(147, 197, 253, 0.35); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
-    }
-    .ft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .ft-card {
-      padding: 24px; border-radius: 22px; cursor: pointer;
-      background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(147, 197, 253, 0.26);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .ft-card:hover { transform: translateZ(34px) scale(1.02); border-color: #67e8f9; }
-    .ft-card-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 0.64rem; color: #93c5fd; margin-bottom: 10px; }
-    .ft-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.32rem; margin-bottom: 8px; }
-    .ft-card p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
-    .ft-card-foot { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: #a5b4fc; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px; }
-
-    /* =========================================================================
-       ENGINE 04: OBJECT CLICK MOMENTUM STYLES
-       ========================================================================= */
-    .om-wrap { position: fixed; inset: 0; transition: background 0.45s ease; cursor: pointer; }
-    .om-canvas { position: fixed; inset: 0; z-index: 2; }
-    .om-hint {
-      position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 10;
-      font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 700;
-      letter-spacing: 0.14em; text-align: center; pointer-events: none; white-space: nowrap;
-    }
-    .om-card {
-      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20;
-      width: min(680px, calc(100vw - 28px)); padding: 18px 22px; border-radius: 22px;
-      background: rgba(9, 11, 18, 0.90); border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(16px); color: #fff; cursor: default;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-    }
     .om-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.62rem; color: #a5f3fc; letter-spacing: 0.12em; }
-    .om-title { font-family: "Space Grotesk", sans-serif; font-size: 1.18rem; margin: 4px 0; }
-    .om-desc { font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; }
+    .om-title { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; margin: 3px 0; }
     .om-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
-    .om-btn {
-      padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08); color: #fff; font-family: "JetBrains Mono", monospace;
-      font-size: 0.68rem; font-weight: 700; cursor: pointer;
-    }
-    .om-btn.primary { background: #ffffff; color: #090a0f; border-color: #fff; }
+    .om-btn { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
+    .om-btn.primary { background: #fff; color: #090a0f; border-color: #fff; }
 
     /* =========================================================================
-       ENGINE 05: PARTICLE DISINTEGRATION STYLES
-       ========================================================================= */
-    .pd-wrap { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, #121528, #05060c 68%); }
-    .pd-canvas { position: fixed; inset: 0; z-index: 2; }
-    .pd-header {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 20;
-      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
-    }
-    .pd-shapes { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: rgba(10, 13, 24, 0.78); border: 1px solid rgba(255, 255, 255, 0.15); }
-    .pd-shape-btn {
-      padding: 6px 13px; border-radius: 999px; border: none; background: transparent; color: #cbd5e1;
-      font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 700; cursor: pointer;
-    }
-    .pd-shape-btn.active { background: #67e8f9; color: #05070e; }
-
-    /* =========================================================================
-       ENGINE 06: GENIE SCROLL STYLES (LIGHT EDITORIAL MODE)
-       ========================================================================= */
-    .gn-scroll-shell { position: fixed; inset: 0; overflow-y: auto; background: #f2f1ec; color: #0b0b0e; padding: 92px 24px 80px; }
-    .gn-inner { max-width: 1060px; margin: 0 auto; }
-    .gn-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
-      padding-bottom: 24px; border-bottom: 1.5px solid #18181b; margin-bottom: 30px;
-    }
-    .gn-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.14em; color: #52525b; }
-    .gn-h1 { font-family: "Anton", "Space Grotesk", sans-serif; font-size: clamp(3rem, 8vw, 6.2rem); line-height: 0.88; margin-top: 6px; }
-    .gn-gauge {
-      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
-      padding: 8px 14px; border: 1.5px solid #18181b; background: #fff;
-    }
-    .gn-list { display: flex; flex-direction: column; gap: 22px; }
-    .gn-card {
-      background: #ffffff; border: 1.5px solid #18181b; padding: 28px 30px; cursor: pointer;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06); will-change: transform, clip-path;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .gn-card:hover { background: #0c0c0e; color: #f4f4f6; }
-    .gn-card-num { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; opacity: 0.65; margin-bottom: 10px; }
-    .gn-card-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-    .gn-card h2 { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; }
-    .gn-card p { font-size: 0.88rem; opacity: 0.78; margin-top: 8px; max-width: 600px; line-height: 1.6; }
-    .gn-card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-family: "JetBrains Mono", monospace; }
-    .gn-tags { font-size: 0.66rem; opacity: 0.65; }
-    .gn-cta { font-size: 0.74rem; font-weight: 800; padding: 7px 14px; border: 1px solid currentColor; }
-
-    /* =========================================================================
-       FULL-PAGE OVERLAY SHELL, ABOUT ME & 4 UI/UX PAGES
+       FULL-PAGE OVERLAY SHELL, DESIGN SYSTEM INSPECTOR, ABOUT ME & 4 UI/UX PAGES
        ========================================================================= */
     .page-overlay {
       position: fixed; inset: 0; z-index: 80; overflow-y: auto; overflow-x: hidden;
@@ -338,14 +258,37 @@
 
     .overlay-return-bar {
       position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 130;
-      display: none; align-items: center; gap: 10px;
-      padding: 6px 8px 6px 12px; border-radius: 999px;
+      display: none; align-items: center; gap: 8px;
+      padding: 6px 8px 6px 10px; border-radius: 999px;
       background: rgba(10, 11, 16, 0.90); border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(14px); font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: #e2e8f0;
+      backdrop-filter: blur(14px); font-family: "JetBrains Mono", monospace; font-size: 0.67rem; color: #e2e8f0;
+      max-width: calc(100vw - 20px);
     }
     .overlay-return-bar.show { display: inline-flex; }
-    .return-btn { border: none; border-radius: 999px; padding: 6px 13px; cursor: pointer; background: #fff; color: #090a0d; font-family: inherit; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; }
-    .switch-ui-btn { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border-radius: 999px; padding: 5px 11px; cursor: pointer; font-family: inherit; font-size: 0.64rem; font-weight: 600; }
+    .return-btn { border: none; border-radius: 999px; padding: 6px 13px; cursor: pointer; background: #fff; color: #090a0d; font-family: inherit; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+    .switch-ui-btn { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border-radius: 999px; padding: 5px 11px; cursor: pointer; font-family: inherit; font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+    .switch-ui-btn:hover, .switch-ui-btn.active { background: #67e8f9; color: #05070e; border-color: #67e8f9; }
+
+    /* Design System Inspector Drawer (For the 4 UI/UX Pages) */
+    .ds-drawer {
+      position: fixed; top: 72px; right: 18px; z-index: 135;
+      width: min(330px, calc(100vw - 36px)); max-height: calc(100vh - 96px); overflow-y: auto;
+      padding: 18px; border-radius: 20px;
+      background: rgba(10, 12, 20, 0.95); border: 1px solid rgba(103, 232, 249, 0.35);
+      backdrop-filter: blur(20px); color: #f8fafc;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.72);
+      opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.97);
+      transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+    .ds-drawer.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .ds-swatch-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .ds-swatch {
+      display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0; font-family: "JetBrains Mono", monospace; font-size: 0.63rem; cursor: pointer;
+    }
+    .ds-swatch:hover { border-color: #67e8f9; color: #fff; }
+    .ds-dot { width: 18px; height: 18px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
 
     .echo-cursor {
       position: fixed; top: 0; left: 0; z-index: 200; width: 18px; height: 18px; border-radius: 50%;
@@ -369,7 +312,7 @@
     .echo-hero-meta { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.14em; color: #444340; }
     .echo-hero-center { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; margin-top: 24px; }
     .echo-giant-word { font-family: "Anton", "Space Grotesk", sans-serif; font-size: clamp(5.2rem, 23vw, 21rem); line-height: 0.82; color: #09090b; width: 100%; text-align: center; }
-    .echo-portrait-card { position: absolute; left: 50%; bottom: clamp(28px, 8vh, 84px); transform: translateX(-50%); width: clamp(220px, 26vw, 335px); aspect-ratio: 4 / 5; background: #d8d7d1; border: 1px solid rgba(12, 12, 14, 0.16); box-shadow: 0 32px 76px rgba(0, 0, 0, 0.22); overflow: hidden; cursor: crosshair; }
+    .echo-portrait-card { position: absolute; left: 50%; bottom: clamp(28px, 8vh, 84px); transform: translateX(-50%); width: clamp(220px, 26vw, 335px); aspect-ratio: 4 / 5; background: #d8d7d1; border: 1px solid rgba(12, 12, 14, 0.16); box-shadow: 0 32px 76px rgba(0, 0, 0, 0.22); overflow: hidden; cursor: crosshair; touch-action: none; }
     .echo-portrait-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
     .echo-portrait-webgl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
     .echo-portrait-webgl canvas { width: 100% !important; height: 100% !important; display: block; }
@@ -418,19 +361,19 @@
     .echo-footer-links a, .echo-footer-links button { color: #18181b; text-decoration: none; background: none; border: none; font: inherit; font-weight: 600; cursor: pointer; }
     .echo-footer-giant { font-family: "Anton", "Space Grotesk", sans-serif; font-size: clamp(4.8rem, 22.5vw, 20.5rem); line-height: 0.78; text-align: center; color: #09090b; margin-top: 12px; }
 
-    /* 4 UI/UX Showcase Pages */
+    /* Full 4 UI/UX Showcase Pages */
     .ui-aurelia { min-height: 100vh; background: #f6f5f0; color: #111318; padding: 86px 24px 60px; }
     .au-wrap { max-width: 1120px; margin: 0 auto; }
     .au-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid #d9d6cc; }
     .au-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.14em; color: #64748b; }
     .au-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; margin-top: 4px; }
     .au-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 24px; }
-    .au-card { background: #fff; border: 1px solid #e4e2d8; border-radius: 22px; padding: 26px; }
-    .au-balance { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700; margin: 8px 0 18px; }
+    .au-card { background: #fff; border: 1px solid #e4e2d8; border-radius: 22px; padding: 26px; box-shadow: 0 12px 32px rgba(17, 19, 24, 0.05); }
+    .au-balance { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700; margin: 8px 0 16px; }
     .au-pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .au-btn { padding: 9px 16px; border-radius: 999px; border: 1px solid #d4d1c5; background: #f8f7f3; color: #111318; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .au-btn.active, .au-btn:hover { background: #111318; color: #fff; border-color: #111318; }
-    .au-metal-card { margin-top: 18px; border-radius: 18px; padding: 22px; color: #fff; background: linear-gradient(135deg, #12151e, #252b3b 60%, #10131a); display: flex; flex-direction: column; justify-content: space-between; min-height: 175px; transition: filter 0.25s ease; }
+    .au-metal-card { margin-top: 18px; border-radius: 18px; padding: 22px; color: #fff; background: linear-gradient(135deg, #12151e, #252b3b 60%, #10131a); display: flex; flex-direction: column; justify-content: space-between; min-height: 178px; transition: filter 0.25s ease; }
     .au-metal-card.frozen { filter: grayscale(0.85) brightness(0.75); }
     .au-tx-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid #efede6; font-size: 0.86rem; }
 
@@ -439,34 +382,34 @@
     .ku-nav { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #161513; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em; }
     .ku-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; margin-top: 32px; align-items: center; }
     .ku-serif { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.8rem, 6.2vw, 5.2rem); line-height: 0.94; font-weight: 600; }
-    .ku-lookbook { aspect-ratio: 4 / 5; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; color: #f4f1ea; transition: background 0.35s ease; }
+    .ku-lookbook { aspect-ratio: 4 / 5; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; color: #f4f1ea; transition: background 0.35s ease; box-shadow: 0 28px 65px rgba(22, 21, 19, 0.22); }
     .ku-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
     .ku-swatch.active { border-color: #161513; transform: scale(1.12); }
 
-    .ui-solstice { min-height: 100vh; color: #fff; padding: 86px 24px 64px; background: radial-gradient(circle at 20% 25%, #7c3aed, transparent 48%), radial-gradient(circle at 80% 70%, #0284c7, transparent 50%), #070814; }
+    .ui-solstice { min-height: 100vh; color: #fff; padding: 86px 24px 64px; background: radial-gradient(circle at 20% 25%, #7c3aed, transparent 48%), radial-gradient(circle at 80% 70%, #0284c7, transparent 50%), radial-gradient(circle at 55% 20%, #db2777, transparent 45%), #070814; }
     .so-shell { max-width: 980px; margin: 0 auto; border-radius: 30px; padding: 30px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(28px); display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; }
-    .so-art { aspect-ratio: 1 / 1; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: background 0.35s ease; }
+    .so-art { aspect-ratio: 1 / 1; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: background 0.35s ease; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45); }
     .so-track-btn { width: 100%; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); color: #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; font-size: 0.82rem; }
     .so-track-btn.active, .so-track-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
 
     .ui-linearis { min-height: 100vh; background: #090a0d; color: #eceef2; padding: 86px 24px 64px; }
-    .li-shell { max-width: 1100px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #0e1015; }
+    .li-shell { max-width: 1100px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #0e1015; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72); }
     .li-topbar { padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
     .li-row { display: grid; grid-template-columns: 90px 1fr 120px 110px; gap: 12px; align-items: center; padding: 13px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.84rem; }
+    .li-row:hover { background: rgba(255, 255, 255, 0.03); }
     .li-status { padding: 4px 10px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
 
     @media (max-width: 960px) {
       .top-hud { grid-template-columns: auto 1fr; row-gap: 8px; }
       .style-switcher { grid-column: 1 / -1; order: 3; }
-      .echo-svc-grid, .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .echo-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .echo-dark-top { grid-template-columns: 1fr; }
     }
     @media (max-width: 780px) {
-      .sp-scroll-hint, .sp-rail, .echo-scroll-note, .echo-cursor, .om-hint { display: none !important; }
+      .sp-scroll-hint, .sp-rail, .echo-scroll-note, .echo-cursor { display: none !important; }
       .top-hud { top: 10px; left: 10px; right: 10px; }
       .sp-filter-hud { left: 14px; bottom: 14px; }
-      .au-grid, .ku-hero, .so-shell, .echo-svc-grid, .ft-grid { grid-template-columns: 1fr; }
-      .om-card { flex-direction: column; align-items: flex-start; }
+      .au-grid, .ku-hero, .so-shell, .echo-svc-grid { grid-template-columns: 1fr; }
       .echo-cook-stage { flex-direction: column; }
       .echo-chess-frame { width: 100%; }
       .li-row { grid-template-columns: 72px 1fr 96px; }
@@ -475,17 +418,17 @@
   </style>
 </head>
 <body>
-  <!-- Top Navbar with Center Style Switcher (< 01 / 06 · STYLE >) -->
+  <!-- Adaptive Top Navbar with Live Style Switcher -->
   <header class="top-hud">
-    <a href="#top" class="brand-mark" id="brandHomeBtn">
+    <a href="#style=action-spiral" class="brand-mark" id="brandHomeBtn">
       <span class="brand-orb"></span>
       <span class="brand-text">Avinaba</span>
     </a>
 
     <div class="style-switcher" id="styleSwitcher">
       <button type="button" class="sw-arrow" id="swPrevBtn" aria-label="Previous Style">‹</button>
-      <button type="button" class="sw-label-btn" id="swLabelBtn" title="Click to choose any style">
-        <span class="sw-idx" id="swIdx">01/06</span>
+      <button type="button" class="sw-label-btn" id="swLabelBtn" title="Click to pick any of the 11 visual styles">
+        <span class="sw-idx" id="swIdx">01/11</span>
         <span id="swName">ACTION SPIRAL</span>
         <span style="opacity:0.6;">▾</span>
       </button>
@@ -504,15 +447,25 @@
   <!-- Active Visual Style Mount Stage -->
   <main class="mode-host" id="modeHost"></main>
 
+  <!-- 300ms Glass Shutter Transition Overlay -->
+  <div class="style-shutter" id="styleShutter" aria-hidden="true">
+    <div class="shutter-num" id="shutterNum">STYLE 01 / 11</div>
+    <div class="shutter-title" id="shutterTitle">ACTION SPIRAL</div>
+  </div>
+
   <!-- Inverting Editorial Cursor (Active inside About Me) -->
   <div class="echo-cursor" id="echoCursor" aria-hidden="true"></div>
 
   <!-- Floating Return Bar (Visible inside UI/UX Pages & About Me) -->
   <div class="overlay-return-bar" id="overlayReturnBar">
     <button type="button" class="return-btn" id="backToStageBtn">← Back</button>
-    <span id="overlayPageLabel">ABOUT ME</span>
+    <span id="overlayPageLabel" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ABOUT ME</span>
+    <button type="button" class="switch-ui-btn" id="dsInspectBtn" style="display:none;">🎨 Design System</button>
     <button type="button" class="switch-ui-btn" id="nextUiBtn" style="display:none;">Next UI/UX →</button>
   </div>
+
+  <!-- Slide-Over Design System Inspector Drawer -->
+  <aside class="ds-drawer" id="dsDrawer" aria-label="UI/UX Design System Inspector"></aside>
 
   <!-- Full-Page Dynamic Overlay (About Me + 4 Interactive UI/UX Showcases) -->
   <section class="page-overlay" id="pageOverlay" aria-hidden="true"></section>
@@ -520,7 +473,7 @@
   <!-- Modular Data + Visual Style Engines -->
   <script src="data.js"></script>
   <script src="engines-a.js"></script>
-  <script src="engines-b.js" onerror="console.info('Pass 1 active: upload engines-b.js for styles 07–11')"></script>
+  <script src="engines-b.js"></script>
 
   <script>
     (() => {
@@ -564,18 +517,55 @@
         };
       })();
 
-      /* --- Style Switcher & Mount Manager --- */
+      /* --- Strict WebGL Context & GPU Memory Teardown Guard --- */
+      function disposeThree(scene, renderer) {
+        try {
+          if (scene) {
+            scene.traverse((obj) => {
+              if (obj.geometry && typeof obj.geometry.dispose === "function") obj.geometry.dispose();
+              if (obj.material) {
+                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                mats.forEach((m) => {
+                  if (!m) return;
+                  for (const key in m) {
+                    const val = m[key];
+                    if (val && typeof val === "object" && val.isTexture && typeof val.dispose === "function") {
+                      val.dispose();
+                    }
+                  }
+                  if (typeof m.dispose === "function") m.dispose();
+                });
+              }
+            });
+          }
+          if (renderer) {
+            renderer.dispose();
+            if (typeof renderer.forceContextLoss === "function") renderer.forceContextLoss();
+            if (renderer.domElement && renderer.domElement.parentNode) {
+              renderer.domElement.parentNode.removeChild(renderer.domElement);
+            }
+          }
+        } catch (_e) {}
+      }
+
+      /* --- Style Switcher + Glass Shutter Transition + URL Hash Sync --- */
       const modeHost = document.getElementById("modeHost");
       const swIdxEl = document.getElementById("swIdx");
       const swNameEl = document.getElementById("swName");
       const swMenu = document.getElementById("swMenu");
+      const shutter = document.getElementById("styleShutter");
+      const shutterNum = document.getElementById("shutterNum");
+      const shutterTitle = document.getElementById("shutterTitle");
+
       let activeEngineIdx = 0;
       let activeHandle = null;
       let activeOverlayId = null;
+      let shutterTimer = null;
 
       const engineApi = {
         DATA,
         SFX,
+        disposeThree,
         setAccent(a, b) {
           document.documentElement.style.setProperty("--accent-a", a);
           document.documentElement.style.setProperty("--accent-b", b);
@@ -595,58 +585,88 @@
           btn.type = "button";
           btn.className = "sw-menu-item" + (i === activeEngineIdx ? " active" : "");
           btn.innerHTML = `<span><strong>${String(i + 1).padStart(2, "0")}</strong> · ${eng.name}</span><span style="opacity:0.55;font-size:0.62rem;">${eng.theme.toUpperCase()}</span>`;
-          btn.addEventListener("click", () => { swMenu.classList.remove("open"); mountStyle(i); });
+          btn.addEventListener("click", () => { swMenu.classList.remove("open"); mountStyle(i, true); });
           swMenu.appendChild(btn);
         });
       }
 
-      function mountStyle(index) {
+      function mountStyle(index, animateTransition = false) {
         if (!ENGINES.length) return;
         const safeIdx = ((index % ENGINES.length) + ENGINES.length) % ENGINES.length;
-        if (activeHandle && activeHandle.destroy) activeHandle.destroy();
-        activeHandle = null;
-        activeEngineIdx = safeIdx;
-
         const eng = ENGINES[safeIdx];
-        swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`;
-        swNameEl.textContent = eng.name.toUpperCase();
-        buildStyleMenu();
+
+        const doSwap = () => {
+          if (activeHandle && activeHandle.destroy) activeHandle.destroy();
+          activeHandle = null;
+          activeEngineIdx = safeIdx;
+
+          // Adaptive Light / Dark Navbar Flip
+          document.body.classList.toggle("theme-light", eng.theme === "light");
+          swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`;
+          swNameEl.textContent = eng.name.toUpperCase();
+          buildStyleMenu();
+          if (!activeOverlayId) history.replaceState(null, "", `#style=${eng.id}`);
+
+          activeHandle = eng.mount(modeHost, engineApi);
+          if (activeOverlayId && activeHandle && activeHandle.pause) activeHandle.pause();
+        };
+
+        if (!animateTransition) {
+          doSwap();
+          return;
+        }
+
         SFX.tick(safeIdx);
-        activeHandle = eng.mount(modeHost, engineApi);
-        if (activeOverlayId && activeHandle && activeHandle.pause) activeHandle.pause();
+        clearTimeout(shutterTimer);
+        shutterNum.textContent = `STYLE ${String(safeIdx + 1).padStart(2, "0")} / ${String(ENGINES.length).padStart(2, "0")}`;
+        shutterTitle.textContent = eng.name.toUpperCase();
+        shutter.classList.add("active");
+
+        shutterTimer = setTimeout(() => {
+          doSwap();
+          shutterTimer = setTimeout(() => shutter.classList.remove("active"), 150);
+        }, 145);
       }
 
-      document.getElementById("swPrevBtn").addEventListener("click", () => { closeOverlay(); mountStyle(activeEngineIdx - 1); });
-      document.getElementById("swNextBtn").addEventListener("click", () => { closeOverlay(); mountStyle(activeEngineIdx + 1); });
+      document.getElementById("swPrevBtn").addEventListener("click", () => { closeOverlay(); mountStyle(activeEngineIdx - 1, true); });
+      document.getElementById("swNextBtn").addEventListener("click", () => { closeOverlay(); mountStyle(activeEngineIdx + 1, true); });
       document.getElementById("swLabelBtn").addEventListener("click", (e) => { e.stopPropagation(); swMenu.classList.toggle("open"); });
       document.addEventListener("click", (e) => { if (!e.target.closest("#styleSwitcher")) swMenu.classList.remove("open"); });
 
-      /* --- Interactive Portrait WebGL Liquid Ripple (Untouched me.jpeg) --- */
+      /* --- Interactive Portrait WebGL Liquid Ripple (Mouse + Mobile Touch + Safe Dispose) --- */
       function mountInteractivePortrait(cardEl, webglHost, imgEl) {
         if (typeof THREE === "undefined" || !cardEl || !webglHost || !imgEl) return () => {};
-        let pRenderer = null, pRaf = null, destroyed = false;
+        let pRenderer = null, pScene = null, pRaf = null, destroyed = false;
         const trailVecs = Array.from({ length: 10 }, () => new THREE.Vector4(0.5, 0.5, 0, 0));
         let trailIdx = 0, lastMx = 0.5, lastMy = 0.5, activeHover = false;
 
-        const onPointerMove = (e) => {
+        const pushPoint = (clientX, clientY) => {
           const r = cardEl.getBoundingClientRect();
-          const ux = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-          const uy = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
+          const ux = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+          const uy = Math.max(0, Math.min(1, 1 - (clientY - r.top) / r.height));
           const dx = ux - lastMx, dy = uy - lastMy;
           lastMx = ux; lastMy = uy; activeHover = true;
-          trailVecs[trailIdx].set(ux, uy, Math.max(0.35, Math.min(1.0, Math.hypot(dx, dy) * 14)), dx * 18);
+          trailVecs[trailIdx].set(ux, uy, Math.max(0.38, Math.min(1.0, Math.hypot(dx, dy) * 14)), dx * 18);
           trailIdx = (trailIdx + 1) % 10;
         };
-        const onPointerLeave = () => { activeHover = false; };
-        cardEl.addEventListener("mousemove", onPointerMove);
-        cardEl.addEventListener("mouseleave", onPointerLeave);
+
+        const onMouseMove = (e) => pushPoint(e.clientX, e.clientY);
+        const onTouchMove = (e) => { if (e.touches[0]) pushPoint(e.touches[0].clientX, e.touches[0].clientY); };
+        const onLeave = () => { activeHover = false; };
+
+        cardEl.addEventListener("mousemove", onMouseMove);
+        cardEl.addEventListener("mouseleave", onLeave);
+        cardEl.addEventListener("touchstart", onTouchMove, { passive: true });
+        cardEl.addEventListener("touchmove", onTouchMove, { passive: true });
+        cardEl.addEventListener("touchend", onLeave);
 
         const buildShader = () => {
           if (destroyed) return;
           try {
             const w = Math.max(200, cardEl.clientWidth), h = Math.max(250, cardEl.clientHeight);
             const tex = new THREE.Texture(imgEl); tex.needsUpdate = true; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
-            const pScene = new THREE.Scene(), pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            pScene = new THREE.Scene();
+            const pCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
             pRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             pRenderer.setSize(w, h); pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             webglHost.innerHTML = ""; webglHost.appendChild(pRenderer.domElement);
@@ -697,23 +717,119 @@
         };
         if (imgEl.complete && imgEl.naturalWidth > 0) buildShader();
         else imgEl.addEventListener("load", buildShader, { once: true });
+
         return () => {
           destroyed = true;
-          cardEl.removeEventListener("mousemove", onPointerMove);
-          cardEl.removeEventListener("mouseleave", onPointerLeave);
+          cardEl.removeEventListener("mousemove", onMouseMove);
+          cardEl.removeEventListener("mouseleave", onLeave);
+          cardEl.removeEventListener("touchstart", onTouchMove);
+          cardEl.removeEventListener("touchmove", onTouchMove);
+          cardEl.removeEventListener("touchend", onLeave);
           if (pRaf) cancelAnimationFrame(pRaf);
-          if (pRenderer) pRenderer.dispose();
+          disposeThree(pScene, pRenderer);
         };
       }
 
-      /* --- Overlays: About Me & 4 Interactive UI/UX Showcases --- */
+      /* --- Design System Inspector Specifications (Per UI/UX Page) --- */
+      const DESIGN_SYSTEMS = {
+        "ui-aurelia": {
+          name: "Aurelia Swiss Fintech",
+          typePair: "Space Grotesk (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Tabular Figures)",
+          grid: "12-Column Swiss Hairline · 22px Card Radius · 8px Base Unit",
+          rationale: "Warm bone canvas (#F6F5F0) lowers eye fatigue compared to harsh #FFF while titanium card contrast anchors visual trust.",
+          swatches: [
+            { name: "Bone Paper", hex: "#F6F5F0" }, { name: "Ink Charcoal", hex: "#111318" },
+            { name: "Titanium", hex: "#252B3B" },   { name: "Yield Green", hex: "#059669" }
+          ]
+        },
+        "ui-kuro": {
+          name: "Kuro Editorial Commerce",
+          typePair: "Cormorant Garamond Italic (Editorial) + JetBrains Mono (Archive Metadata)",
+          grid: "Asymmetric 58/42 Split · 1px Brutalist Rules · 6px Sharp Radius",
+          rationale: "High-contrast serif drama paired with raw 1px dividers signals bespoke luxury atelier craftsmanship without visual noise.",
+          swatches: [
+            { name: "Raw Linen", hex: "#EAE6DF" },  { name: "Obsidian Ink", hex: "#161513" },
+            { name: "Moss Slate", hex: "#2D3B32" }, { name: "Oxblood Silk", hex: "#592228" }
+          ]
+        },
+        "ui-solstice": {
+          name: "Solstice Spatial Audio OS",
+          typePair: "Space Grotesk (Track Titles) + JetBrains Mono (Lossless Telemetry)",
+          grid: "Floating Spatial Glass Shell · 28px Backdrop Blur · 30px Outer Radius",
+          rationale: "Aurora ambient gradients bleed behind 8% frosted glass surfaces to communicate acoustic depth and tactile spatial warmth.",
+          swatches: [
+            { name: "Deep Void", hex: "#070814" },  { name: "Aurora Violet", hex: "#7C3AED" },
+            { name: "Spatial Cyan", hex: "#67E8F9" },{ name: "Rose Pulse", hex: "#DB2777" }
+          ]
+        },
+        "ui-linearis": {
+          name: "Linearis Monochrome SaaS",
+          typePair: "Plus Jakarta Sans (Issues) + JetBrains Mono (Ticket IDs & Badges)",
+          grid: "Keyboard-First Dense List · 1px 6% Hairlines · Semantic Status Pills",
+          rationale: "Sub-10% lightness elevation hierarchy keeps focus strictly on issue text and semantic status states for zero-friction triage.",
+          swatches: [
+            { name: "Canvas Dark", hex: "#090A0D" }, { name: "Elevated Row", hex: "#0E1015" },
+            { name: "In Progress", hex: "#38BDF8" }, { name: "Shipped Done", hex: "#10B981" }
+          ]
+        }
+      };
+
       const overlay = document.getElementById("pageOverlay");
       const returnBar = document.getElementById("overlayReturnBar");
       const overlayLabel = document.getElementById("overlayPageLabel");
       const nextUiBtn = document.getElementById("nextUiBtn");
+      const dsInspectBtn = document.getElementById("dsInspectBtn");
+      const dsDrawer = document.getElementById("dsDrawer");
       const echoCursor = document.getElementById("echoCursor");
       let aboutCleanup = null;
 
+      function populateDesignSystemDrawer(id) {
+        const ds = DESIGN_SYSTEMS[id];
+        if (!ds) { dsDrawer.classList.remove("open"); return; }
+        dsDrawer.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:#67e8f9;letter-spacing:0.14em;">DESIGN SYSTEM INSPECTOR</span>
+            <button type="button" id="dsCloseBtn" style="background:none;border:none;color:#94a3b8;font-size:1rem;cursor:pointer;">✕</button>
+          </div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:10px;">${ds.name}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#94a3b8;letter-spacing:0.12em;">COLOR TOKENS (CLICK TO COPY)</div>
+          <div class="ds-swatch-row">
+            ${ds.swatches.map((sw) => `<button type="button" class="ds-swatch" data-hex="${sw.hex}"><span class="ds-dot" style="background:${sw.hex};"></span><span style="text-align:left;line-height:1.25;"><strong>${sw.name}</strong><br/><span style="opacity:0.7;">${sw.hex}</span></span></button>`).join("")}
+          </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#94a3b8;letter-spacing:0.12em;">TYPOGRAPHY PAIRING</div>
+            <div style="font-size:0.76rem;color:#e2e8f0;margin-top:4px;line-height:1.5;">${ds.typePair}</div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#94a3b8;letter-spacing:0.12em;">GRID &amp; SPACING</div>
+            <div style="font-size:0.74rem;color:#cbd5e1;margin-top:4px;line-height:1.5;">${ds.grid}</div>
+          </div>
+          <div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(103,232,249,0.08);border:1px solid rgba(103,232,249,0.2);font-size:0.73rem;color:#bae6fd;line-height:1.55;">
+            ${ds.rationale}
+          </div>
+        `;
+        dsDrawer.querySelector("#dsCloseBtn").addEventListener("click", () => {
+          dsDrawer.classList.remove("open"); dsInspectBtn.classList.remove("active");
+        });
+        dsDrawer.querySelectorAll(".ds-swatch").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const hex = btn.dataset.hex;
+            if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+            const prev = btn.innerHTML;
+            btn.innerHTML = `<span class="ds-dot" style="background:${hex};"></span><span>Copied ${hex} ✓</span>`;
+            setTimeout(() => { btn.innerHTML = prev; }, 1300);
+          });
+        });
+      }
+
+      dsInspectBtn.addEventListener("click", () => {
+        const next = !dsDrawer.classList.contains("open");
+        dsDrawer.classList.toggle("open", next);
+        dsInspectBtn.classList.toggle("active", next);
+        SFX.tick(4);
+      });
+
+      /* --- About Me Page --- */
       function renderAboutPage() {
         const tape1 = ["LINUX /dev/kvm", "C11 & NASM x86", "eBPF / SECCOMP", "PYTHON 3.12", "THREE.JS", "INTEL VT-x / EPT"];
         const tape2 = ["TRANSFORMER AI", "PLAYWRIGHT", "DISCORD.PY", "FIGMA UI/UX", "WEBGL GLSL", "PYODIDE WASM"];
@@ -732,7 +848,7 @@
                 <div class="echo-portrait-card" id="echoPortraitCard">
                   <img src="${DATA.PORTRAIT}" alt="Avinaba Maity Portrait" class="echo-portrait-img" id="mePhotoImg" crossorigin="anonymous" />
                   <div class="echo-portrait-webgl" id="mePortraitWebgl"></div>
-                  <div class="echo-portrait-hint">SWEEP CURSOR ✦</div>
+                  <div class="echo-portrait-hint">SWEEP CURSOR OR TOUCH ✦</div>
                 </div>
                 <div class="echo-giant-word">AVINABA</div>
               </div>
@@ -891,8 +1007,53 @@
         };
       }
 
+      /* --- Full Restored 4 UI/UX Showcase Pages --- */
       function renderAureliaPage() {
-        overlay.innerHTML = `<div class="ui-aurelia"><div class="au-wrap"><div class="au-head"><div><div class="au-kicker">UI/UX 01 // SWISS MINIMALIST FINTECH</div><h1 class="au-title">Aurelia Treasury</h1></div><div class="au-pill-row" id="auCurrRow"><button type="button" class="au-btn active" data-rate="1" data-sym="$">USD ($)</button><button type="button" class="au-btn" data-rate="84.2" data-sym="₹">INR (₹)</button><button type="button" class="au-btn" data-rate="0.92" data-sym="€">EUR (€)</button></div></div><div class="au-grid"><div class="au-card"><div class="au-kicker">TOTAL LIQUID BALANCE</div><div class="au-balance" id="auBalanceVal">$48,920.50</div><div class="au-tx-row"><span><strong>Vercel Cloud</strong></span><span>-$42.00</span></div><div class="au-tx-row"><span><strong>Client Retainer</strong></span><span style="color:#059669;font-weight:700;">+$1,850.00</span></div><div class="au-tx-row"><span><strong>Figma Org</strong></span><span>-$144.00</span></div></div><div class="au-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div class="au-kicker">TITANIUM CARD</div><button type="button" id="auFreezeBtn" class="au-btn">Freeze Card</button></div><div class="au-metal-card" id="auMetalCard"><div style="display:flex;justify-content:space-between;"><strong>AURELIA</strong><span id="auCardState" style="color:#6ee7b7;font-size:0.7rem;">ACTIVE ●</span></div><div><div style="font-family:'JetBrains Mono',monospace;">4921 •••• •••• 8840</div><div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94a3b8;margin-top:8px;"><span>AVINABA MAITY</span><span>09/29</span></div></div></div></div></div></div></div>`;
+        overlay.innerHTML = `
+          <div class="ui-aurelia">
+            <div class="au-wrap">
+              <div class="au-head">
+                <div><div class="au-kicker">UI/UX 01 // SWISS MINIMALIST FINTECH</div><h1 class="au-title">Aurelia Treasury</h1></div>
+                <div class="au-pill-row" id="auCurrRow">
+                  <button type="button" class="au-btn active" data-rate="1" data-sym="$">USD ($)</button>
+                  <button type="button" class="au-btn" data-rate="84.2" data-sym="₹">INR (₹)</button>
+                  <button type="button" class="au-btn" data-rate="0.92" data-sym="€">EUR (€)</button>
+                </div>
+              </div>
+              <div class="au-grid">
+                <div class="au-card">
+                  <div class="au-kicker">TOTAL LIQUID BALANCE</div>
+                  <div class="au-balance" id="auBalanceVal">$48,920.50</div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.8rem;color:#475569;margin-bottom:20px;">
+                    <span><strong style="color:#059669;">+12.4%</strong> this quarter</span><span>•</span><span>Instant SEPA &amp; UPI rails active</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;">
+                    <div style="padding:14px;border-radius:14px;background:#f8f7f3;border:1px solid #eceae2;"><div style="font-size:0.66rem;color:#64748b;">YIELD VAULT</div><div style="font-weight:800;font-size:1.05rem;margin-top:4px;">4.85% APY</div></div>
+                    <div style="padding:14px;border-radius:14px;background:#f8f7f3;border:1px solid #eceae2;"><div style="font-size:0.66rem;color:#64748b;">MONTHLY BURN</div><div style="font-weight:800;font-size:1.05rem;margin-top:4px;">$2,140</div></div>
+                    <div style="padding:14px;border-radius:14px;background:#f8f7f3;border:1px solid #eceae2;"><div style="font-size:0.66rem;color:#64748b;">FX SPREAD</div><div style="font-weight:800;font-size:1.05rem;margin-top:4px;">0.00%</div></div>
+                  </div>
+                  <div class="au-kicker" style="margin-bottom:8px;">RECENT LEDGER</div>
+                  <div class="au-tx-row"><span><strong>Vercel Cloud</strong> · Infrastructure</span><span style="font-family:'JetBrains Mono',monospace;">-$42.00</span></div>
+                  <div class="au-tx-row"><span><strong>Client Retainer</strong> · Design System</span><span style="font-family:'JetBrains Mono',monospace;color:#059669;font-weight:700;">+$1,850.00</span></div>
+                  <div class="au-tx-row"><span><strong>Figma Organization</strong> · Annual</span><span style="font-family:'JetBrains Mono',monospace;">-$144.00</span></div>
+                </div>
+                <div class="au-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div class="au-kicker">VIRTUAL TITANIUM CARD</div>
+                      <button type="button" id="auFreezeBtn" class="au-btn">Freeze Card</button>
+                    </div>
+                    <div class="au-metal-card" id="auMetalCard">
+                      <div style="display:flex;justify-content:space-between;"><strong>AURELIA</strong><span id="auCardState" style="color:#6ee7b7;font-size:0.7rem;font-family:'JetBrains Mono',monospace;">ACTIVE ●</span></div>
+                      <div><div style="font-family:'JetBrains Mono',monospace;font-size:1.02rem;letter-spacing:0.15em;">4921  ••••  ••••  8840</div><div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94a3b8;margin-top:8px;"><span>AVINABA MAITY</span><span>09 / 29</span></div></div>
+                    </div>
+                  </div>
+                  <p style="font-size:0.78rem;color:#64748b;line-height:1.6;margin-top:20px;">High-trust financial hierarchy: muted bone canvas, stark tabular figures, and tactile state toggles. Click <strong>🎨 Design System</strong> above to inspect tokens.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
         overlay.querySelectorAll("#auCurrRow .au-btn").forEach((b) => b.addEventListener("click", () => {
           overlay.querySelectorAll("#auCurrRow .au-btn").forEach((x) => x.classList.remove("active")); b.classList.add("active");
           document.getElementById("auBalanceVal").textContent = `${b.dataset.sym}${(48920.5 * Number(b.dataset.rate)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -901,28 +1062,82 @@
         document.getElementById("auFreezeBtn").addEventListener("click", (e) => {
           frozen = !frozen; document.getElementById("auMetalCard").classList.toggle("frozen", frozen);
           document.getElementById("auCardState").textContent = frozen ? "FROZEN ❄" : "ACTIVE ●";
+          document.getElementById("auCardState").style.color = frozen ? "#93c5fd" : "#6ee7b7";
           e.target.textContent = frozen ? "Unfreeze Card" : "Freeze Card";
         });
       }
 
       function renderKuroPage() {
-        const cws = [{ n: "OBSIDIAN WOOL", h: "#1b1a19", bg: "linear-gradient(155deg,#2b2927,#11100f)" }, { n: "MOSS SLATE", h: "#2d3b32", bg: "linear-gradient(155deg,#3c4f43,#17201b)" }, { n: "OXBLOOD SILK", h: "#592228", bg: "linear-gradient(155deg,#742a32,#250d10)" }];
+        const cws = [
+          { n: "OBSIDIAN WOOL", h: "#1b1a19", bg: "linear-gradient(155deg,#2b2927,#11100f)" },
+          { n: "MOSS SLATE", h: "#2d3b32", bg: "linear-gradient(155deg,#3c4f43,#17201b)" },
+          { n: "OXBLOOD SILK", h: "#592228", bg: "linear-gradient(155deg,#742a32,#250d10)" }
+        ];
         let bag = 0;
-        overlay.innerHTML = `<div class="ui-kuro"><div class="ku-wrap"><div class="ku-nav"><span>KURO // ATELIER</span><span>UI/UX 02 · EDITORIAL</span><span id="kuBag">BAG (0)</span></div><div class="ku-hero"><div><h1 class="ku-serif">Structured<br /><em>Architectural</em><br />Outerwear.</h1><div style="margin:24px 0 10px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;">EDITION: <strong id="kuCol">OBSIDIAN WOOL</strong></div><div id="kuSw" style="display:flex;gap:10px;"></div><button type="button" id="kuAdd" style="margin-top:24px;padding:14px 26px;background:#161513;color:#f4f1ea;border:none;font-family:'JetBrains Mono',monospace;font-size:0.74rem;cursor:pointer;">ADD TO BAG — $420</button></div><div class="ku-lookbook" id="kuLook" style="background:${cws[0].bg};"><span>LOOK 04</span><div><div style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-style:italic;">No. 04 Trench</div></div></div></div></div></div>`;
+        overlay.innerHTML = `
+          <div class="ui-kuro">
+            <div class="ku-wrap">
+              <div class="ku-nav"><span>KURO // ATELIER ARCHIVE</span><span>UI/UX 02 · EDITORIAL COMMERCE</span><span id="kuBag">BAG (0)</span></div>
+              <div class="ku-hero">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.16em;margin-bottom:14px;">AUTUMN / WINTER MONOLITH DROP</div>
+                  <h1 class="ku-serif">Structured<br /><em>Architectural</em><br />Outerwear.</h1>
+                  <p style="margin-top:20px;font-size:0.92rem;line-height:1.7;color:#4a4640;max-width:440px;">An editorial luxury storefront balancing classical serif drama with brutalist 1px hairline grids, tactile textile switching, and zero-clutter checkout.</p>
+                  <div style="margin:24px 0 10px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;">EDITION: <strong id="kuCol">OBSIDIAN WOOL</strong></div>
+                  <div id="kuSw" style="display:flex;gap:10px;"></div>
+                  <button type="button" id="kuAdd" style="margin-top:26px;padding:14px 28px;background:#161513;color:#f4f1ea;border:none;font-family:'JetBrains Mono',monospace;font-size:0.74rem;letter-spacing:0.14em;cursor:pointer;">ADD TO ARCHIVE BAG — $420</button>
+                </div>
+                <div class="ku-lookbook" id="kuLook" style="background:${cws[0].bg};">
+                  <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.68rem;opacity:0.75;"><span>LOOK 04 // SILHOUETTE</span><span>LIMITED 120 PCS</span></div>
+                  <div>
+                    <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-style:italic;line-height:1;">No. 04 Trench</div>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;opacity:0.75;margin-top:8px;">480 GSM JAPANESE MELTON • WATER REPELLENT</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
         cws.forEach((c, i) => {
           const b = document.createElement("button"); b.type = "button"; b.className = "ku-swatch" + (i === 0 ? " active" : ""); b.style.background = c.h;
           b.addEventListener("click", () => { document.querySelectorAll(".ku-swatch").forEach((x) => x.classList.remove("active")); b.classList.add("active"); document.getElementById("kuCol").textContent = c.n; document.getElementById("kuLook").style.background = c.bg; });
           document.getElementById("kuSw").appendChild(b);
         });
-        document.getElementById("kuAdd").addEventListener("click", (e) => { bag++; document.getElementById("kuBag").textContent = `BAG (${bag})`; e.target.textContent = `ADDED (${bag}) ✓`; });
+        document.getElementById("kuAdd").addEventListener("click", (e) => { bag++; document.getElementById("kuBag").textContent = `BAG (${bag})`; e.target.textContent = `ADDED TO BAG (${bag}) ✓`; });
       }
 
       function renderSolsticePage() {
-        const trs = [{ t: "Glass Spine Nocturne", a: "Avinaba · Spatial Mix", d: "03:42", g: "linear-gradient(135deg,#c084fc,#38bdf8 60%,#1e1b4b)" }, { t: "Neon Rain Over Kolkata", a: "Monarch Synth Lab", d: "04:18", g: "linear-gradient(135deg,#f472b6,#7c3aed 60%,#0f172a)" }, { t: "Zero-Gravity Drift", a: "Ambient Session 09", d: "02:56", g: "linear-gradient(135deg,#2dd4bf,#0284c7 60%,#172554)" }];
+        const trs = [
+          { t: "Glass Spine Nocturne", a: "Avinaba · Spatial Mix", d: "03:42", g: "linear-gradient(135deg,#c084fc,#38bdf8 60%,#1e1b4b)" },
+          { t: "Neon Rain Over Kolkata", a: "Monarch Synth Lab", d: "04:18", g: "linear-gradient(135deg,#f472b6,#7c3aed 60%,#0f172a)" },
+          { t: "Zero-Gravity Drift", a: "Ambient Session 09", d: "02:56", g: "linear-gradient(135deg,#2dd4bf,#0284c7 60%,#172554)" }
+        ];
         let playing = true;
-        overlay.innerHTML = `<div class="ui-solstice"><div class="so-shell"><div class="so-art" id="soArt" style="background:${trs[0].g};"><span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;">NOW PLAYING</span><div><h2 id="soT">${trs[0].t}</h2><div id="soA" style="opacity:0.8;font-size:0.86rem;">${trs[0].a}</div></div></div><div style="display:flex;flex-direction:column;gap:14px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;">SPATIAL QUEUE</span><button type="button" id="soPlay" style="padding:8px 18px;border-radius:999px;border:none;background:#fff;color:#070814;font-weight:800;cursor:pointer;">⏸ PAUSE</button></div><div id="soList" style="display:flex;flex-direction:column;gap:8px;"></div><div><div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.68rem;"><span>SPATIAL REVERB</span><span id="soVal">68%</span></div><input type="range" id="soRng" min="0" max="100" value="68" style="width:100%;margin-top:6px;accent-color:#67e8f9;" /></div></div></div></div>`;
+        overlay.innerHTML = `
+          <div class="ui-solstice">
+            <div style="max-width:980px;margin:0 auto 18px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:rgba(255,255,255,0.75);"><span>UI/UX 03 // SPATIAL GLASS AUDIO OS</span><span>24-BIT / 192KHZ LOSSLESS</span></div>
+            <div class="so-shell">
+              <div class="so-art" id="soArt" style="background:${trs[0].g};">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;opacity:0.85;">NOW PLAYING · SPATIAL</span>
+                <div><h2 id="soT" style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;line-height:1.12;">${trs[0].t}</h2><div id="soA" style="opacity:0.82;font-size:0.86rem;margin-top:4px;">${trs[0].a}</div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#cbd5e1;">QUEUE &amp; SPATIAL EQ</span>
+                  <button type="button" id="soPlay" style="padding:8px 18px;border-radius:999px;border:none;background:#fff;color:#070814;font-weight:800;font-size:0.76rem;cursor:pointer;">⏸ PAUSE</button>
+                </div>
+                <div id="soList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                <div style="padding:14px;border-radius:16px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.12);">
+                  <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.68rem;margin-bottom:8px;"><span>SPATIAL REVERB DEPTH</span><span id="soVal">68%</span></div>
+                  <input type="range" id="soRng" min="0" max="100" value="68" style="width:100%;accent-color:#67e8f9;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
         trs.forEach((tr, i) => {
-          const b = document.createElement("button"); b.type = "button"; b.className = "so-track-btn" + (i === 0 ? " active" : ""); b.innerHTML = `<span><strong>${tr.t}</strong></span><span>${tr.d}</span>`;
+          const b = document.createElement("button"); b.type = "button"; b.className = "so-track-btn" + (i === 0 ? " active" : "");
+          b.innerHTML = `<span><strong>${tr.t}</strong> <span style="opacity:0.65;">· ${tr.a}</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;">${tr.d}</span>`;
           b.addEventListener("click", () => { document.querySelectorAll(".so-track-btn").forEach((x) => x.classList.remove("active")); b.classList.add("active"); document.getElementById("soT").textContent = tr.t; document.getElementById("soA").textContent = tr.a; document.getElementById("soArt").style.background = tr.g; });
           document.getElementById("soList").appendChild(b);
         });
@@ -931,13 +1146,20 @@
       }
 
       function renderLinearisPage() {
-        const issues = [{ id: "LIN-104", t: "Ship 64-bit KVM 4-level page table verification in CI", tag: "Systems", s: "Done" }, { id: "LIN-109", t: "Add multi-style switcher across 11 visual engines", tag: "Frontend", s: "In Progress" }, { id: "LIN-112", t: "Add eBPF Seccomp ring buffer telemetry to MONARCH OS", tag: "Kernel", s: "Done" }, { id: "LIN-118", t: "Refine Swiss Fintech & Editorial UI/UX showcase tokens", tag: "Design", s: "In Review" }];
+        const issues = [
+          { id: "LIN-104", t: "Ship 64-bit KVM 4-level page table verification in CI", tag: "Systems", s: "Done" },
+          { id: "LIN-109", t: "Add WebGL context teardown guard across 11 visual styles", tag: "Frontend", s: "Done" },
+          { id: "LIN-112", t: "Add eBPF Seccomp ring buffer telemetry to MONARCH OS", tag: "Kernel", s: "Done" },
+          { id: "LIN-118", t: "Design System Inspector drawer for 4 UI/UX showcases", tag: "Design", s: "In Review" },
+          { id: "LIN-121", t: "Cross-platform Windows + Android AI companion bridge", tag: "AI Agent", s: "In Progress" }
+        ];
         const states = ["Planned", "In Progress", "In Review", "Done"];
-        const sc = { "Planned": "background:rgba(148,163,184,0.14);color:#cbd5e1;", "In Progress": "background:rgba(56,189,248,0.15);color:#7dd3fc;", "In Review": "background:rgba(245,158,11,0.15);color:#fde68a;", "Done": "background:rgba(16,185,129,0.16);color:#6ee7b7;" };
-        overlay.innerHTML = `<div class="ui-linearis"><div class="li-shell"><div class="li-topbar"><strong>LINEARIS // CLICK ANY STATUS TO CYCLE</strong><input type="text" id="liQ" placeholder="Filter issues..." style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#07080b;color:#fff;outline:none;" /></div><div id="liRows"></div></div></div>`;
+        const sc = { "Planned": "background:rgba(148,163,184,0.14);color:#cbd5e1;border-color:rgba(148,163,184,0.3);", "In Progress": "background:rgba(56,189,248,0.15);color:#7dd3fc;border-color:rgba(56,189,248,0.4);", "In Review": "background:rgba(245,158,11,0.15);color:#fde68a;border-color:rgba(245,158,11,0.4);", "Done": "background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.42);" };
+        overlay.innerHTML = `<div class="ui-linearis"><div class="li-shell"><div class="li-topbar"><div><strong style="color:#fff;">LINEARIS // PRODUCT WORKSPACE</strong> <span style="color:#71717a;margin-left:8px;">CLICK ANY STATUS TO CYCLE</span></div><input type="text" id="liQ" placeholder="Filter issues or tags..." style="padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);background:#07080b;color:#fff;font-family:inherit;font-size:0.74rem;outline:none;" /></div><div id="liRows"></div></div></div>`;
         const render = (q = "") => {
           const w = document.getElementById("liRows");
-          w.innerHTML = issues.filter((x) => !q || x.t.toLowerCase().includes(q.toLowerCase())).map((x) => `<div class="li-row"><span style="color:#71717a;">${x.id}</span><strong>${x.t}</strong><span class="li-hide-sm" style="color:#a1a1aa;">${x.tag}</span><button type="button" class="li-status" data-id="${x.id}" style="${sc[x.s]}">${x.s}</button></div>`).join("");
+          const clean = q.trim().toLowerCase();
+          w.innerHTML = issues.filter((x) => !clean || x.t.toLowerCase().includes(clean) || x.tag.toLowerCase().includes(clean)).map((x) => `<div class="li-row"><span style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#71717a;">${x.id}</span><strong>${x.t}</strong><span class="li-hide-sm" style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#a1a1aa;">${x.tag}</span><button type="button" class="li-status" data-id="${x.id}" style="${sc[x.s]}">${x.s}</button></div>`).join("");
           w.querySelectorAll(".li-status").forEach((b) => b.addEventListener("click", () => { const it = issues.find((x) => x.id === b.dataset.id); it.s = states[(states.indexOf(it.s) + 1) % states.length]; render(document.getElementById("liQ").value); }));
         };
         document.getElementById("liQ").addEventListener("input", (e) => render(e.target.value));
@@ -947,6 +1169,8 @@
       function openOverlay(id) {
         if (aboutCleanup) { aboutCleanup(); aboutCleanup = null; }
         if (activeHandle && activeHandle.pause) activeHandle.pause();
+        dsDrawer.classList.remove("open");
+        dsInspectBtn.classList.remove("active");
         activeOverlayId = id;
         overlay.scrollTop = 0;
 
@@ -956,24 +1180,32 @@
         else if (id === "ui-linearis") { renderLinearisPage(); overlayLabel.textContent = "UI/UX 04 · LINEARIS"; }
         else if (id === "about") { renderAboutPage(); overlayLabel.textContent = "ABOUT ME // AVINABA"; }
 
-        nextUiBtn.style.display = UI_PAGES.includes(id) ? "inline-block" : "none";
+        const isUi = UI_PAGES.includes(id);
+        nextUiBtn.style.display = isUi ? "inline-block" : "none";
+        dsInspectBtn.style.display = isUi ? "inline-block" : "none";
+        if (isUi) populateDesignSystemDrawer(id);
+
         overlay.classList.add("open");
         overlay.setAttribute("aria-hidden", "false");
         returnBar.classList.add("show");
+        history.replaceState(null, "", `#${id}`);
       }
 
       function closeOverlay() {
         if (aboutCleanup) { aboutCleanup(); aboutCleanup = null; }
+        dsDrawer.classList.remove("open");
+        dsInspectBtn.classList.remove("active");
         activeOverlayId = null;
         overlay.classList.remove("open");
         overlay.setAttribute("aria-hidden", "true");
         returnBar.classList.remove("show");
+        if (ENGINES[activeEngineIdx]) history.replaceState(null, "", `#style=${ENGINES[activeEngineIdx].id}`);
         if (activeHandle && activeHandle.resume) activeHandle.resume();
       }
 
       document.getElementById("navUiBtn").addEventListener("click", () => { SFX.swell(); openOverlay("ui-aurelia"); });
       document.getElementById("navAboutBtn").addEventListener("click", () => { SFX.swell(); openOverlay("about"); });
-      document.getElementById("brandHomeBtn").addEventListener("click", (e) => { e.preventDefault(); closeOverlay(); mountStyle(0); });
+      document.getElementById("brandHomeBtn").addEventListener("click", (e) => { e.preventDefault(); closeOverlay(); mountStyle(0, true); });
       document.getElementById("backToStageBtn").addEventListener("click", closeOverlay);
       nextUiBtn.addEventListener("click", () => { SFX.tick(2); openOverlay(UI_PAGES[(UI_PAGES.indexOf(activeOverlayId) + 1) % UI_PAGES.length]); });
 
@@ -987,11 +1219,20 @@
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && activeOverlayId) { closeOverlay(); return; }
-        if (!activeOverlayId && e.key === "[") mountStyle(activeEngineIdx - 1);
-        if (!activeOverlayId && e.key === "]") mountStyle(activeEngineIdx + 1);
+        if (!activeOverlayId && e.key === "[") mountStyle(activeEngineIdx - 1, true);
+        if (!activeOverlayId && e.key === "]") mountStyle(activeEngineIdx + 1, true);
       });
 
-      mountStyle(0);
+      /* --- Hash Deep-Link Boot (#style=hyperspace-tunnel | #about | #ui-aurelia) --- */
+      const rawHash = (window.location.hash || "").replace(/^#/, "");
+      let startIdx = 0;
+      if (rawHash.startsWith("style=")) {
+        const targetId = rawHash.slice(6);
+        const found = ENGINES.findIndex((e) => e.id === targetId);
+        if (found >= 0) startIdx = found;
+      }
+      mountStyle(startIdx, false);
+      if (rawHash === "about" || UI_PAGES.includes(rawHash)) openOverlay(rawHash);
     })();
   </script>
 </body>
