@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Avinaba Maity — 11 Interactive Portfolio Styles &amp; UI/UX Showcase</title>
-  <meta name="description" content="Personal showcase of Avinaba Maity featuring 11 live interactive visual styles (3D Translucent Spine, Liquid Metaball Reveal, 3D Face Particle Disintegration, Hyperspace Tunnel, Curved WebGL Carousel, Agentic Build), 4 full-page UI/UX design systems, and deep links to live KVM, eBPF &amp; AI builds." />
+  <title>Avinaba Maity — 21 Interactive Portfolio Styles &amp; UI/UX Showcase</title>
+  <meta name="description" content="Personal showcase of Avinaba Maity featuring 21 live interactive visual styles (3D Translucent Spine, Liquid Metaballs, 3D Face Particles, Dot Matrix, Hyperspace Tunnel, Book Flip, Warped Grid, Walkthrough Zoom), 4 full-page UI/UX design systems, and deep links to live KVM, eBPF &amp; AI builds." />
   <meta name="theme-color" content="#070a14" />
+  <link rel="canonical" href="https://devil-monarch.github.io/works/" />
 
   <!-- Open Graph / WhatsApp / Discord / LinkedIn Share Card -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Avinaba Maity // Multi-Style Works" />
-  <meta property="og:title" content="Avinaba Maity — 11 Interactive WebGL Styles, 4 UI/UX Systems &amp; Live Labs" />
-  <meta property="og:description" content="Switch live between 11 interactive aesthetics—3D Translucent Spine, Liquid Reveal, 3D Face Particles, Hyperspace Tunnel, Cylinder Carousel &amp; Agentic Build—linked directly to live KVM, eBPF &amp; AI demos." />
-  <meta property="og:image" content="me.jpeg" />
+  <meta property="og:url" content="https://devil-monarch.github.io/works/" />
+  <meta property="og:site_name" content="Avinaba Maity // 21-Style Works" />
+  <meta property="og:title" content="Avinaba Maity — 21 Interactive WebGL Styles, 4 UI/UX Systems &amp; Live Labs" />
+  <meta property="og:description" content="Switch live between 21 interactive aesthetics—3D Translucent Spine, Dot Matrix, Liquid Distortion, 3D Face Particles, Record Wall, Book Flip &amp; Walkthrough Zoom—linked directly to live KVM, eBPF &amp; AI demos." />
+  <meta property="og:image" content="https://devil-monarch.github.io/works/me.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Avinaba Maity — 11 Interactive WebGL Styles &amp; UI/UX Showcase" />
-  <meta name="twitter:description" content="Explore 11 live visual styles, 4 interactive UI/UX pages with Design System Inspector, and deep-linked Systems &amp; AI labs." />
-  <meta name="twitter:image" content="me.jpeg" />
+  <meta name="twitter:title" content="Avinaba Maity — 21 Interactive WebGL Styles &amp; UI/UX Showcase" />
+  <meta name="twitter:description" content="Explore 21 live visual styles, 4 interactive UI/UX pages with Design System Inspector, and deep-linked Systems &amp; AI labs." />
+  <meta name="twitter:image" content="https://devil-monarch.github.io/works/me.jpeg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23070a14'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23e879f9' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2367e8f9'/%3E%3C/svg%3E" />
 
@@ -61,7 +63,7 @@
     .shutter-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(1.5rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
 
     /* =========================================================================
-       ADAPTIVE TOP NAVBAR + LIVE STYLE SWITCHER (< 01/11 · STYLE >)
+       ADAPTIVE TOP NAVBAR + LIVE STYLE SWITCHER (< 01/21 · STYLE >)
        ========================================================================= */
     .top-hud {
       position: fixed; top: 18px; left: 22px; right: 22px; z-index: 60;
@@ -141,7 +143,7 @@
       border: none; background: transparent; color: #cbd5e1;
       font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
-      padding: 7px 11px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
+      padding: 7px 10px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
       white-space: nowrap;
     }
     .nav-pill button:hover, .nav-pill a:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
@@ -269,7 +271,7 @@
     .switch-ui-btn { border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border-radius: 999px; padding: 5px 11px; cursor: pointer; font-family: inherit; font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
     .switch-ui-btn:hover, .switch-ui-btn.active { background: #67e8f9; color: #05070e; border-color: #67e8f9; }
 
-    /* Design System Inspector Drawer (For the 4 UI/UX Pages) */
+    /* Design System Inspector Drawer */
     .ds-drawer {
       position: fixed; top: 72px; right: 18px; z-index: 135;
       width: min(330px, calc(100vw - 36px)); max-height: calc(100vh - 96px); overflow-y: auto;
@@ -427,8 +429,8 @@
 
     <div class="style-switcher" id="styleSwitcher">
       <button type="button" class="sw-arrow" id="swPrevBtn" aria-label="Previous Style">‹</button>
-      <button type="button" class="sw-label-btn" id="swLabelBtn" title="Click to pick any of the 11 visual styles">
-        <span class="sw-idx" id="swIdx">01/11</span>
+      <button type="button" class="sw-label-btn" id="swLabelBtn" title="Click to pick any of the 21 visual styles">
+        <span class="sw-idx" id="swIdx">01/21</span>
         <span id="swName">ACTION SPIRAL</span>
         <span style="opacity:0.6;">▾</span>
       </button>
@@ -436,7 +438,7 @@
       <div class="sw-menu" id="swMenu" role="menu"></div>
     </div>
 
-    <nav class="nav-pill" aria-label="Primary Navigation">
+    <nav class="nav-pill" id="topNavPill" aria-label="Primary Navigation">
       <button type="button" id="navUiBtn">UI/UX</button>
       <button type="button" id="navAboutBtn">About</button>
       <button type="button" id="sfxToggleBtn" class="sfx-btn" title="Toggle Glass Audio SFX">🔊</button>
@@ -449,7 +451,7 @@
 
   <!-- 300ms Glass Shutter Transition Overlay -->
   <div class="style-shutter" id="styleShutter" aria-hidden="true">
-    <div class="shutter-num" id="shutterNum">STYLE 01 / 11</div>
+    <div class="shutter-num" id="shutterNum">STYLE 01 / 21</div>
     <div class="shutter-title" id="shutterTitle">ACTION SPIRAL</div>
   </div>
 
@@ -470,16 +472,27 @@
   <!-- Full-Page Dynamic Overlay (About Me + 4 Interactive UI/UX Showcases) -->
   <section class="page-overlay" id="pageOverlay" aria-hidden="true"></section>
 
-  <!-- Modular Data + Visual Style Engines -->
+  <!-- Core Data + Batch 1 (Immediate Boot) -->
   <script src="data.js"></script>
   <script src="engines-a.js"></script>
-  <script src="engines-b.js"></script>
-  <script src="engines-c.js"></script>
-  <script src="engines-d.js" onerror="console.info('Batch 1 active: upload engines-d.js for styles 17–21')"></script>
 
   <script>
     (() => {
       "use strict";
+
+      /* --- ULTRA / ECO Adaptive WebGL Quality Guard --- */
+      const savedQ = (() => { try { return localStorage.getItem("monarch_quality"); } catch (_e) { return null; } })();
+      const autoEco = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && window.innerWidth < 820);
+      window.MONARCH_QUALITY = savedQ || (autoEco ? "eco" : "ultra");
+
+      if (typeof THREE !== "undefined" && THREE.WebGLRenderer && !THREE.WebGLRenderer.prototype.__monarchQualityWrapped) {
+        const origSetPR = THREE.WebGLRenderer.prototype.setPixelRatio;
+        THREE.WebGLRenderer.prototype.setPixelRatio = function (r) {
+          const cap = window.MONARCH_QUALITY === "eco" ? 1.0 : 2.0;
+          return origSetPR.call(this, Math.min(r || 1, cap));
+        };
+        THREE.WebGLRenderer.prototype.__monarchQualityWrapped = true;
+      }
 
       const DATA = window.PORTFOLIO_DATA;
       const ENGINES = window.STYLE_ENGINES || [];
@@ -586,31 +599,11 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "sw-menu-item" + (i === activeEngineIdx ? " active" : "");
-          btn.innerHTML = `<span><strong>${String(i + 1).padStart(2, "0")}</strong> · ${eng.name}</span><span style="opacity:0.55;font-size:0.62rem;">${eng.theme.toUpperCase()}</span>`;
-          btn.addEventListener("click", () => { swMenu.classList.remove("open"); mountStyle(i, true); });
-          swMenu.appendChild(btn);
-        });
-      }
-
-      function mountStyle(index, animateTransition = false) {
-        if (!ENGINES.length) return;
-        const safeIdx = ((index % ENGINES.length) + ENGINES.length) % ENGINES.length;
-        const eng = ENGINES[safeIdx];
-
-        const doSwap = () => {
-          if (activeHandle && activeHandle.destroy) activeHandle.destroy();
-          activeHandle = null;
-          activeEngineIdx = safeIdx;
-
-          // Adaptive Light / Dark Navbar Flip
-          document.body.classList.toggle("theme-light", eng.theme === "light");
-          swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`;
-          swNameEl.textContent = eng.name.toUpperCase();
-          buildStyleMenu();
-          if (!activeOverlayId) history.replaceState(null, "", `#style=${eng.id}`);
+          btn.innerHTML = `<span><strong>${String(i + 1).padStart(2, "0")}</strong> · ${eng.name}</span><span style="opacity:0.55;font-size:0.62rem;">${eng.theme.toUpperCase()}</span>`; btn.addEventListener("click", () => { swMenu.classList.remove("open"); mountStyle(i, true); }); swMenu.appendChild(btn); }); swIdxEl.textContent = `${String(activeEngineIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`; }  function mountStyle(index, animateTransition = false) { if (!ENGINES.length) return; const safeIdx = ((index \% ENGINES.length) + ENGINES.length) \% ENGINES.length; const eng = ENGINES[safeIdx];  const doSwap = () => { if (activeHandle && activeHandle.destroy) activeHandle.destroy(); activeHandle = null; activeEngineIdx = safeIdx;  document.body.classList.toggle("theme-light", eng.theme === "light"); swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`; swNameEl.textContent = eng.name.toUpperCase(); buildStyleMenu(); if (!activeOverlayId) history.replaceState(null, "", `#style=${eng.id}`);
 
           activeHandle = eng.mount(modeHost, engineApi);
           if (activeOverlayId && activeHandle && activeHandle.pause) activeHandle.pause();
+          window.dispatchEvent(new CustomEvent("monarch:stylechange", { detail: { index: safeIdx, engine: eng } }));
         };
 
         if (!animateTransition) {
@@ -635,7 +628,7 @@
       document.getElementById("swLabelBtn").addEventListener("click", (e) => { e.stopPropagation(); swMenu.classList.toggle("open"); });
       document.addEventListener("click", (e) => { if (!e.target.closest("#styleSwitcher")) swMenu.classList.remove("open"); });
 
-      /* --- Interactive Portrait WebGL Liquid Ripple (Mouse + Mobile Touch + Safe Dispose) --- */
+      /* --- Interactive Portrait WebGL Liquid Ripple --- */
       function mountInteractivePortrait(cardEl, webglHost, imgEl) {
         if (typeof THREE === "undefined" || !cardEl || !webglHost || !imgEl) return () => {};
         let pRenderer = null, pScene = null, pRaf = null, destroyed = false;
@@ -732,7 +725,7 @@
         };
       }
 
-      /* --- Design System Inspector Specifications (Per UI/UX Page) --- */
+      /* --- Design System Inspector Specifications --- */
       const DESIGN_SYSTEMS = {
         "ui-aurelia": {
           name: "Aurelia Swiss Fintech",
@@ -1009,7 +1002,7 @@
         };
       }
 
-      /* --- Full Restored 4 UI/UX Showcase Pages --- */
+      /* --- Full 4 UI/UX Showcase Pages --- */
       function renderAureliaPage() {
         overlay.innerHTML = `
           <div class="ui-aurelia">
@@ -1150,9 +1143,9 @@
       function renderLinearisPage() {
         const issues = [
           { id: "LIN-104", t: "Ship 64-bit KVM 4-level page table verification in CI", tag: "Systems", s: "Done" },
-          { id: "LIN-109", t: "Add WebGL context teardown guard across 11 visual styles", tag: "Frontend", s: "Done" },
+          { id: "LIN-109", t: "Add WebGL context teardown guard across 21 visual styles", tag: "Frontend", s: "Done" },
           { id: "LIN-112", t: "Add eBPF Seccomp ring buffer telemetry to MONARCH OS", tag: "Kernel", s: "Done" },
-          { id: "LIN-118", t: "Design System Inspector drawer for 4 UI/UX showcases", tag: "Design", s: "In Review" },
+          { id: "LIN-118", t: "Design System Inspector drawer for 4 UI/UX showcases", tag: "Design", s: "Done" },
           { id: "LIN-121", t: "Cross-platform Windows + Android AI companion bridge", tag: "AI Agent", s: "In Progress" }
         ];
         const states = ["Planned", "In Progress", "In Review", "Done"];
@@ -1220,22 +1213,72 @@
       });
 
       window.addEventListener("keydown", (e) => {
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
         if (e.key === "Escape" && activeOverlayId) { closeOverlay(); return; }
         if (!activeOverlayId && e.key === "[") mountStyle(activeEngineIdx - 1, true);
         if (!activeOverlayId && e.key === "]") mountStyle(activeEngineIdx + 1, true);
       });
 
-      /* --- Hash Deep-Link Boot (#style=hyperspace-tunnel | #about | #ui-aurelia) --- */
+      /* --- Expose Clean Shell Bridge for studio-pro.js --- */
+      window.MONARCH_SHELL = {
+        DATA,
+        SFX,
+        getEngines: () => ENGINES,
+        getActiveIndex: () => activeEngineIdx,
+        getActiveEngine: () => ENGINES[activeEngineIdx] || null,
+        getOverlayId: () => activeOverlayId,
+        mountStyle: (idx, anim = true) => { closeOverlay(); mountStyle(idx, anim); },
+        openOverlay,
+        closeOverlay,
+        openItem: (item) => engineApi.openItem(item),
+        getQuality: () => window.MONARCH_QUALITY,
+        setQuality(q) {
+          window.MONARCH_QUALITY = q === "eco" ? "eco" : "ultra";
+          try { localStorage.setItem("monarch_quality", window.MONARCH_QUALITY); } catch (_e) {}
+          mountStyle(activeEngineIdx, false);
+          window.dispatchEvent(new CustomEvent("monarch:qualitychange", { detail: window.MONARCH_QUALITY }));
+        }
+      };
+
+      /* --- Instant Boot + Sequential Background Lazy-Loading of engines-b/c/d --- */
       const rawHash = (window.location.hash || "").replace(/^#/, "");
+      let pendingStyleId = rawHash.startsWith("style=") ? rawHash.slice(6) : null;
       let startIdx = 0;
-      if (rawHash.startsWith("style=")) {
-        const targetId = rawHash.slice(6);
-        const found = ENGINES.findIndex((e) => e.id === targetId);
-        if (found >= 0) startIdx = found;
+      if (pendingStyleId) {
+        const found = ENGINES.findIndex((e) => e.id === pendingStyleId);
+        if (found >= 0) { startIdx = found; pendingStyleId = null; }
       }
+
       mountStyle(startIdx, false);
       if (rawHash === "about" || UI_PAGES.includes(rawHash)) openOverlay(rawHash);
+
+      const loadScript = (src) => new Promise((resolve) => {
+        const sc = document.createElement("script");
+        sc.src = src;
+        sc.async = false;
+        sc.onload = () => resolve(true);
+        sc.onerror = () => resolve(false);
+        document.body.appendChild(sc);
+      });
+
+      (async () => {
+        for (const file of ["engines-b.js", "engines-c.js", "engines-d.js"]) {
+          await loadScript(file);
+          buildStyleMenu();
+          window.dispatchEvent(new CustomEvent("monarch:enginesupdated", { detail: ENGINES.length }));
+          if (pendingStyleId) {
+            const idx = ENGINES.findIndex((e) => e.id === pendingStyleId);
+            if (idx >= 0) {
+              pendingStyleId = null;
+              mountStyle(idx, false);
+            }
+          }
+        }
+      })();
     })();
   </script>
+
+  <!-- Pro Suite: Visual Contact Sheet, Cinema Showreel, Ctrl+K Palette, Tech X-Ray & Share -->
+  <script src="studio-pro.js" defer></script>
 </body>
 </html>
