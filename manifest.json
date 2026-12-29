@@ -1,0 +1,19 @@
+{
+  "name": "Avinaba Maity — 21-Style Interactive Showcase",
+  "short_name": "Avinaba Works",
+  "description": "21 live interactive WebGL & UI/UX portfolio styles, 4 design systems, and live Systems/AI labs.",
+  "start_url": "/works/",
+  "scope": "/works/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "icons": [
+    {
+      "src": "me.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
