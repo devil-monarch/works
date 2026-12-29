@@ -37,7 +37,7 @@
       --ink: #0c0c0e;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: radial-gradient(circle at 50% 44%, #111a2e 0%, #070b16 52%, #03050b 100%);
@@ -599,10 +599,53 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "sw-menu-item" + (i === activeEngineIdx ? " active" : "");
-          btn.innerHTML = `<span><strong>${String(i + 1).padStart(2, "0")}</strong> · ${eng.name}</span><span style="opacity:0.55;font-size:0.62rem;">${eng.theme.toUpperCase()}</span>`; btn.addEventListener("click", () => { swMenu.classList.remove("open"); mountStyle(i, true); }); swMenu.appendChild(btn); }); swIdxEl.textContent = `${String(activeEngineIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`; }  function mountStyle(index, animateTransition = false) { if (!ENGINES.length) return; const safeIdx = ((index \% ENGINES.length) + ENGINES.length) \% ENGINES.length; const eng = ENGINES[safeIdx];  const doSwap = () => { if (activeHandle && activeHandle.destroy) activeHandle.destroy(); activeHandle = null; activeEngineIdx = safeIdx;  document.body.classList.toggle("theme-light", eng.theme === "light"); swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`; swNameEl.textContent = eng.name.toUpperCase(); buildStyleMenu(); if (!activeOverlayId) history.replaceState(null, "", `#style=${eng.id}`);
+          btn.innerHTML = `<span><strong>${String(i + 1).padStart(2, "0")}</strong> · ${eng.name}</span><span style="opacity:0.55;font-size:0.62rem;">${eng.theme.toUpperCase()}</span>`;
+          btn.addEventListener("click", () => {
+            swMenu.classList.remove("open");
+            mountStyle(i, true);
+          });
+          swMenu.appendChild(btn);
+        });
+        swIdxEl.textContent = `${String(activeEngineIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`;
+      }
 
-          activeHandle = eng.mount(modeHost, engineApi);
-          if (activeOverlayId && activeHandle && activeHandle.pause) activeHandle.pause();
+      function mountStyle(index, animateTransition = false) {
+        if (!ENGINES.length) return;
+        const safeIdx = ((index % ENGINES.length) + ENGINES.length) % ENGINES.length;
+        const eng = ENGINES[safeIdx];
+
+        const doSwap = () => {
+          if (activeHandle && activeHandle.destroy) {
+            try { activeHandle.destroy(); } catch (_e) {}
+          }
+          activeHandle = null;
+          activeEngineIdx = safeIdx;
+          modeHost.innerHTML = "";
+
+          document.body.classList.toggle("theme-light", eng.theme === "light");
+          swIdxEl.textContent = `${String(safeIdx + 1).padStart(2, "0")}/${String(ENGINES.length).padStart(2, "0")}`;
+          swNameEl.textContent = eng.name.toUpperCase();
+          buildStyleMenu();
+          if (!activeOverlayId) history.replaceState(null, "", `#style=${eng.id}`);
+
+          try {
+            activeHandle = eng.mount(modeHost, engineApi);
+            if (activeOverlayId && activeHandle && activeHandle.pause) activeHandle.pause();
+          } catch (err) {
+            console.error(`[MONARCH] Failed mounting "${eng.id}":`, err);
+            modeHost.innerHTML = `
+              <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#070b16;color:#f8fafc;font-family:'JetBrains Mono',monospace;">
+                <div style="max-width:520px;padding:24px;border-radius:18px;background:rgba(15,23,42,0.92);border:1px solid rgba(248,113,113,0.45);">
+                  <div style="color:#fca5a5;font-size:0.72rem;letter-spacing:0.14em;">STYLE RENDER FALLBACK // ${eng.name.toUpperCase()}</div>
+                  <p style="margin-top:10px;font-size:0.84rem;color:#cbd5e1;line-height:1.55;">${String(err && err.message ? err.message : err)}</p>
+                  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+                    <button type="button" onclick="window.MONARCH_SHELL.mountStyle(${(safeIdx + 1) % ENGINES.length},true)" style="padding:8px 14px;border-radius:999px;border:none;background:#67e8f9;color:#05070e;font-weight:700;cursor:pointer;">Next Style →</button>
+                    <button type="button" onclick="window.MONARCH_SHELL.openOverlay('about')" style="padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;cursor:pointer;">Open About</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
           window.dispatchEvent(new CustomEvent("monarch:stylechange", { detail: { index: safeIdx, engine: eng } }));
         };
 
