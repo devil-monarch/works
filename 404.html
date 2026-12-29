@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 // Rift Redirect — Avinaba Maity</title>
+  <meta name="theme-color" content="#09090b" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #231208 0%, #09090b 58%, #040406 100%);
+      color: #f8fafc; font-family: "JetBrains Mono", ui-monospace, monospace;
+      padding: 24px; text-align: center;
+    }
+    .box {
+      max-width: 480px; padding: 34px 28px; border-radius: 22px;
+      background: rgba(12, 12, 16, 0.9); border: 1px solid rgba(251, 146, 60, 0.45);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(249, 115, 22, 0.16);
+    }
+    .code { font-size: clamp(3.2rem, 12vw, 5.4rem); font-weight: 800; color: #fb923c; line-height: 1; }
+    .sub { margin-top: 10px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.6; }
+    .bar { margin: 20px auto 18px; height: 3px; width: 100%; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f97316, #fde68a); animation: load 2.2s linear forwards; }
+    @keyframes load { to { width: 100%; } }
+    .btn {
+      display: inline-block; padding: 10px 20px; border-radius: 999px; text-decoration: none;
+      background: #f97316; color: #09090b; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="font-size:0.64rem;letter-spacing:0.2em;color:#fdba74;margin-bottom:8px;">RIFT INTERCEPT // SIGNAL LOST</div>
+    <div class="code">404</div>
+    <p class="sub">That route doesn't exist inside <strong>/works/</strong>. Tearing a rift straight back into the live 21-style showcase…</p>
+    <div class="bar"><div class="fill"></div></div>
+    <a href="/works/#style=rift-transition" class="btn">ENTER RIFT NOW →</a>
+  </div>
+  <script>
+    setTimeout(function () { window.location.replace("/works/#style=rift-transition"); }, 2200);
+  </script>
+</body>
+</html>
